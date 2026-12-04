@@ -277,6 +277,20 @@ a.chip:hover{border-color:var(--neon);color:var(--neon)}
 .cert-state.done{color:var(--neon);border:1px solid var(--line);background:rgba(57,255,20,.05)}
 .cert-state.wip{color:var(--amber);border:1px solid rgba(255,180,84,.3);background:rgba(255,180,84,.05)}
 
+.skill-cat.soft{margin-top:34px;margin-bottom:0}
+.soft-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ss-card{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:20px;transition:.28s}
+.ss-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--neon),var(--cyan));transform:scaleX(0);transform-origin:left;transition:.3s}
+.ss-card:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.ss-card:hover::before{transform:scaleX(1)}
+.ss-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(57,255,20,.07);border:1px solid var(--line);color:var(--neon);margin-bottom:14px}
+.ss-ic svg{width:22px;height:22px}
+.ss-card h5{font-size:1.05rem;font-weight:600;margin-bottom:8px}
+.ss-card p{color:var(--muted);font-size:.9rem;line-height:1.55}
+.ss-card p b{color:var(--txt);font-weight:600}
+@media(max-width:900px){.soft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ss-card{padding:16px}}
+@media(max-width:480px){.soft-grid{grid-template-columns:1fr}}
+
 /* ===================== TIMELINE ===================== */
 .timeline{position:relative;margin-top:40px;padding-left:28px}
 .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;
@@ -674,6 +688,13 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
         </div>
       </div>
     </div>
+    <div class="skill-cat soft"><h4 data-i18n="skills.soft">Soft skills</h4></div>
+    <div class="soft-grid">
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg></div><h5 data-i18n="ss.team.t">Teamwork</h5><p data-i18n="ss.team.d">Built <b>NoSub</b> as a team: shared code in Gitea, deployments with Ansible and one common guide, so nobody was a bottleneck.</p></div>
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/></svg></div><h5 data-i18n="ss.prob.t">Problem solving</h5><p data-i18n="ss.prob.d">Day-to-day incidents at <b>Ukio</b>: diagnose calmly, fix the root cause and document it for next time.</p></div>
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h5 data-i18n="ss.comm.t">Communication</h5><p data-i18n="ss.comm.d">Explaining technical issues to <b>non-technical users</b>, in Spanish, Catalan, English or French.</p></div>
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8 12 4l9.5 4-9.5 4z"/><path d="M6.5 10v4.5c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8V10"/><path d="M21.5 8v5"/></svg></div><h5 data-i18n="ss.learn.t">Self-learning</h5><p data-i18n="ss.learn.d">Python for security, web development and the <b>Google Cybersecurity</b> certificate, all learned on my own.</p></div>
+    </div>
   </div>
 </section>
 
@@ -805,8 +826,16 @@ const I18N = {
     "b1.sub":"The best way to understand an attack is to <b>build the system first</b>.",
     "b2.eyebrow":"// next_target",
     "b2.big":"Every lab is <b>one step closer</b> to pentesting",
-    "b2.sub":"Next up: <b>CompTIA Security+</b> — and many more machines to break."
-  
+    "b2.sub":"Next up: <b>CompTIA Security+</b> — and many more machines to break.",
+    "skills.soft":"Soft skills",
+    "ss.team.t":"Teamwork",
+    "ss.team.d":"Built <b>NoSub</b> as a team: shared code in Gitea, deployments with Ansible and one common guide, so nobody was a bottleneck.",
+    "ss.prob.t":"Problem solving",
+    "ss.prob.d":"Day-to-day incidents at <b>Ukio</b>: diagnose calmly, fix the root cause and document it for next time.",
+    "ss.comm.t":"Communication",
+    "ss.comm.d":"Explaining technical issues to <b>non-technical users</b>, in Spanish, Catalan, English or French.",
+    "ss.learn.t":"Self-learning",
+    "ss.learn.d":"Python for security, web development and the <b>Google Cybersecurity</b> certificate, all learned on my own."
   },
   es:{
     "nav.about":"Sobre mí","nav.projects":"Proyectos","nav.skills":"Skills","nav.path":"Trayectoria","nav.contact":"Contacto",
@@ -869,8 +898,16 @@ const I18N = {
     "b1.sub":"La mejor forma de entender un ataque es <b>construir primero el sistema</b>.",
     "b2.eyebrow":"// next_target",
     "b2.big":"Cada laboratorio es <b>un paso más</b> hacia el pentesting",
-    "b2.sub":"Siguiente objetivo: <b>CompTIA Security+</b> — y muchas más máquinas por romper."
-  
+    "b2.sub":"Siguiente objetivo: <b>CompTIA Security+</b> — y muchas más máquinas por romper.",
+    "skills.soft":"Soft skills",
+    "ss.team.t":"Trabajo en equipo",
+    "ss.team.d":"Monté <b>NoSub</b> en equipo: código compartido en Gitea, despliegues con Ansible y una guía común, para que nadie fuera imprescindible.",
+    "ss.prob.t":"Resolución de problemas",
+    "ss.prob.d":"Incidencias diarias en <b>Ukio</b>: diagnosticar con calma, arreglar la causa y documentarlo para la próxima vez.",
+    "ss.comm.t":"Comunicación",
+    "ss.comm.d":"Explicar lo técnico a <b>usuarios que no son de IT</b>, en español, catalán, inglés o francés.",
+    "ss.learn.t":"Aprendizaje autónomo",
+    "ss.learn.d":"Python para seguridad, desarrollo web y el certificado <b>Google Cybersecurity</b>, aprendidos por mi cuenta."
   }
 };
 
