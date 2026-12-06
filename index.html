@@ -253,6 +253,16 @@ a.chip:hover{border-color:var(--neon);color:var(--neon)}
 .arch-foot{margin-top:14px;color:var(--muted);font-size:.7rem}
 .arch-foot b{color:var(--amber);font-weight:500}
 
+.sub-h{font-family:var(--mono);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt);margin:56px 0 0;display:flex;align-items:center;gap:10px}
+.sub-h::before{content:"▹";color:var(--neon)}
+.proj-grid.compact{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.proj-grid.compact .card{padding:20px}
+.proj-grid.compact .card h3{font-size:1.15rem;margin-bottom:10px}
+.proj-grid.compact .card p{font-size:.92rem;margin-bottom:14px}
+.proj-grid.compact .card .ic{width:38px;height:38px;font-size:1.05rem;margin-bottom:12px}
+.resp{font-size:.82rem!important;color:var(--amber)!important;border-left:2px solid rgba(255,180,84,.5);padding-left:10px;margin-bottom:14px!important}
+.resp-all{font-family:var(--mono);font-size:.76rem;color:var(--muted-2);margin-top:10px}
+
 /* ===================== WRITEUPS ===================== */
 .wr-list{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:40px}
 .wr-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;transition:.28s}
@@ -551,6 +561,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
     <h2 class="title" data-i18n="proj.title">Things I've <b>built</b></h2>
     <p class="lead" data-i18n="proj.lead">A mix of offensive-security tooling, scripting and web — built to learn, documented to share.</p>
 
+    <p class="resp-all" data-i18n="proj.respall">All security tools here were built for learning and tested only on my own systems or labs, with permission.</p>
     <div class="proj-grid">
 
       <!-- FEATURED: Homelab -->
@@ -584,18 +595,6 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
             </div>
             <div class="arch-foot">⚙️ Proxmox · <b>ansible-playbook sede.yml</b></div>
           </div>
-        </div>
-      </article>
-
-      <!-- CCNA quiz -->
-      <article class="card reveal">
-        <div class="ic">🧠</div>
-        <h3 data-i18n="proj.ccna.t">CCNA 1 Practice Exam</h3>
-        <p data-i18n="proj.ccna.d">An interactive quiz to prepare the <b>CCNA 1 (ITN v7)</b> exam: 200+ original questions across all 17 modules, scored random batches, per-module stats, explained answers and a built-in <b>subnetting calculator</b>.</p>
-        <div class="tech"><span>Networking</span><span>Subnetting</span><span>JavaScript</span></div>
-        <div class="card-links">
-          <a href="https://yassinkamal345.github.io/ccna1-quiz/" target="_blank" rel="noopener" data-i18n="proj.live">Live demo →</a>
-          <a href="https://github.com/YassinKamal345/ccna1-quiz" target="_blank" rel="noopener">GitHub →</a>
         </div>
       </article>
 
@@ -635,13 +634,30 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
         <div class="card-links"><a href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener">GitHub →</a></div>
       </article>
 
+    </div>
+
+    <h3 class="sub-h" data-i18n="proj.other">Other projects</h3>
+    <div class="proj-grid compact">
       <!-- Keylogger -->
       <article class="card reveal">
         <div class="ic">⌨️</div>
         <h3 data-i18n="proj.key.t">Python Keylogger <span class="edu">· edu</span></h3>
         <p data-i18n="proj.key.d">An educational proof-of-concept exploring how input-capture malware works. Built in a controlled environment to understand the technique — and showed me just how much you can do with Python for security.</p>
+        <p class="resp" data-i18n="proj.resp">⚠️ Built and tested only in my own lab, for learning. Never used on systems without permission.</p>
         <div class="tech"><span>Python</span><span>Sockets</span><span>PoC</span></div>
         <div class="card-links"><a href="https://github.com/YassinKamal345/Python_Keylogger" target="_blank" rel="noopener">GitHub →</a></div>
+      </article>
+
+      <!-- CCNA quiz -->
+      <article class="card reveal">
+        <div class="ic">🧠</div>
+        <h3 data-i18n="proj.ccna.t">CCNA 1 Practice Exam</h3>
+        <p data-i18n="proj.ccna.d">An interactive quiz to prepare the <b>CCNA 1 (ITN v7)</b> exam: 200+ original questions across all 17 modules, scored random batches, per-module stats, explained answers and a built-in <b>subnetting calculator</b>.</p>
+        <div class="tech"><span>Networking</span><span>Subnetting</span><span>JavaScript</span></div>
+        <div class="card-links">
+          <a href="https://yassinkamal345.github.io/ccna1-quiz/" target="_blank" rel="noopener" data-i18n="proj.live">Live demo →</a>
+          <a href="https://github.com/YassinKamal345/ccna1-quiz" target="_blank" rel="noopener">GitHub →</a>
+        </div>
       </article>
 
       <!-- Multitool -->
@@ -951,7 +967,10 @@ const I18N = {
     "wr.read":"Read writeup →",
     "wr.soon.tag":"Coming soon",
     "wr.soon.t":"Raikko: web app pentest report",
-    "wr.soon.d":"A full assessment of my own Laravel store: scope, findings, impact, fixes and retest, written like a <b>real client report</b>."
+    "wr.soon.d":"A full assessment of my own Laravel store: scope, findings, impact, fixes and retest, written like a <b>real client report</b>.",
+    "proj.other":"Other projects",
+    "proj.resp":"⚠️ Built and tested only in my own lab, for learning. Never used on systems without permission.",
+    "proj.respall":"All security tools here were built for learning and tested only on my own systems or labs, with permission."
   },
   es:{
     "nav.about":"Sobre mí","nav.projects":"Proyectos","nav.skills":"Skills","nav.path":"Trayectoria","nav.contact":"Contacto",
@@ -1036,7 +1055,10 @@ const I18N = {
     "wr.read":"Leer el writeup →",
     "wr.soon.tag":"Próximamente",
     "wr.soon.t":"Raikko: informe de pentest web",
-    "wr.soon.d":"Una auditoría completa de mi propia tienda en Laravel: alcance, hallazgos, impacto, correcciones y verificación, redactada como un <b>informe real para un cliente</b>."
+    "wr.soon.d":"Una auditoría completa de mi propia tienda en Laravel: alcance, hallazgos, impacto, correcciones y verificación, redactada como un <b>informe real para un cliente</b>.",
+    "proj.other":"Otros proyectos",
+    "proj.resp":"⚠️ Hecho y probado solo en mi propio laboratorio, para aprender. Nunca usado en sistemas sin permiso.",
+    "proj.respall":"Todas las herramientas de seguridad de esta web se hicieron para aprender y solo se han probado en mis propios sistemas o laboratorios, con permiso."
   }
 };
 
