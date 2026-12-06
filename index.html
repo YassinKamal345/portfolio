@@ -154,7 +154,10 @@ header.nav{
 .term-bar .c{width:12px;height:12px;border-radius:50%}
 .c.r{background:#ff5f56}.c.y{background:#ffbd2e}.c.g{background:#27c93f}
 .term-bar .path{margin-left:10px;font-family:var(--mono);font-size:.78rem;color:var(--muted-2)}
-.term-body{padding:20px;font-family:var(--mono);font-size:.88rem;height:380px;overflow-y:auto;line-height:1.55;cursor:text;scrollbar-width:thin;scrollbar-color:rgba(57,255,20,.3) transparent}
+.term-body{padding:20px;font-family:var(--mono);font-size:.88rem;height:clamp(400px,58vh,540px);overflow-y:auto;resize:vertical;min-height:300px;max-height:80vh;line-height:1.55;cursor:text;scrollbar-width:thin;scrollbar-color:rgba(57,255,20,.3) transparent}
+.term-body::-webkit-scrollbar{width:8px}.term-body::-webkit-scrollbar-thumb{background:rgba(57,255,20,.28);border-radius:8px}.term-body::-webkit-scrollbar-track{background:transparent}
+.term-out .d{display:inline-block;width:1.6em;text-align:center;font-weight:700;border-radius:5px;margin-right:4px;padding:1px 0}
+.term-out .d.ok{color:#021;background:var(--neon)}.term-out .d.warn{color:#021;background:var(--amber)}.term-out .d.no{color:#8a99ab;background:rgba(255,255,255,.06)}
 .term-input{display:flex;gap:8px;align-items:baseline;color:#8a99ab}
 .term-input .p{color:var(--neon)}
 .term-input input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e7edf3;font:inherit;caret-color:var(--neon)}
@@ -1103,7 +1106,7 @@ const T={
   matrix:"Wake up, visitor…",
   g:{scan:"Starting Nmap scan on <b>10.0.60.13</b> (nosub-box-lab)…",
      ports:"PORT     STATE  SERVICE\n<span class='ok'>22/tcp</span>   open   ssh\n<span class='ok'>80/tcp</span>   open   http\n<span class='ok'>8443/tcp</span> open   <b>admin-panel</b> <span class='warn'>(PIN protected)</span>",
-     intro:"The admin panel is protected by a <b>4-digit PIN</b> (no repeated digits). You have <b>7 attempts</b> before the IDS blocks you.\nAfter each try: <span class='ok'>●</span> = right digit, right place · <span class='warn'>○</span> = right digit, wrong place.\nType a PIN, or <span class='c'>quit</span> to abort.",
+     intro:"The admin panel is protected by a <b>4-digit PIN</b> (no repeated digits). You have <b>6 attempts</b> before the IDS blocks you.\nAfter each try every digit is coloured: <span class='d ok'>1</span> right digit, right place · <span class='d warn'>2</span> in the PIN, wrong place · <span class='d no'>3</span> not in the PIN.\nType a PIN, or <span class='c'>quit</span> to abort.",
      bad:"Enter 4 different digits, e.g. 1234.",
      left:" attempts left",
      win:"<span class='ok'>ACCESS GRANTED</span> — root shell opened.\nroot@nosub-box:~# cat /root/flag.txt\n<b>FLAG{y0u_sh0uld_h1r3_y4ss1n}</b>\nCracked in ",
@@ -1131,7 +1134,7 @@ const T={
   matrix:"Despierta, visitante…",
   g:{scan:"Iniciando escaneo Nmap sobre <b>10.0.60.13</b> (nosub-box-lab)…",
      ports:"PUERTO   ESTADO  SERVICIO\n<span class='ok'>22/tcp</span>   abierto ssh\n<span class='ok'>80/tcp</span>   abierto http\n<span class='ok'>8443/tcp</span> abierto <b>panel-admin</b> <span class='warn'>(protegido con PIN)</span>",
-     intro:"El panel de administración está protegido con un <b>PIN de 4 cifras</b> (sin repetir). Tienes <b>7 intentos</b> antes de que el IDS te bloquee.\nTras cada intento: <span class='ok'>●</span> = cifra y posición correctas · <span class='warn'>○</span> = cifra correcta, posición incorrecta.\nEscribe un PIN, o <span class='c'>quit</span> para abandonar.",
+     intro:"El panel de administración está protegido con un <b>PIN de 4 cifras</b> (sin repetir). Tienes <b>6 intentos</b> antes de que el IDS te bloquee.\nTras cada intento, cada cifra se colorea: <span class='d ok'>1</span> correcta y en su sitio · <span class='d warn'>2</span> está en el PIN, pero en otro sitio · <span class='d no'>3</span> no está.\nEscribe un PIN, o <span class='c'>quit</span> para abandonar.",
      bad:"Escribe 4 cifras distintas, por ejemplo 1234.",
      left:" intentos restantes",
      win:"<span class='ok'>ACCESO CONCEDIDO</span> — shell de root abierta.\nroot@nosub-box:~# cat /root/flag.txt\n<b>FLAG{y0u_sh0uld_h1r3_y4ss1n}</b>\nCrackeado en ",
@@ -1147,10 +1150,11 @@ let tin=null, hist=[], hpos=0;
 function tline(html,cls){const d=document.createElement('div');d.className='term-line';d.innerHTML=cls?`<span class="${cls}">${html}</span>`:html;termEl.insertBefore(d,tin?tin.parentElement:null);termEl.scrollTop=termEl.scrollHeight;return d}
 function tout(html){tline(html,'term-out')}
 function run(raw){
-  const cmd=raw.trim(); tline(PROMPT+cmd.replace(/</g,'&lt;'));
+  const cmd=raw.trim();
+  if(game){if(cmd)gameInput(cmd);return}
+  tline(PROMPT+cmd.replace(/</g,'&lt;'));
   if(!cmd) return;
   hist.push(cmd); hpos=hist.length;
-  if(game){gameInput(cmd);return}
   const [c,...args]=cmd.toLowerCase().split(/\s+/); const L=T[currentLang];
   if(c==='clear'){termEl.querySelectorAll('.term-line').forEach(n=>n.remove());return}
   if(c==='lang'){const l=args[0]==='es'?'es':args[0]==='en'?'en':(currentLang==='en'?'es':'en');applyLang(l);tout(T[l].lang);return}
@@ -1166,7 +1170,7 @@ function run(raw){
 }
 function mountInput(){
   const row=document.createElement('div');row.className='term-input';
-  row.innerHTML='<span>'+PROMPT+'</span><input id="tin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">';
+  row.innerHTML='<span id="tprompt">'+PROMPT+'</span><input id="tin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">';
   termEl.appendChild(row);tin=row.querySelector('input');
   tin.addEventListener('keydown',e=>{
     if(e.key==='Enter'){run(tin.value);tin.value=''}
@@ -1183,28 +1187,32 @@ termEl.addEventListener('click',e=>{
 /* ============ mini-game: hack the box ============ */
 let game=null;
 function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function setPrompt(game){const el=document.getElementById('tprompt');if(el)el.innerHTML=game?'<span class="warn" style="color:var(--amber)">8443/pin</span>&gt; ':PROMPT}
 async function startHack(){
   const G=T[currentLang].g; tin.disabled=true;
+  termEl.querySelectorAll('.term-line').forEach(n=>n.remove());
+  tline(PROMPT+'hack');
   tout(G.scan); await wait(500);
   const prog=tline('','term-out'); const bar=n=>'['+'█'.repeat(n)+'░'.repeat(20-n)+'] '+(n*5)+'%';
   for(let n=0;n<=20;n++){prog.innerHTML='<span class="term-out">'+bar(n)+'</span>';termEl.scrollTop=termEl.scrollHeight;await wait(45)}
   tout(G.ports); await wait(400); tout(G.intro);
   const d=[...'0123456789'].sort(()=>Math.random()-.5).slice(0,4).join('');
-  game={pin:d,tries:0,max:7}; tin.disabled=false; tin.focus({preventScroll:true});
+  game={pin:d,tries:0,max:6}; setPrompt(true); tin.disabled=false; tin.focus({preventScroll:true});
 }
+function endGame(){game=null;setPrompt(false)}
 function gameInput(cmd){
   const G=T[currentLang].g, v=cmd.trim().toLowerCase();
-  if(v==='quit'||v==='exit'||v==='q'){game=null;return tout(G.quit)}
+  if(v==='quit'||v==='exit'||v==='q'){endGame();return tout(G.quit)}
   if(!/^\d{4}$/.test(v)||new Set(v).size<4) return tout(G.bad);
   game.tries++;
-  let hit=0,near=0;[...v].forEach((ch,i)=>{if(game.pin[i]===ch)hit++;else if(game.pin.includes(ch))near++});
-  const marks='<span class="ok">'+'●'.repeat(hit)+'</span><span class="warn">'+'○'.repeat(near)+'</span>'+'·'.repeat(4-hit-near);
-  if(hit===4){tout('<span class="pin">'+v+'</span>  '+marks);const t=game.tries;game=null;
-    const term=document.querySelector('.terminal');term.classList.remove('pwned');void term.offsetWidth;term.classList.add('pwned');
+  const row=[...v].map((ch,i)=>`<span class="d ${game.pin[i]===ch?'ok':game.pin.includes(ch)?'warn':'no'}">${ch}</span>`).join('');
+  const term=document.querySelector('.terminal');
+  if(v===game.pin){const t=game.tries;tout(row);endGame();
+    term.classList.remove('pwned');void term.offsetWidth;term.classList.add('pwned');
     tout(G.win+t+G.win2);setTimeout(matrixRain,1600);return}
-  if(game.tries>=game.max){tout('<span class="pin">'+v+'</span>  '+marks);tout(G.lose+'<b>'+game.pin+'</b>'+G.lose2);game=null;
-    const term=document.querySelector('.terminal');term.classList.remove('alarm');void term.offsetWidth;term.classList.add('alarm');return}
-  tout('<span class="pin">'+v+'</span>  '+marks+'   <span class="term-hint">'+(game.max-game.tries)+G.left+'</span>');
+  if(game.tries>=game.max){tout(row);tout(G.lose+'<b>'+game.pin+'</b>'+G.lose2);endGame();
+    term.classList.remove('alarm');void term.offsetWidth;term.classList.add('alarm');return}
+  tout(row+'  <span class="term-hint">'+(game.max-game.tries)+G.left+'</span>');
 }
 
 /* ============ easter egg: matrix rain ============ */
