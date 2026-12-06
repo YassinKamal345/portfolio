@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NoSub — a whole company as code · Yassin Kamal</title>
+<meta name="description" content="Case study: designing and automating with Ansible the full infrastructure of a fictional company — 25 roles, 6 VLANs, WireGuard VPN, monitoring, off-site backups and disaster drills. Rebuilt from scratch in 11 minutes." />
+<link rel="canonical" href="https://portfolio-sand-eight-20.vercel.app/writeups/nosub.html" />
+<meta name="theme-color" content="#070a0f" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://portfolio-sand-eight-20.vercel.app/writeups/nosub.html" />
+<meta property="og:title" content="NoSub — a whole company as code" />
+<meta property="og:description" content="25 Ansible roles, 6 VLANs, WireGuard, monitoring and disaster drills. Rebuilt from scratch in 11 minutes." />
+<meta property="og:image" content="https://portfolio-sand-eight-20.vercel.app/img/og-v2.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2339ff14'%3E%3E_%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#070a0f;--bg-2:#0b1018;--panel:#0e141d;--panel-2:#121a26;
+  --line:rgba(120,255,214,.14);--line-2:rgba(255,255,255,.07);
+  --txt:#e7edf3;--muted:#a3b1c2;--muted-2:#5f6e80;
+  --neon:#39ff14;--neon-soft:#7CFFB2;--cyan:#22d3ee;--violet:#a78bfa;--amber:#ffb454;--red:#ff6b6b;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 600px at 80% -10%,rgba(57,255,20,.10),transparent 60%),
+  radial-gradient(700px 500px at 0% 20%,rgba(34,211,238,.08),transparent 60%),#070a0f}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(circle at 50% 10%,#000 20%,transparent 75%)}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--neon);color:#021}
+
+/* language blocks */
+[data-l]{display:none}
+html[lang="en"] [data-l="en"],html[lang="es"] [data-l="es"]{display:revert}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(7,10,15,.78);border-bottom:1px solid var(--line-2)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{font-family:var(--mono);font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:10px;transition:.2s}
+.back:hover{color:var(--neon)}
+.back .dot{width:9px;height:9px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.back b{color:var(--txt);font-weight:700}.back b span{color:var(--neon)}
+.lang-toggle{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-radius:999px;overflow:hidden;display:flex}
+.lang-toggle button{background:transparent;color:var(--muted);border:0;padding:7px 12px;cursor:pointer;font-family:var(--mono)}
+.lang-toggle button.active{background:var(--neon);color:#021;font-weight:700}
+
+/* layout */
+.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+.wide{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{padding:64px 22px 28px}
+.eyebrow{font-family:var(--mono);color:var(--neon);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--neon)}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.08;letter-spacing:-.03em;font-weight:700}
+h1 .g{background:linear-gradient(120deg,var(--neon),var(--cyan) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--muted);font-size:1.12rem;margin-top:18px;max-width:680px}
+.sub b{color:var(--txt);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{font-family:var(--mono);font-size:.76rem;color:var(--neon-soft);border:1px solid var(--line);background:rgba(57,255,20,.04);padding:6px 12px;border-radius:999px}
+.pill.alt{color:var(--cyan);border-color:rgba(34,211,238,.25);background:rgba(34,211,238,.05)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{font-family:var(--mono);font-size:.86rem;font-weight:600;padding:11px 18px;border-radius:11px;transition:.2s;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--neon);color:#021;box-shadow:0 8px 30px rgba(57,255,20,.22)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--neon);color:var(--neon)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:34px 0 10px}
+.stat{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:16px}
+.stat .n{font-family:var(--mono);font-size:1.7rem;font-weight:700;color:var(--neon);line-height:1.1}
+.stat .l{color:var(--muted);font-size:.8rem;margin-top:4px;line-height:1.35}
+
+/* article */
+article{padding:20px 22px 40px}
+article section{padding-top:46px}
+h2{font-size:1.65rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:16px;display:flex;align-items:baseline;gap:12px}
+h2 .num{font-family:var(--mono);font-size:.85rem;color:var(--neon);font-weight:500}
+h3{font-size:1.12rem;margin:22px 0 8px}
+p{color:var(--muted);margin-bottom:14px;font-size:1.02rem}
+p b,li b,td b{color:var(--txt);font-weight:600}
+ul.list{list-style:none;margin:0 0 16px}
+ul.list li{color:var(--muted);padding:5px 0 5px 24px;position:relative;font-size:1rem}
+ul.list li::before{content:"›";position:absolute;left:6px;color:var(--neon);font-weight:700}
+code{font-family:var(--mono);font-size:.86em;color:var(--neon-soft);background:rgba(57,255,20,.06);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.callout{border:1px solid var(--line);border-left:3px solid var(--neon);background:rgba(57,255,20,.04);border-radius:12px;padding:16px 18px;margin:18px 0;color:var(--muted)}
+.callout b{color:var(--txt)}
+.callout .q{font-family:var(--mono);color:var(--neon);font-size:1.05rem}
+
+/* diagram */
+.diagram{margin:24px 0 8px;border:1px dashed var(--line);border-radius:18px;padding:22px;background:rgba(57,255,20,.02);font-family:var(--mono);font-size:.78rem}
+.d-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:stretch}
+.node{border:1px solid var(--line);background:var(--panel-2);border-radius:12px;padding:11px 12px;text-align:center}
+.node b{display:block;color:var(--txt);font-size:.86rem;margin-bottom:3px}
+.node small{color:var(--muted);font-size:.72rem;line-height:1.45;display:block}
+.node.cyan{border-color:rgba(34,211,238,.4)}
+.node.fw{border-color:var(--neon);box-shadow:0 0 26px rgba(57,255,20,.14);max-width:420px;margin:0 auto}
+.links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;height:44px}
+.links span{position:relative;display:flex;justify-content:center}
+.links span::before{content:"";width:2px;height:100%;background:repeating-linear-gradient(180deg,var(--cyan) 0 6px,transparent 6px 11px);background-size:2px 22px;animation:flow 1s linear infinite}
+.links span i{position:absolute;top:50%;transform:translateY(-50%);left:calc(50% + 8px);font-style:normal;color:var(--cyan);font-size:.68rem;white-space:nowrap}
+@keyframes flow{to{background-position:0 22px}}
+.trunk{height:26px;width:2px;background:var(--neon);margin:0 auto}
+.vlans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vlan{border:1px solid var(--line-2);background:var(--bg-2);border-radius:10px;padding:10px 11px;transition:.2s}
+.vlan:hover{border-color:var(--neon)}
+.vlan .id{color:var(--neon);font-weight:700;font-size:.74rem}
+.vlan .nm{color:var(--txt);font-size:.8rem;margin:2px 0 4px}
+.vlan small{color:var(--muted);font-size:.7rem;line-height:1.45;display:block}
+.d-foot{margin-top:14px;text-align:center;color:var(--muted);font-size:.74rem}
+.d-foot b{color:var(--amber);font-weight:500}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.92rem}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--neon);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{color:var(--muted);padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.tbl td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
+
+/* incident cards */
+.incidents{display:grid;gap:14px;margin-top:16px}
+.inc{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;transition:.25s}
+.inc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--neon),var(--cyan));transform:scaleX(0);transform-origin:left;transition:.3s}
+.inc:hover{border-color:var(--line)}
+.inc:hover::before{transform:scaleX(1)}
+.inc h4{font-size:1.05rem;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.inc h4 .k{font-family:var(--mono);font-size:.74rem;color:var(--amber)}
+.inc dl{display:grid;grid-template-columns:96px 1fr;gap:6px 14px}
+.inc dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.inc dt.s{color:var(--red)}.inc dt.c{color:var(--amber)}.inc dt.f{color:var(--neon)}
+.inc dd{color:var(--muted);font-size:.95rem}
+
+/* stack */
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stack span{font-family:var(--mono);font-size:.76rem;color:var(--cyan);background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.18);padding:5px 10px;border-radius:7px}
+
+footer{border-top:1px solid var(--line-2);margin-top:40px;padding:30px 0;text-align:center;font-family:var(--mono);font-size:.82rem;color:var(--muted-2)}
+footer a{color:var(--neon)}
+
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d-top,.links{grid-template-columns:1fr}
+  .links{height:auto}.links span{height:30px}
+  .links span:not(:first-child){display:none}
+  .vlans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inc dl{grid-template-columns:1fr}.inc dt{padding-top:6px}
+  .tbl td:first-child{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="back" href="../index.html#writeups"><span class="dot"></span><span>←</span><b>yassin<span>.kamal</span></b></a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-lang="en" class="active">EN</button><button data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="wrap hero">
+  <div class="eyebrow">writeup · infra &amp; security</div>
+  <h1><span data-l="en">NoSub: a whole company <span class="g">as code</span></span><span data-l="es">NoSub: una empresa entera <span class="g">como código</span></span></h1>
+  <p class="sub" data-l="en">How I designed and automated with Ansible the full infrastructure of a fictional company: headquarters, VPN, monitoring, off-site backups and the product the customer gets at home. <b>The whole HQ rebuilds from scratch in 11 minutes.</b></p>
+  <p class="sub" data-l="es">Cómo diseñé y automaticé con Ansible toda la infraestructura de una empresa ficticia: la sede, la VPN, la monitorización, las copias fuera de la sede y el producto que el cliente tiene en casa. <b>La sede entera se reconstruye desde cero en 11 minutos.</b></p>
+  <div class="meta">
+    <span class="pill" data-l="en">Dec 2026</span><span class="pill" data-l="es">Dic 2026</span>
+    <span class="pill" data-l="en">~10 min read</span><span class="pill" data-l="es">~10 min de lectura</span>
+    <span class="pill alt" data-l="en">Final project · team of 3</span><span class="pill alt" data-l="es">Proyecto final · equipo de 3</span>
+    <span class="pill alt" data-l="en">My role: lab, architecture &amp; platform</span><span class="pill alt" data-l="es">Mi papel: laboratorio, arquitectura y plataforma</span>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/YassinKamal345/nosub-infra" target="_blank" rel="noopener"><span data-l="en">Ansible repo</span><span data-l="es">Repo de Ansible</span> →</a>
+    <a class="btn btn-ghost" href="#problems"><span data-l="en">Jump to real problems</span><span data-l="es">Ir a los problemas reales</span> ↓</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">25</div><div class="l" data-l="en">Ansible roles · 6 playbooks</div><div class="l" data-l="es">roles de Ansible · 6 playbooks</div></div>
+    <div class="stat"><div class="n">11 min</div><div class="l" data-l="en">full HQ rebuild, 0 failures</div><div class="l" data-l="es">reconstrucción de la sede, 0 fallos</div></div>
+    <div class="stat"><div class="n">6</div><div class="l" data-l="en">VLANs + VPN + cloud link</div><div class="l" data-l="es">VLANs + VPN + enlace cloud</div></div>
+    <div class="stat"><div class="n">23</div><div class="l" data-l="en">risks analysed, 19 controls</div><div class="l" data-l="es">riesgos analizados, 19 medidas</div></div>
+  </div>
+</div>
+
+<article class="wrap">
+
+<!-- 01 -->
+<section>
+  <h2><span class="num">01</span><span data-l="en">The idea</span><span data-l="es">La idea</span></h2>
+  <div data-l="en">
+    <p>NoSub is a fictional company that sells a <b>“no-subscription box”</b>: a small mini PC (Intel N100) the customer keeps at home, with ad-blocking and self-hosted apps (music, PDF tools, photos, notes…). The company <b>maintains it remotely from its headquarters</b> over a VPN. One-off payment instead of monthly subscriptions.</p>
+    <p>The project has two halves that work together:</p>
+    <ul class="list">
+      <li><b>The headquarters</b>: the full infrastructure of a real company — firewall, VLANs, DNS, DHCP, databases, monitoring, intranet, customer portal, Git, backups and cloud.</li>
+      <li><b>The customer box</b>: the product. It's prepared, delivered, monitored and updated from HQ, automatically.</li>
+    </ul>
+  </div>
+  <div data-l="es">
+    <p>NoSub es una empresa ficticia que vende una <b>«caja sin suscripciones»</b>: un mini PC (Intel N100) que el cliente tiene en casa, con bloqueo de anuncios y apps autoalojadas (música, herramientas PDF, fotos, notas…). La empresa <b>la mantiene a distancia desde su sede</b> por VPN. Pago único en lugar de suscripciones mensuales.</p>
+    <p>El proyecto tiene dos mitades que funcionan juntas:</p>
+    <ul class="list">
+      <li><b>La sede central</b>: toda la infraestructura de una empresa real — firewall, VLANs, DNS, DHCP, bases de datos, monitorización, intranet, portal de clientes, Git, copias y cloud.</li>
+      <li><b>La caja del cliente</b>: el producto. Se prepara, se entrega, se vigila y se actualiza desde la sede, de forma automática.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <h2><span class="num">02</span><span data-l="en">My role</span><span data-l="es">Mi papel</span></h2>
+  <div data-l="en">
+    <p>We're a team of three (with Edmundo Fraga and Ramanvir Singh). Before touching the school's hardware, we validated the whole design in a lab, and <b>that lab is what I built</b>:</p>
+    <ul class="list">
+      <li>I built the <b>complete lab on my own</b>: all 5 phases, the 25 Ansible roles and the disaster drills. It's the base the team is now replicating on real hardware.</li>
+      <li>I designed the <b>architecture</b>: network, VLANs, firewall, VPN, HQ + box + cloud.</li>
+      <li>I run the lab's Proxmox server and gave my teammates access (Tailscale, Proxmox users, admin accounts created by Ansible).</li>
+      <li>I wrote and generated most of the documentation: technical and functional docs, wireframes, style guide and backlog.</li>
+      <li>In the real deployment I own the <b>platform</b> (Proxmox, Ansible, OPNsense, monitoring, cloud) and the <b>box base image and agent</b>.</li>
+    </ul>
+  </div>
+  <div data-l="es">
+    <p>Somos un equipo de tres (con Edmundo Fraga y Ramanvir Singh). Antes de tocar el hardware del centro validamos todo el diseño en un laboratorio, y <b>ese laboratorio lo monté yo</b>:</p>
+    <ul class="list">
+      <li>Monté <b>yo solo el laboratorio completo</b>: las 5 fases, los 25 roles de Ansible y los simulacros. Es la base que el equipo está replicando ahora en el hardware real.</li>
+      <li>Diseñé la <b>arquitectura</b>: red, VLANs, firewall, VPN, sede + caja + cloud.</li>
+      <li>Administro el Proxmox del laboratorio y di acceso a mis compañeros (Tailscale, usuarios de Proxmox y cuentas de administrador creadas por Ansible).</li>
+      <li>Redacté y generé gran parte de la documentación: documento técnico y funcional, wireframes, guía de estilos y backlog.</li>
+      <li>En la implantación real me encargo de la <b>plataforma</b> (Proxmox, Ansible, OPNsense, monitorización, cloud) y de la <b>imagen base y el agente de la caja</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 -->
+<section>
+  <h2><span class="num">03</span><span data-l="en">Architecture</span><span data-l="es">Arquitectura</span></h2>
+  <p data-l="en">Everything runs on <b>Proxmox VE</b>: servers are LXC containers and a few VMs (~12 machines, 3 distros: Debian 13, Rocky Linux 10, Ubuntu 24.04). OPNsense sits in the middle and every network is segmented by role.</p>
+  <p data-l="es">Todo corre sobre <b>Proxmox VE</b>: los servidores son contenedores LXC y algunas VMs (~12 máquinas, 3 distribuciones: Debian 13, Rocky Linux 10 y Ubuntu 24.04). OPNsense está en el centro y cada red está segmentada según su función.</p>
+</section>
+</article>
+
+<div class="wide">
+  <div class="diagram" role="img" aria-label="NoSub architecture: customer box, cloud VPS and remote workers connect through WireGuard to an OPNsense firewall that segments six VLANs.">
+    <div class="d-top">
+      <div class="node cyan"><b>🏠 <span data-l="en">Customer box</span><span data-l="es">Caja del cliente</span></b><small>AdGuard · apps · nftables</small></div>
+      <div class="node cyan"><b>☁️ <span data-l="en">Cloud VPS</span><span data-l="es">VPS cloud</span></b><small><span data-l="en">status page · off-site backups · VPN entry</span><span data-l="es">página de estado · copias externas · entrada VPN</span></small></div>
+      <div class="node cyan"><b>💻 <span data-l="en">Remote workers</span><span data-l="es">Teletrabajo</span></b><small><span data-l="en">road warriors</span><span data-l="es">acceso remoto</span></small></div>
+    </div>
+    <div class="links"><span><i>WireGuard</i></span><span><i>WireGuard</i></span><span><i>WireGuard</i></span></div>
+    <div class="node fw"><b>🛡️ OPNsense</b><small><span data-l="en">firewall · DMZ · WireGuard · TOTP · rules generated from the repo</span><span data-l="es">firewall · DMZ · WireGuard · TOTP · reglas generadas desde el repo</span></small></div>
+    <div class="trunk"></div>
+    <div class="vlans">
+      <div class="vlan"><div class="id">VLAN 10</div><div class="nm" data-l="en">Management</div><div class="nm" data-l="es">Gestión</div><small>Proxmox · GNS3</small></div>
+      <div class="vlan"><div class="id">VLAN 20</div><div class="nm" data-l="en">Servers</div><div class="nm" data-l="es">Servidores</div><small>Gitea · Bind9 · Kea · Squid · PostgreSQL · Prometheus + Grafana · Wiki.js · Nextcloud</small></div>
+      <div class="vlan"><div class="id">VLAN 30</div><div class="nm">DMZ</div><small><span data-l="en">customer portal · Traefik HTTPS · k3s</span><span data-l="es">portal de clientes · Traefik HTTPS · k3s</span></small></div>
+      <div class="vlan"><div class="id">VLAN 40</div><div class="nm" data-l="en">Staff</div><div class="nm" data-l="es">Empleados</div><small><span data-l="en">workstations</span><span data-l="es">puestos de trabajo</span></small></div>
+      <div class="vlan"><div class="id">VLAN 50</div><div class="nm" data-l="en">Guests</div><div class="nm" data-l="es">Invitados</div><small><span data-l="en">Internet only</span><span data-l="es">solo Internet</span></small></div>
+      <div class="vlan"><div class="id">VLAN 60</div><div class="nm" data-l="en">Box lab</div><div class="nm" data-l="es">Lab de cajas</div><small><span data-l="en">prepare new boxes</span><span data-l="es">preparar cajas nuevas</span></small></div>
+    </div>
+    <div class="d-foot">⚙️ Proxmox VE · <b>25 Ansible roles</b> · nosub-infra</div>
+  </div>
+</div>
+
+<article class="wrap">
+
+<!-- 04 -->
+<section>
+  <h2><span class="num">04</span><span data-l="en">One rule: if it's not in Git, it doesn't exist</span><span data-l="es">Una regla: lo que no está en Git no existe</span></h2>
+  <div data-l="en">
+    <p>Nothing is configured by hand. The entire infrastructure is <b>Ansible code in a single repository</b> (<code>nosub-infra</code>): 25 roles, 6 playbooks and ~10,000 lines of YAML, Jinja2, Python, Bash and Markdown. Even the network diagrams are generated from code.</p>
+    <div class="callout"><span class="q">$ ansible-playbook sede.yml</span><br>Destroy the whole HQ, run one command, and <b>11 minutes later everything is back</b>. A second run reports <b>0 changes</b> (idempotent). A new customer box is prepared and delivered with a single command too.</div>
+    <p>Some pieces weren't covered by existing modules, so I wrote them. For example, OPNsense is configured by a <b>Python script</b> that downloads its <code>config.xml</code>, applies the rules defined in the repo, and restores it.</p>
+  </div>
+  <div data-l="es">
+    <p>Nada se configura a mano. Toda la infraestructura es <b>código Ansible en un único repositorio</b> (<code>nosub-infra</code>): 25 roles, 6 playbooks y ~10.000 líneas de YAML, Jinja2, Python, Bash y Markdown. Hasta los diagramas de red se generan con código.</p>
+    <div class="callout"><span class="q">$ ansible-playbook sede.yml</span><br>Destruyes la sede entera, lanzas un comando y <b>11 minutos después todo vuelve a estar en marcha</b>. Una segunda pasada da <b>0 cambios</b> (idempotente). Una caja nueva también se prepara y entrega con un solo comando.</div>
+    <p>Algunas piezas no estaban cubiertas por módulos existentes, así que las escribí. Por ejemplo, OPNsense se configura con un <b>script en Python</b> que descarga su <code>config.xml</code>, aplica las reglas definidas en el repo y lo restaura.</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section>
+  <h2><span class="num">05</span><span data-l="en">Security decisions</span><span data-l="es">Decisiones de seguridad</span></h2>
+  <p data-l="en">Security wasn't an add-on at the end; these are the controls built into the design and why:</p>
+  <p data-l="es">La seguridad no se añadió al final; estos son los controles que forman parte del diseño y por qué:</p>
+  <table class="tbl" data-l="en">
+    <thead><tr><th>Control</th><th>What and why</th></tr></thead>
+    <tbody>
+      <tr><td>Segmentation</td><td>6 VLANs + DMZ. Public services (portal, k3s) live in the DMZ; guests only get Internet. A compromised service can't reach the rest.</td></tr>
+      <tr><td>2FA on the firewall</td><td><b>TOTP</b> on the OPNsense web UI. Seeds are derived with HKDF from the Vault and rotated by version.</td></tr>
+      <tr><td>Own PKI</td><td>Internal HTTPS through Traefik with an <b>own CA</b> (“NoSub CA”, EC P-256 with <b>name constraints</b>, so it can only sign internal names). Automatic renewal.</td></tr>
+      <tr><td>Secrets</td><td><b>Ansible Vault</b>; the Vault password is never in the repo.</td></tr>
+      <tr><td>Least privilege</td><td>Proxmox API used with its own user and token; PostgreSQL with one database per app, <code>pg_hba</code> by IP and SCRAM auth.</td></tr>
+      <tr><td>Egress control</td><td>Squid outbound proxy, so servers don't talk to the Internet freely.</td></tr>
+      <tr><td>Hardening</td><td>Hardened SSH, automatic patches (unattended-upgrades / dnf-automatic) with an alert if they stop or a reboot is pending, 30-day logs.</td></tr>
+      <tr><td>Backups</td><td><b>restic</b>: encrypted, <b>append-only</b> and off-site, so ransomware on HQ can't delete them.</td></tr>
+      <tr><td>Customer portal</td><td>Own Flask app with login rate-limiting and a privacy page; usage data is pseudonymised and opt-in (GDPR).</td></tr>
+    </tbody>
+  </table>
+  <table class="tbl" data-l="es">
+    <thead><tr><th>Control</th><th>Qué y por qué</th></tr></thead>
+    <tbody>
+      <tr><td>Segmentación</td><td>6 VLANs + DMZ. Los servicios públicos (portal, k3s) viven en la DMZ y los invitados solo tienen Internet. Un servicio comprometido no llega al resto.</td></tr>
+      <tr><td>2FA en el firewall</td><td><b>TOTP</b> en la web de OPNsense. Las semillas se derivan con HKDF desde el Vault y rotan por versión.</td></tr>
+      <tr><td>PKI propia</td><td>HTTPS interno con Traefik y una <b>CA propia</b> («NoSub CA», EC P-256 con <b>name constraints</b>, así que solo puede firmar nombres internos). Renovación automática.</td></tr>
+      <tr><td>Secretos</td><td><b>Ansible Vault</b>; la contraseña del Vault nunca está en el repo.</td></tr>
+      <tr><td>Mínimo privilegio</td><td>API de Proxmox con usuario y token propios; PostgreSQL con una base por aplicación, <code>pg_hba</code> por IP y autenticación SCRAM.</td></tr>
+      <tr><td>Control de salida</td><td>Proxy de salida Squid, para que los servidores no hablen libremente con Internet.</td></tr>
+      <tr><td>Bastionado</td><td>SSH endurecido, parches automáticos (unattended-upgrades / dnf-automatic) con alerta si se paran o hay reinicio pendiente, logs de 30 días.</td></tr>
+      <tr><td>Copias</td><td><b>restic</b>: cifradas, <b>append-only</b> y fuera de la sede, para que un ransomware en la sede no pueda borrarlas.</td></tr>
+      <tr><td>Portal de clientes</td><td>App propia en Flask con límite de intentos de login y página de privacidad; los datos de uso son pseudonimizados y con consentimiento (RGPD).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 06 -->
+<section id="problems">
+  <h2><span class="num">06</span><span data-l="en">Real problems I had to solve</span><span data-l="es">Problemas reales que tuve que resolver</span></h2>
+  <p data-l="en">The best part of a lab is that it breaks. These are six real issues, written as symptom → root cause → fix:</p>
+  <p data-l="es">Lo mejor de un laboratorio es que se rompe. Estos son seis problemas reales, contados como síntoma → causa → solución:</p>
+
+  <div data-l="en"><div class="incidents">
+    <div class="inc"><h4><span class="k">#1</span>Gitea unreachable over the VPN</h4><dl>
+      <dt class="s">Symptom</dt><dd>My Mac couldn't load Gitea through Tailscale.</dd>
+      <dt class="c">Cause</dt><dd>Tailscale's SNAT combined with Proxmox bridge filtering (<code>br_netfilter</code>) un-NATed the replies too early, and OPNsense dropped them.</dd>
+      <dt class="f">Fix</dt><dd>Disabled SNAT on subnet routes and routed the Tailscale range explicitly in OPNsense.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#2</span>The firewall locked itself out</h4><dl>
+      <dt class="s">Symptom</dt><dd>After a test with a wrong password, the control node lost SSH access to OPNsense.</dd>
+      <dt class="c">Cause</dt><dd>The script retried 6 times, so OPNsense put the control node on its SSH blocklist.</dd>
+      <dt class="f">Fix</dt><dd>Diagnosed through the VM's <b>serial console</b>; removed retries on authentication errors.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#3</span>An isolation gap in the firewall rules</h4><dl>
+      <dt class="s">Symptom</dt><dd>Servers could reach the firewall's web UI, which they shouldn't.</dd>
+      <dt class="c">Cause</dt><dd>In OPNsense, rules applied to several interfaces are evaluated <b>before</b> single-interface rules, regardless of their order.</dd>
+      <dt class="f">Fix</dt><dd>Rewrote the policy with per-interface rules and re-tested isolation.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#4</span>A “successful” 0-byte backup</h4><dl>
+      <dt class="s">Symptom</dt><dd>The backup job reported success, but the status page flagged it.</dd>
+      <dt class="c">Cause</dt><dd><code>bzip2</code> was missing on Rocky Linux, so the restic binary was extracted empty and the job “finished” without backing anything up.</dd>
+      <dt class="f">Fix</dt><dd>Added the dependency and a check on the result, not just the exit code.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#5</span>Bugs that only appear after a power cut</h4><dl>
+      <dt class="s">Symptom</dt><dd>During the power-outage drill, monitoring and DHCP didn't come back on their own.</dd>
+      <dt class="c">Cause</dt><dd>On a cold boot, node_exporter and Kea started before their network interface was ready, and gave up.</dd>
+      <dt class="f">Fix</dt><dd>Retries on start-up plus a new alert. Now HQ recovers alone in ~3 minutes and notifies my phone.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#6</span>The real hardware wasn't what we designed for</h4><dl>
+      <dt class="s">Symptom</dt><dd>A photo of the school's rack showed Cisco 2610XM/2620/2621 routers with serial links and an HP ProCurve switch.</dd>
+      <dt class="c">Cause</dt><dd>The original physical design assumed different equipment.</dd>
+      <dt class="f">Fix</dt><dd>Redesigned it with /30 serial links and OSPF, added an HP template, and rehearsed it in GNS3 with FRR routers connected to a real VLAN.</dd></dl></div>
+  </div></div>
+
+  <div data-l="es"><div class="incidents">
+    <div class="inc"><h4><span class="k">#1</span>Gitea no cargaba por la VPN</h4><dl>
+      <dt class="s">Síntoma</dt><dd>Mi Mac no cargaba Gitea a través de Tailscale.</dd>
+      <dt class="c">Causa</dt><dd>El SNAT de Tailscale, junto con el filtrado de puentes de Proxmox (<code>br_netfilter</code>), deshacía el NAT de las respuestas antes de tiempo y OPNsense las descartaba.</dd>
+      <dt class="f">Solución</dt><dd>Desactivar el SNAT de las rutas de subred y enrutar el rango de Tailscale de forma explícita en OPNsense.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#2</span>El firewall se bloqueaba a sí mismo</h4><dl>
+      <dt class="s">Síntoma</dt><dd>Tras una prueba con contraseña errónea, el nodo de control perdía el acceso SSH a OPNsense.</dd>
+      <dt class="c">Causa</dt><dd>El script reintentaba 6 veces, así que OPNsense metía al nodo de control en su lista de bloqueo SSH.</dd>
+      <dt class="f">Solución</dt><dd>Diagnosticado por la <b>consola serie</b> de la VM; se quitaron los reintentos ante errores de autenticación.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#3</span>Un fallo de aislamiento en las reglas</h4><dl>
+      <dt class="s">Síntoma</dt><dd>Los servidores llegaban a la web del firewall, y no debían.</dd>
+      <dt class="c">Causa</dt><dd>En OPNsense, las reglas que afectan a varias interfaces se evalúan <b>antes</b> que las de una sola, sin importar el orden.</dd>
+      <dt class="f">Solución</dt><dd>Rehacer la política con reglas por interfaz y volver a probar el aislamiento.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#4</span>Una copia «correcta» de 0 bytes</h4><dl>
+      <dt class="s">Síntoma</dt><dd>La copia decía que había terminado bien, pero la página de estado la marcó.</dd>
+      <dt class="c">Causa</dt><dd>En Rocky Linux faltaba <code>bzip2</code>, así que el binario de restic quedaba vacío y la copia «terminaba» sin copiar nada.</dd>
+      <dt class="f">Solución</dt><dd>Añadir la dependencia y comprobar el resultado, no solo el código de salida.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#5</span>Fallos que solo aparecen tras un corte de luz</h4><dl>
+      <dt class="s">Síntoma</dt><dd>En el simulacro de corte de luz, la monitorización y el DHCP no volvían solos.</dd>
+      <dt class="c">Causa</dt><dd>En un arranque en frío, node_exporter y Kea arrancaban antes de que su interfaz de red estuviera lista y se rendían.</dd>
+      <dt class="f">Solución</dt><dd>Reintentos al arrancar y una alerta nueva. Ahora la sede se recupera sola en ~3 minutos y avisa al móvil.</dd></dl></div>
+    <div class="inc"><h4><span class="k">#6</span>El hardware real no era el previsto</h4><dl>
+      <dt class="s">Síntoma</dt><dd>Una foto del rack del centro mostró routers Cisco 2610XM/2620/2621 con enlaces serie y un switch HP ProCurve.</dd>
+      <dt class="c">Causa</dt><dd>El diseño físico original contaba con otro material.</dd>
+      <dt class="f">Solución</dt><dd>Rediseñarlo con enlaces serie /30 y OSPF, añadir una plantilla para HP y ensayarlo en GNS3 con routers FRR conectados a una VLAN real.</dd></dl></div>
+  </div></div>
+</section>
+
+<!-- 07 -->
+<section>
+  <h2><span class="num">07</span><span data-l="en">Resilience: testing the worst case</span><span data-l="es">Resiliencia: probar el peor caso</span></h2>
+  <div data-l="en">
+    <ul class="list">
+      <li><b>Risk plan:</b> 23 risks scored by probability × impact, 19 controls. All red and yellow risks are closed except one that needs hardware (an external backup disk).</li>
+      <li><b>Contingency plan:</b> 12 scenarios with steps, RTO and RPO.</li>
+      <li><b>Restore drill:</b> real backups restored in parallel without touching production — <b>14/14 checks in ~1 minute</b>.</li>
+      <li><b>Power-outage drill:</b> HQ is switched off abruptly; it comes back alone, in order, in ~3 minutes, and alerts my phone via ntfy. It found two real bugs (see #5).</li>
+      <li><b>Monitoring:</b> Prometheus, Grafana, blackbox and Alertmanager, with a dashboard row showing real data from each customer box, plus a public status page (Gatus) on the cloud VPS.</li>
+    </ul>
+  </div>
+  <div data-l="es">
+    <ul class="list">
+      <li><b>Plan de riesgos:</b> 23 riesgos valorados por probabilidad × impacto y 19 medidas. Todos los rojos y amarillos están cerrados salvo uno que depende de hardware (un disco externo para las copias).</li>
+      <li><b>Plan de contingencia:</b> 12 escenarios con pasos, RTO y RPO.</li>
+      <li><b>Simulacro de restauración:</b> recupera copias reales en paralelo sin tocar producción — <b>14/14 comprobaciones en ~1 minuto</b>.</li>
+      <li><b>Simulacro de corte de luz:</b> se apaga la sede de golpe; vuelve sola, en orden, en ~3 minutos, y avisa al móvil por ntfy. Encontró dos fallos reales (ver #5).</li>
+      <li><b>Monitorización:</b> Prometheus, Grafana, blackbox y Alertmanager, con una fila del panel con datos reales de cada caja, y una página de estado pública (Gatus) en el VPS cloud.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 -->
+<section>
+  <h2><span class="num">08</span><span data-l="en">What I learned</span><span data-l="es">Qué aprendí</span></h2>
+  <div data-l="en">
+    <ul class="list">
+      <li><b>Automation is a security control.</b> If everything is code, every change is reviewed, versioned and reproducible, and a compromised server can simply be rebuilt.</li>
+      <li><b>Test the result, not the exit code.</b> The 0-byte backup taught me that “success” means nothing until you check what was produced.</li>
+      <li><b>Firewalls do exactly what you write, not what you mean.</b> Rule evaluation order matters, so isolation has to be tested, not assumed.</li>
+      <li><b>Break things on purpose.</b> Drills found bugs that normal use never would have.</li>
+    </ul>
+    <p>We work in monthly Scrum sprints with a ~90-task backlog, every change ships with automated tests (<code>probar-red</code>, <code>probar-vpn</code>, <code>probar-cajas</code>…), and I used Claude Code as an engineering assistant for design, Ansible code, debugging and docs.</p>
+  </div>
+  <div data-l="es">
+    <ul class="list">
+      <li><b>La automatización es un control de seguridad.</b> Si todo es código, cada cambio se revisa, queda versionado y es reproducible, y un servidor comprometido simplemente se reconstruye.</li>
+      <li><b>Comprueba el resultado, no el código de salida.</b> La copia de 0 bytes me enseñó que «terminado bien» no significa nada hasta que miras lo que se ha generado.</li>
+      <li><b>Un firewall hace lo que escribes, no lo que quieres decir.</b> El orden en que se evalúan las reglas importa, así que el aislamiento hay que probarlo, no suponerlo.</li>
+      <li><b>Rompe las cosas a propósito.</b> Los simulacros encontraron fallos que el uso normal nunca habría sacado.</li>
+    </ul>
+    <p>Trabajamos con sprints mensuales de Scrum y un backlog de ~90 tareas, cada cambio va con pruebas automáticas (<code>probar-red</code>, <code>probar-vpn</code>, <code>probar-cajas</code>…), y usé Claude Code como asistente de ingeniería para diseño, código Ansible, depuración y documentación.</p>
+  </div>
+</section>
+
+<!-- 09 -->
+<section>
+  <h2><span class="num">09</span><span data-l="en">Status &amp; next steps</span><span data-l="es">Estado y próximos pasos</span></h2>
+  <div data-l="en">
+    <p><b>Lab: done</b> — all 5 phases built and verified. <b>Real deployment: starting.</b> On 2 December we installed Proxmox on the school's HP ProLiant server. Next: move the cloud VPS to Oracle Cloud, apply the configs to the real Cisco/HP gear, add an external backup disk, and build automatic box enrolment. Final defence: May 2027.</p>
+  </div>
+  <div data-l="es">
+    <p><b>Laboratorio: terminado</b> — las 5 fases montadas y verificadas. <b>Implantación real: empezando.</b> El 2 de diciembre instalamos Proxmox en el servidor HP ProLiant del centro. Lo siguiente: pasar el VPS a Oracle Cloud, aplicar las configuraciones al material Cisco/HP real, añadir un disco externo para las copias y desarrollar el alta automática de cajas. Defensa final: mayo de 2027.</p>
+  </div>
+  <h3>Stack</h3>
+  <div class="stack"><span>Proxmox VE</span><span>Ansible</span><span>OPNsense</span><span>WireGuard</span><span>Bind9</span><span>Kea</span><span>PostgreSQL</span><span>Prometheus</span><span>Grafana</span><span>Alertmanager</span><span>Traefik</span><span>Squid</span><span>k3s</span><span>Gitea</span><span>restic</span><span>Gatus</span><span>Flask</span><span>GNS3</span><span>Cisco IOS</span><span>Debian</span><span>Rocky Linux</span><span>Ubuntu</span></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/YassinKamal345/nosub-infra" target="_blank" rel="noopener"><span data-l="en">See the code</span><span data-l="es">Ver el código</span> →</a>
+    <a class="btn btn-ghost" href="../index.html#projects"><span data-l="en">← Back to projects</span><span data-l="es">← Volver a proyectos</span></a>
+  </div>
+</section>
+
+</article>
+
+<footer><div class="wrap">© <span id="year"></span> Yassin Kamal · <a href="../index.html">portfolio</a></div></footer>
+
+<script>
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l);b.setAttribute('aria-pressed',b.dataset.lang===l)});
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang-toggle button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+setLang(l);
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

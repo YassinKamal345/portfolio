@@ -249,6 +249,26 @@ a.chip:hover{border-color:var(--neon);color:var(--neon)}
 .arch-foot{margin-top:14px;color:var(--muted);font-size:.7rem}
 .arch-foot b{color:var(--amber);font-weight:500}
 
+/* ===================== WRITEUPS ===================== */
+.wr-list{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:40px}
+.wr-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;transition:.28s}
+.wr-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--neon),var(--cyan));transform:scaleX(0);transform-origin:left;transition:.3s}
+a.wr-card:hover{transform:translateY(-5px);border-color:var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+a.wr-card:hover::before{transform:scaleX(1)}
+.wr-meta{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-bottom:14px}
+.wr-date{color:var(--cyan)}
+.wr-dot{width:4px;height:4px;border-radius:50%;background:var(--muted-2)}
+.wr-tag{color:var(--amber);border:1px solid rgba(255,180,84,.3);padding:3px 9px;border-radius:999px}
+.wr-card h3{font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin-bottom:14px}
+.wr-card p{color:var(--muted);font-size:1rem;line-height:1.65;margin-bottom:18px}
+.wr-card p b{color:var(--txt);font-weight:600}
+.wr-card .tech{margin-top:auto}
+.wr-go{font-family:var(--mono);font-size:.86rem;color:var(--neon);margin-top:4px;transition:.2s}
+a.wr-card:hover .wr-go{letter-spacing:.02em}
+.wr-card.soon{border-style:dashed;opacity:.75}
+.wr-card.soon h3{font-size:1.2rem}
+@media(max-width:900px){.wr-list{grid-template-columns:1fr}}
+
 /* ===================== SKILLS ===================== */
 .skills-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:40px;align-items:start}
 .skill-cat{margin-bottom:26px}
@@ -382,6 +402,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
     <nav class="nav-links" id="navlinks">
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#writeups" data-i18n="nav.writeups">Writeups</a>
       <a href="#skills" data-i18n="nav.skills">Skills</a>
       <a href="#path" data-i18n="nav.path">Path</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -486,11 +507,12 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
             <ul class="feat-list">
               <li data-i18n="proj.lab.l1"><b>OPNsense</b> firewall with <b>6 VLANs</b>, DNS, DHCP and a reverse proxy</li>
               <li data-i18n="proj.lab.l2"><b>PostgreSQL</b>, <b>Gitea</b> and monitoring with <b>Prometheus</b> + <b>Grafana</b></li>
-              <li data-i18n="proj.lab.l3">Everything deployed with <b>Ansible</b> (nosub-infra) — rebuilt from scratch in minutes</li>
+              <li data-i18n="proj.lab.l3">Everything deployed with <b>Ansible</b> (25 roles) — the whole HQ <b>rebuilds from scratch in 11 minutes</b></li>
               <li data-i18n="proj.lab.l4">Hardening &amp; closure: <b>TOTP on OPNsense</b>, risk analysis, a power-outage drill and a <b>GNS3</b> rehearsal</li>
             </ul>
             <div class="tech"><span>Proxmox</span><span>OPNsense</span><span>VLANs</span><span>WireGuard</span><span>Ansible</span><span>PostgreSQL</span><span>Prometheus</span><span>Grafana</span><span>Gitea</span><span>GNS3</span></div>
             <div class="card-links">
+              <a href="writeups/nosub.html" data-i18n="proj.wr">Read the writeup →</a>
               <a href="https://github.com/YassinKamal345/nosub-infra" target="_blank" rel="noopener" data-i18n="proj.soon">GitHub (Ansible repo) →</a>
             </div>
           </div>
@@ -503,7 +525,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
               <div class="vl">DNS/DHCP</div><div class="vl">Proxy</div><div class="vl">PostgreSQL</div>
               <div class="vl">Gitea</div><div class="vl">Prometheus</div><div class="vl">Grafana</div>
             </div>
-            <div class="arch-foot">⚙️ Proxmox · <b>ansible-playbook site.yml</b></div>
+            <div class="arch-foot">⚙️ Proxmox · <b>ansible-playbook sede.yml</b></div>
           </div>
         </div>
       </article>
@@ -616,6 +638,30 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
         </div>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<!-- WRITEUPS -->
+<section id="writeups">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="wr.eyebrow">cat ~/writeups/*.md</div>
+    <h2 class="title" data-i18n="wr.title">Writeups &amp; <b>case studies</b></h2>
+    <p class="lead" data-i18n="wr.lead">How I think, not just what I built: the problem, the decisions and what broke along the way.</p>
+    <div class="wr-list">
+      <a class="wr-card reveal" href="writeups/nosub.html">
+        <div class="wr-meta"><span class="wr-date" data-i18n="wr.nosub.date">Dec 2026</span><span class="wr-dot"></span><span data-i18n="wr.nosub.time">~10 min read</span></div>
+        <h3 data-i18n="wr.nosub.t">NoSub: a whole company as code</h3>
+        <p data-i18n="wr.nosub.d">How I built and automated the infrastructure of a fictional company with 25 Ansible roles: segmentation, VPN, own CA, monitoring, off-site backups, disaster drills and six real problems I had to debug.</p>
+        <div class="tech"><span>Ansible</span><span>OPNsense</span><span>WireGuard</span><span>Proxmox</span><span>Prometheus</span><span>restic</span></div>
+        <span class="wr-go" data-i18n="wr.read">Read writeup →</span>
+      </a>
+      <div class="wr-card soon reveal">
+        <div class="wr-meta"><span class="wr-tag" data-i18n="wr.soon.tag">Coming soon</span></div>
+        <h3 data-i18n="wr.soon.t">Raikko: web app pentest report</h3>
+        <p data-i18n="wr.soon.d">A full assessment of my own Laravel store: scope, findings, impact, fixes and retest, written like a real client report.</p>
+        <div class="tech"><span>Burp Suite</span><span>OWASP Top 10</span><span>Laravel</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -782,7 +828,7 @@ const I18N = {
     "proj.lab.d":"A fictional company selling a <b>mini-PC \"box\"</b> so customers run their own services at home with <b>zero subscriptions</b>: AdGuard, in-house apps and a <b>WireGuard VPN</b> back to HQ. We built the headquarters as a lab on <b>Proxmox</b>, in an isolated virtual network.",
     "proj.lab.l1":"<b>OPNsense</b> firewall with <b>6 VLANs</b>, DNS, DHCP and a reverse proxy",
     "proj.lab.l2":"<b>PostgreSQL</b>, <b>Gitea</b> and monitoring with <b>Prometheus</b> + <b>Grafana</b>",
-    "proj.lab.l3":"Everything deployed with <b>Ansible</b> (nosub-infra) — rebuilt from scratch in minutes",
+    "proj.lab.l3":"Everything deployed with <b>Ansible</b> (25 roles) — the whole HQ <b>rebuilds from scratch in 11 minutes</b>",
     "proj.lab.l4":"Hardening &amp; closure: <b>TOTP on OPNsense</b>, risk analysis, a power-outage drill and a <b>GNS3</b> rehearsal",
     "arch.box":"Customer box",
     "proj.key.t":"Python Keylogger <span class=\"edu\">· edu</span>",
@@ -835,7 +881,20 @@ const I18N = {
     "ss.comm.t":"Communication",
     "ss.comm.d":"Explaining technical issues to <b>non-technical users</b>, in Spanish, Catalan, English or French.",
     "ss.learn.t":"Self-learning",
-    "ss.learn.d":"Python for security, web development and the <b>Google Cybersecurity</b> certificate, all learned on my own."
+    "ss.learn.d":"Python for security, web development and the <b>Google Cybersecurity</b> certificate, all learned on my own.",
+    "nav.writeups":"Writeups",
+    "proj.wr":"Read the writeup →",
+    "wr.eyebrow":"cat ~/writeups/*.md",
+    "wr.title":"Writeups &amp; <b>case studies</b>",
+    "wr.lead":"How I think, not just what I built: <b>the problem, the decisions</b> and <b>what broke</b> along the way.",
+    "wr.nosub.date":"Dec 2026",
+    "wr.nosub.time":"~10 min read",
+    "wr.nosub.t":"NoSub: a whole company as code",
+    "wr.nosub.d":"How I built and automated the infrastructure of a fictional company with <b>25 Ansible roles</b>: segmentation, VPN, own CA, monitoring, off-site backups, disaster drills and <b>six real problems</b> I had to debug.",
+    "wr.read":"Read writeup →",
+    "wr.soon.tag":"Coming soon",
+    "wr.soon.t":"Raikko: web app pentest report",
+    "wr.soon.d":"A full assessment of my own Laravel store: scope, findings, impact, fixes and retest, written like a <b>real client report</b>."
   },
   es:{
     "nav.about":"Sobre mí","nav.projects":"Proyectos","nav.skills":"Skills","nav.path":"Trayectoria","nav.contact":"Contacto",
@@ -854,7 +913,7 @@ const I18N = {
     "proj.lab.d":"Una empresa ficticia que vende una <b>\"caja\" (mini PC)</b> para que el cliente tenga sus servicios en casa <b>sin pagar suscripciones</b>: AdGuard, apps propias y <b>VPN WireGuard</b> hasta la sede. Montamos la sede central como laboratorio en <b>Proxmox</b>, en una red virtual aislada.",
     "proj.lab.l1":"Firewall <b>OPNsense</b> con <b>6 VLANs</b>, DNS, DHCP y proxy inverso",
     "proj.lab.l2":"<b>PostgreSQL</b>, <b>Gitea</b> y monitorización con <b>Prometheus</b> + <b>Grafana</b>",
-    "proj.lab.l3":"Todo desplegado con <b>Ansible</b> (nosub-infra) — se reconstruye desde cero en minutos",
+    "proj.lab.l3":"Todo desplegado con <b>Ansible</b> (25 roles) — la sede entera <b>se reconstruye desde cero en 11 minutos</b>",
     "proj.lab.l4":"Seguridad y cierre: <b>TOTP en OPNsense</b>, análisis de riesgos, simulacro de corte de luz y ensayo en <b>GNS3</b>",
     "arch.box":"Caja del cliente",
     "proj.key.t":"Keylogger en Python <span class=\"edu\">· edu</span>",
@@ -907,7 +966,20 @@ const I18N = {
     "ss.comm.t":"Comunicación",
     "ss.comm.d":"Explicar lo técnico a <b>usuarios que no son de IT</b>, en español, catalán, inglés o francés.",
     "ss.learn.t":"Aprendizaje autónomo",
-    "ss.learn.d":"Python para seguridad, desarrollo web y el certificado <b>Google Cybersecurity</b>, aprendidos por mi cuenta."
+    "ss.learn.d":"Python para seguridad, desarrollo web y el certificado <b>Google Cybersecurity</b>, aprendidos por mi cuenta.",
+    "nav.writeups":"Writeups",
+    "proj.wr":"Leer el writeup →",
+    "wr.eyebrow":"cat ~/writeups/*.md",
+    "wr.title":"Writeups y <b>casos prácticos</b>",
+    "wr.lead":"Cómo pienso, no solo qué he hecho: <b>el problema, las decisiones</b> y <b>lo que se rompió</b> por el camino.",
+    "wr.nosub.date":"Dic 2026",
+    "wr.nosub.time":"~10 min de lectura",
+    "wr.nosub.t":"NoSub: una empresa entera como código",
+    "wr.nosub.d":"Cómo monté y automaticé la infraestructura de una empresa ficticia con <b>25 roles de Ansible</b>: segmentación, VPN, CA propia, monitorización, copias fuera de la sede, simulacros de desastre y <b>seis problemas reales</b> que tuve que depurar.",
+    "wr.read":"Leer el writeup →",
+    "wr.soon.tag":"Próximamente",
+    "wr.soon.t":"Raikko: informe de pentest web",
+    "wr.soon.d":"Una auditoría completa de mi propia tienda en Laravel: alcance, hallazgos, impacto, correcciones y verificación, redactada como un <b>informe real para un cliente</b>."
   }
 };
 
