@@ -396,6 +396,16 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 #boot .skip{margin-top:14px;font-size:.72rem;color:var(--muted-2)}
 @media(prefers-reduced-motion:reduce){#boot{display:none}.title.glitch{animation:none}}
 
+/* game + easter eggs */
+.term-out .ok{color:var(--neon)}.term-out .warn{color:var(--amber)}
+.term-out .pin{letter-spacing:.35em;color:#fff;font-weight:700}
+.terminal.alarm{animation:alarm .6s 2}
+@keyframes alarm{50%{box-shadow:0 0 0 2px #ff4d4d,0 0 40px rgba(255,77,77,.5)}}
+.terminal.pwned{animation:pwned 1.2s 1}
+@keyframes pwned{30%{box-shadow:0 0 0 2px var(--neon),0 0 60px rgba(57,255,20,.6)}}
+#matrix{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;transition:opacity .6s}
+#matrix.on{opacity:1}
+
 /* reveal animation */
 .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -426,6 +436,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 </head>
 <body>
 <canvas id="bgnet" aria-hidden="true"></canvas>
+<canvas id="matrix" aria-hidden="true"></canvas>
 <div id="progress" aria-hidden="true"></div>
 <div id="boot" aria-hidden="true"><div class="box"><div class="logo">&gt;_ yassin.kamal</div><div id="bootlines"></div><div class="bar"><i id="bootbar"></i></div><div class="skip">press any key or click to skip</div></div></div>
 <nav id="route" aria-label="Sections"><div class="rail"></div><div class="fill"></div><div class="pkt"></div></nav>
@@ -1073,7 +1084,7 @@ function typeLoop(){
 /* ============ interactive terminal ============ */
 const T={
  en:{hint:"Type <span class='c'>help</span> to explore, or click a command.",
-  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
+  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>hack</span>       try to break into my lab 😈\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
   whoami:"<b>Yassin Kamal</b> — final-year ASIX student in Barcelona, IT Support Intern @ Ukio, on the path to <b>penetration testing</b>.",
   projects:"<b>12 projects</b>, highlights:\n  NoSub      → infra as code, 25 Ansible roles\n  WinAudit   → Windows security auditor\n  NetScanner → TCP host/port scanner\n  PassKit    → passwords + HIBP breach check\n  Raikko     → Laravel store with hardening\nType <span class='c'>goto projects</span> to see them all.",
   nosub:"<b>NoSub</b>: a whole company as code.\n6 VLANs · WireGuard · own CA · Prometheus · restic\nHQ rebuilds from scratch in <b>11 minutes</b>.\n→ <a href='writeups/nosub.html'>read the writeup</a>",
@@ -1086,9 +1097,22 @@ const T={
   exit:"There is no exit. Scroll down instead ↓",
   goto:"Jumping to ",
   nf:"command not found: ",nf2:". Type <span class='c'>help</span>.",
-  lang:"Language set to English."},
+  lang:"Language set to English.",
+  lsa:".secret  about.txt  projects/  writeups/  certs/  contact.txt",
+  secret:"Some codes still work: ↑ ↑ ↓ ↓ ← → ← → B A",
+  matrix:"Wake up, visitor…",
+  g:{scan:"Starting Nmap scan on <b>10.0.60.13</b> (nosub-box-lab)…",
+     ports:"PORT     STATE  SERVICE\n<span class='ok'>22/tcp</span>   open   ssh\n<span class='ok'>80/tcp</span>   open   http\n<span class='ok'>8443/tcp</span> open   <b>admin-panel</b> <span class='warn'>(PIN protected)</span>",
+     intro:"The admin panel is protected by a <b>4-digit PIN</b> (no repeated digits). You have <b>7 attempts</b> before the IDS blocks you.\nAfter each try: <span class='ok'>●</span> = right digit, right place · <span class='warn'>○</span> = right digit, wrong place.\nType a PIN, or <span class='c'>quit</span> to abort.",
+     bad:"Enter 4 different digits, e.g. 1234.",
+     left:" attempts left",
+     win:"<span class='ok'>ACCESS GRANTED</span> — root shell opened.\nroot@nosub-box:~# cat /root/flag.txt\n<b>FLAG{y0u_sh0uld_h1r3_y4ss1n}</b>\nCracked in ",
+     win2:" tries. You'd make a decent pentester — or you could just <span class='c'>contact</span> me.",
+     lose:"<span class='err'>IDS ALERT</span> — your IP has been blocked. The PIN was ",
+     lose2:". Type <span class='c'>hack</span> to try again.",
+     quit:"Session aborted. Nothing to see here 👀"}},
  es:{hint:"Escribe <span class='c'>help</span> para explorar, o haz clic en un comando.",
-  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
+  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>hack</span>       intenta entrar en mi lab 😈\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
   whoami:"<b>Yassin Kamal</b> — estudiante de último año de ASIX en Barcelona, IT Support Intern en Ukio, en camino al <b>pentesting</b>.",
   projects:"<b>12 proyectos</b>, los destacados:\n  NoSub      → infra como código, 25 roles de Ansible\n  WinAudit   → auditor de seguridad de Windows\n  NetScanner → escáner de hosts y puertos TCP\n  PassKit    → contraseñas + comprobación HIBP\n  Raikko     → tienda Laravel bastionada\nEscribe <span class='c'>goto projects</span> para verlos todos.",
   nosub:"<b>NoSub</b>: una empresa entera como código.\n6 VLANs · WireGuard · CA propia · Prometheus · restic\nLa sede se reconstruye desde cero en <b>11 minutos</b>.\n→ <a href='writeups/nosub.html'>leer el writeup</a>",
@@ -1101,9 +1125,22 @@ const T={
   exit:"No hay salida. Mejor haz scroll ↓",
   goto:"Saltando a ",
   nf:"comando no encontrado: ",nf2:". Escribe <span class='c'>help</span>.",
-  lang:"Idioma cambiado a español."}
+  lang:"Idioma cambiado a español.",
+  lsa:".secret  about.txt  projects/  writeups/  certs/  contact.txt",
+  secret:"Algunos códigos siguen funcionando: ↑ ↑ ↓ ↓ ← → ← → B A",
+  matrix:"Despierta, visitante…",
+  g:{scan:"Iniciando escaneo Nmap sobre <b>10.0.60.13</b> (nosub-box-lab)…",
+     ports:"PUERTO   ESTADO  SERVICIO\n<span class='ok'>22/tcp</span>   abierto ssh\n<span class='ok'>80/tcp</span>   abierto http\n<span class='ok'>8443/tcp</span> abierto <b>panel-admin</b> <span class='warn'>(protegido con PIN)</span>",
+     intro:"El panel de administración está protegido con un <b>PIN de 4 cifras</b> (sin repetir). Tienes <b>7 intentos</b> antes de que el IDS te bloquee.\nTras cada intento: <span class='ok'>●</span> = cifra y posición correctas · <span class='warn'>○</span> = cifra correcta, posición incorrecta.\nEscribe un PIN, o <span class='c'>quit</span> para abandonar.",
+     bad:"Escribe 4 cifras distintas, por ejemplo 1234.",
+     left:" intentos restantes",
+     win:"<span class='ok'>ACCESO CONCEDIDO</span> — shell de root abierta.\nroot@nosub-box:~# cat /root/flag.txt\n<b>FLAG{y0u_sh0uld_h1r3_y4ss1n}</b>\nCrackeado en ",
+     win2:" intentos. Serías un buen pentester… o puedes escribir <span class='c'>contact</span> y hablamos.",
+     lose:"<span class='err'>ALERTA DEL IDS</span> — tu IP ha sido bloqueada. El PIN era ",
+     lose2:". Escribe <span class='c'>hack</span> para reintentar.",
+     quit:"Sesión abortada. Aquí no ha pasado nada 👀"}}
 };
-const CMDS=['help','whoami','projects','nosub','writeups','skills','certs','contact','ls','clear','lang','goto','sudo','exit','cat'];
+const CMDS=['help','whoami','projects','nosub','writeups','skills','certs','contact','ls','clear','lang','goto','sudo','exit','cat','hack','matrix'];
 const termEl=document.getElementById('term');
 const PROMPT='<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ ';
 let tin=null, hist=[], hpos=0;
@@ -1113,12 +1150,17 @@ function run(raw){
   const cmd=raw.trim(); tline(PROMPT+cmd.replace(/</g,'&lt;'));
   if(!cmd) return;
   hist.push(cmd); hpos=hist.length;
+  if(game){gameInput(cmd);return}
   const [c,...args]=cmd.toLowerCase().split(/\s+/); const L=T[currentLang];
   if(c==='clear'){termEl.querySelectorAll('.term-line').forEach(n=>n.remove());return}
   if(c==='lang'){const l=args[0]==='es'?'es':args[0]==='en'?'en':(currentLang==='en'?'es':'en');applyLang(l);tout(T[l].lang);return}
   if(c==='goto'){const id=(args[0]||'projects').replace('#','');const el=document.getElementById(id);if(el){tout(L.goto+'#'+id+' …');setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),350)}else tout(L.nf+id+L.nf2);return}
-  if(c==='cat'){const f=(args[0]||'').replace(/\.txt$/,'').replace(/\/$/,'');const map={about:'whoami',contact:'contact',projects:'projects',writeups:'writeups',certs:'certs'};if(map[f])return tout(L[map[f]]);return tout(L.nf+'cat '+(args[0]||'')+L.nf2)}
+  if(c==='cat'){const f=(args[0]||'').replace(/\.txt$/,'').replace(/\/$/,'');const map={about:'whoami',contact:'contact',projects:'projects',writeups:'writeups',certs:'certs'};if(map[f])return tout(L[map[f]]);if(args[0]==='.secret')return tout(L.secret);return tout(L.nf+'cat '+(args[0]||'')+L.nf2)}
   if(c==='sudo'||c==='rm'||c==='su') return tout(L.sudo);
+  if(c==='ls'&&(args[0]==='-a'||args[0]==='-la'||args[0]==='-al')) return tout(L.lsa);
+  if(c==='cat'&&args[0]==='.secret') return tout(L.secret);
+  if(c==='hack') return startHack();
+  if(c==='matrix'){tout(L.matrix);return matrixRain()}
   if(L[c]&&CMDS.includes(c)) return tout(L[c]);
   tout(L.nf+c.replace(/</g,'&lt;')+L.nf2);
 }
@@ -1137,6 +1179,57 @@ termEl.addEventListener('click',e=>{
   const c=e.target.closest('.c'); if(c&&tin){run(c.textContent);return}
   if(!e.target.closest('a')&&tin&&window.getSelection().toString()==='') tin.focus({preventScroll:true});
 });
+
+/* ============ mini-game: hack the box ============ */
+let game=null;
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+async function startHack(){
+  const G=T[currentLang].g; tin.disabled=true;
+  tout(G.scan); await wait(500);
+  const prog=tline('','term-out'); const bar=n=>'['+'█'.repeat(n)+'░'.repeat(20-n)+'] '+(n*5)+'%';
+  for(let n=0;n<=20;n++){prog.innerHTML='<span class="term-out">'+bar(n)+'</span>';termEl.scrollTop=termEl.scrollHeight;await wait(45)}
+  tout(G.ports); await wait(400); tout(G.intro);
+  const d=[...'0123456789'].sort(()=>Math.random()-.5).slice(0,4).join('');
+  game={pin:d,tries:0,max:7}; tin.disabled=false; tin.focus({preventScroll:true});
+}
+function gameInput(cmd){
+  const G=T[currentLang].g, v=cmd.trim().toLowerCase();
+  if(v==='quit'||v==='exit'||v==='q'){game=null;return tout(G.quit)}
+  if(!/^\d{4}$/.test(v)||new Set(v).size<4) return tout(G.bad);
+  game.tries++;
+  let hit=0,near=0;[...v].forEach((ch,i)=>{if(game.pin[i]===ch)hit++;else if(game.pin.includes(ch))near++});
+  const marks='<span class="ok">'+'●'.repeat(hit)+'</span><span class="warn">'+'○'.repeat(near)+'</span>'+'·'.repeat(4-hit-near);
+  if(hit===4){tout('<span class="pin">'+v+'</span>  '+marks);const t=game.tries;game=null;
+    const term=document.querySelector('.terminal');term.classList.remove('pwned');void term.offsetWidth;term.classList.add('pwned');
+    tout(G.win+t+G.win2);setTimeout(matrixRain,1600);return}
+  if(game.tries>=game.max){tout('<span class="pin">'+v+'</span>  '+marks);tout(G.lose+'<b>'+game.pin+'</b>'+G.lose2);game=null;
+    const term=document.querySelector('.terminal');term.classList.remove('alarm');void term.offsetWidth;term.classList.add('alarm');return}
+  tout('<span class="pin">'+v+'</span>  '+marks+'   <span class="term-hint">'+(game.max-game.tries)+G.left+'</span>');
+}
+
+/* ============ easter egg: matrix rain ============ */
+let mxBusy=false;
+function matrixRain(){
+  if(mxBusy||matchMedia('(prefers-reduced-motion: reduce)').matches)return; mxBusy=true;
+  const cv=document.getElementById('matrix'),c=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const fs=16,cols=Math.ceil(innerWidth/fs),y=Array(cols).fill(0).map(()=>Math.random()*-40);
+  const CH='アイウエオカキクケコサシスセソ0123456789ABCDEF<>/{}$#';
+  cv.classList.add('on');
+  const t0=performance.now();
+  (function draw(now){
+    c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.12)';c.fillRect(0,0,cv.width,cv.height);c.globalCompositeOperation='source-over';c.font=fs+'px JetBrains Mono, monospace';
+    for(let i=0;i<cols;i++){const ch=CH[Math.random()*CH.length|0];c.fillStyle=Math.random()<.04?'#e7ffe0':'#39ff14';c.fillText(ch,i*fs,y[i]*fs);
+      if(y[i]*fs>cv.height&&Math.random()>.97)y[i]=0;y[i]++}
+    if(now-t0<3800)requestAnimationFrame(draw);
+    else{cv.classList.remove('on');setTimeout(()=>{c.clearRect(0,0,cv.width,cv.height);mxBusy=false},700)}
+  })(t0);
+}
+(function(){
+  const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let k=0;
+  addEventListener('keydown',e=>{if(document.activeElement===tin&&tin.value)return;
+    k=(e.key===K[k]||e.key.toLowerCase()===K[k])?k+1:(e.key===K[0]?1:0);if(k===K.length){k=0;matrixRain()}});
+})();
+
 function bootTerminal(){
   termEl.innerHTML='';
   const seq=[()=>tline(PROMPT+'whoami'),()=>tout(T[currentLang].whoami),()=>tline(PROMPT+'ls certs/'),
