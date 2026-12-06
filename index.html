@@ -59,13 +59,7 @@ body::before{ /* subtle grid + glow background */
     radial-gradient(700px 500px at 0% 20%, rgba(34,211,238,.08), transparent 60%),
     linear-gradient(180deg,#070a0f, #080c12 60%, #070a0f);
 }
-body::after{
-  content:"";position:fixed;inset:0;z-index:-1;opacity:.35;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(circle at 50% 10%, #000 20%, transparent 75%);
-}
+#bgnet{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 ::selection{background:var(--neon);color:#021}
@@ -160,7 +154,14 @@ header.nav{
 .term-bar .c{width:12px;height:12px;border-radius:50%}
 .c.r{background:#ff5f56}.c.y{background:#ffbd2e}.c.g{background:#27c93f}
 .term-bar .path{margin-left:10px;font-family:var(--mono);font-size:.78rem;color:var(--muted-2)}
-.term-body{padding:20px;font-family:var(--mono);font-size:.88rem;min-height:300px;line-height:1.55}
+.term-body{padding:20px;font-family:var(--mono);font-size:.88rem;height:380px;overflow-y:auto;line-height:1.55;cursor:text;scrollbar-width:thin;scrollbar-color:rgba(57,255,20,.3) transparent}
+.term-input{display:flex;gap:8px;align-items:baseline;color:#8a99ab}
+.term-input .p{color:var(--neon)}
+.term-input input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e7edf3;font:inherit;caret-color:var(--neon)}
+.term-hint{color:var(--muted-2)}
+.term-out a{color:var(--neon);border-bottom:1px dashed rgba(57,255,20,.45)}
+.term-out .c{color:var(--neon)}
+.term-out .err{color:#ff6b6b}
 .term-line{margin-bottom:8px;white-space:pre-wrap;word-break:break-word;color:#8a99ab}
 .term-line .p{color:var(--neon)}
 .term-line .arg{color:var(--cyan)}
@@ -357,6 +358,44 @@ a.ext:hover{color:var(--neon);border-bottom-color:var(--neon)}
 footer{border-top:1px solid var(--line-2);padding:30px 0;text-align:center;color:var(--muted-2);font-family:var(--mono);font-size:.82rem}
 footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 
+
+/* ===================== FX ===================== */
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);z-index:60;
+  background:linear-gradient(90deg,var(--neon),var(--cyan));box-shadow:0 0 10px rgba(57,255,20,.6)}
+/* packet route */
+#route{position:fixed;left:26px;top:50%;transform:translateY(-50%);height:min(62vh,520px);width:14px;z-index:40;display:none}
+#route .rail{position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line-2);border-radius:2px}
+#route .fill{position:absolute;left:6px;top:0;width:2px;height:0;background:linear-gradient(180deg,var(--neon),var(--cyan));border-radius:2px}
+#route .hop{position:absolute;left:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--muted-2);transition:.3s;cursor:pointer}
+#route .hop.on{border-color:var(--neon);box-shadow:0 0 10px rgba(57,255,20,.6)}
+#route .hop span{position:absolute;left:22px;top:50%;transform:translate(-4px,-50%);opacity:0;white-space:nowrap;font-family:var(--mono);font-size:.7rem;color:var(--neon);
+  background:var(--bg-2);border:1px solid var(--line);padding:2px 7px;border-radius:6px;transition:.2s;pointer-events:none}
+#route .hop:hover span,#route .hop.cur span{opacity:1;transform:translate(0,-50%)}
+#route .pkt{position:absolute;left:2px;width:10px;height:10px;margin-top:-5px;border-radius:3px;background:var(--neon);box-shadow:0 0 14px var(--neon),0 0 4px #fff}
+@media(min-width:1240px){#route{display:block}}
+/* glitch on titles */
+.title.glitch{animation:glitch .55s steps(2,end) 1}
+@keyframes glitch{
+  0%{text-shadow:2px 0 rgba(255,60,90,.8),-2px 0 rgba(34,211,238,.8);transform:translate(0)}
+  20%{text-shadow:-3px 0 rgba(255,60,90,.8),3px 0 rgba(34,211,238,.8);transform:translate(-2px,1px);clip-path:inset(10% 0 55% 0)}
+  40%{text-shadow:3px 0 rgba(255,60,90,.8),-3px 0 rgba(34,211,238,.8);transform:translate(2px,-1px);clip-path:inset(60% 0 5% 0)}
+  60%{text-shadow:-1px 0 rgba(255,60,90,.6),1px 0 rgba(34,211,238,.6);transform:translate(-1px,0);clip-path:inset(30% 0 30% 0)}
+  80%{clip-path:inset(0 0 0 0);transform:translate(1px,0)}
+  100%{text-shadow:none;transform:none;clip-path:none}}
+/* tilt */
+.tilt{transform-style:preserve-3d;will-change:transform}
+/* boot screen */
+#boot{position:fixed;inset:0;z-index:200;background:#05080c;display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+#boot.done{opacity:0;visibility:hidden}
+#boot .box{width:min(560px,calc(100% - 40px));font-family:var(--mono);font-size:.86rem;color:#8a99ab;line-height:1.8}
+#boot .ok{color:var(--neon)}
+#boot .logo{color:var(--neon);font-weight:700;font-size:1.05rem;margin-bottom:10px}
+#boot .bar{height:3px;background:var(--line-2);border-radius:3px;margin-top:14px;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--cyan));transition:width .25s}
+#boot .skip{margin-top:14px;font-size:.72rem;color:var(--muted-2)}
+@media(prefers-reduced-motion:reduce){#boot{display:none}.title.glitch{animation:none}}
+
 /* reveal animation */
 .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -386,6 +425,10 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 </style>
 </head>
 <body>
+<canvas id="bgnet" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
+<div id="boot" aria-hidden="true"><div class="box"><div class="logo">&gt;_ yassin.kamal</div><div id="bootlines"></div><div class="bar"><i id="bootbar"></i></div><div class="skip">press any key or click to skip</div></div></div>
+<nav id="route" aria-label="Sections"><div class="rail"></div><div class="fill"></div><div class="pkt"></div></nav>
 
 <!-- NAV -->
 <header class="nav">
@@ -1027,31 +1070,79 @@ function typeLoop(){
   typeTimer=setTimeout(typeLoop, deleting?45:85);
 }
 
-/* ============ terminal boot ============ */
-const TERM = [
-  {h:'<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ whoami'},
-  {o:'<b>Yassin Kamal</b> — aspiring penetration tester'},
-  {h:'<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ cat profile.json'},
-  {o:'{\n  <span class="k">"role"</span>: "<b>Pentester (in training)</b>",\n  <span class="k">"location"</span>: "Barcelona, ES",\n  <span class="k">"study"</span>: "<b>ASIX</b> — final year",\n  <span class="k">"now"</span>: "<b>IT Support Intern @ Ukio</b>",\n  <span class="k">"focus"</span>: ["offensive-security","systems","scripting"]\n}'},
-  {h:'<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ ls certs/'},
-  {o:'<span class="badge-inline">google-cybersecurity.cert</span>   comptia-security+.loading'},
-  {h:'<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ echo $STATUS'},
-  {o:'<b style="color:var(--neon)">Ready. Scroll to explore ↓</b>'}
-];
+/* ============ interactive terminal ============ */
+const T={
+ en:{hint:"Type <span class='c'>help</span> to explore, or click a command.",
+  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
+  whoami:"<b>Yassin Kamal</b> — final-year ASIX student in Barcelona, IT Support Intern @ Ukio, on the path to <b>penetration testing</b>.",
+  projects:"<b>12 projects</b>, highlights:\n  NoSub      → infra as code, 25 Ansible roles\n  WinAudit   → Windows security auditor\n  NetScanner → TCP host/port scanner\n  PassKit    → passwords + HIBP breach check\n  Raikko     → Laravel store with hardening\nType <span class='c'>goto projects</span> to see them all.",
+  nosub:"<b>NoSub</b>: a whole company as code.\n6 VLANs · WireGuard · own CA · Prometheus · restic\nHQ rebuilds from scratch in <b>11 minutes</b>.\n→ <a href='writeups/nosub.html'>read the writeup</a>",
+  writeups:"  [1] <a href='writeups/nosub.html'>NoSub: a whole company as code</a>\n  [2] Raikko: web app pentest report <span class='term-hint'>(coming soon)</span>",
+  skills:"offensive : nmap metasploit burp wireshark john\nsystems   : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
+  certs:"<span class='badge-inline'>✓ Google Cybersecurity</span>\n◴ CompTIA Security+ <span class='term-hint'>(next up)</span>",
+  contact:"mail     → <a href='mailto:yassinksimo@gmail.com'>yassinksimo@gmail.com</a>\nlinkedin → <a href='https://www.linkedin.com/in/yassin-kamal-simo/' target='_blank' rel='noopener'>yassin-kamal-simo</a>\ngithub   → <a href='https://github.com/YassinKamal345' target='_blank' rel='noopener'>YassinKamal345</a>",
+  ls:"about.txt  projects/  writeups/  certs/  contact.txt",
+  sudo:"<span class='err'>[sudo] permission denied.</span> Nice try — hire me first 😉",
+  exit:"There is no exit. Scroll down instead ↓",
+  goto:"Jumping to ",
+  nf:"command not found: ",nf2:". Type <span class='c'>help</span>.",
+  lang:"Language set to English."},
+ es:{hint:"Escribe <span class='c'>help</span> para explorar, o haz clic en un comando.",
+  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
+  whoami:"<b>Yassin Kamal</b> — estudiante de último año de ASIX en Barcelona, IT Support Intern en Ukio, en camino al <b>pentesting</b>.",
+  projects:"<b>12 proyectos</b>, los destacados:\n  NoSub      → infra como código, 25 roles de Ansible\n  WinAudit   → auditor de seguridad de Windows\n  NetScanner → escáner de hosts y puertos TCP\n  PassKit    → contraseñas + comprobación HIBP\n  Raikko     → tienda Laravel bastionada\nEscribe <span class='c'>goto projects</span> para verlos todos.",
+  nosub:"<b>NoSub</b>: una empresa entera como código.\n6 VLANs · WireGuard · CA propia · Prometheus · restic\nLa sede se reconstruye desde cero en <b>11 minutos</b>.\n→ <a href='writeups/nosub.html'>leer el writeup</a>",
+  writeups:"  [1] <a href='writeups/nosub.html'>NoSub: una empresa entera como código</a>\n  [2] Raikko: informe de pentest web <span class='term-hint'>(próximamente)</span>",
+  skills:"ofensiva  : nmap metasploit burp wireshark john\nsistemas  : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
+  certs:"<span class='badge-inline'>✓ Google Cybersecurity</span>\n◴ CompTIA Security+ <span class='term-hint'>(siguiente)</span>",
+  contact:"mail     → <a href='mailto:yassinksimo@gmail.com'>yassinksimo@gmail.com</a>\nlinkedin → <a href='https://www.linkedin.com/in/yassin-kamal-simo/' target='_blank' rel='noopener'>yassin-kamal-simo</a>\ngithub   → <a href='https://github.com/YassinKamal345' target='_blank' rel='noopener'>YassinKamal345</a>",
+  ls:"about.txt  projects/  writeups/  certs/  contact.txt",
+  sudo:"<span class='err'>[sudo] permiso denegado.</span> Buen intento — primero contrátame 😉",
+  exit:"No hay salida. Mejor haz scroll ↓",
+  goto:"Saltando a ",
+  nf:"comando no encontrado: ",nf2:". Escribe <span class='c'>help</span>.",
+  lang:"Idioma cambiado a español."}
+};
+const CMDS=['help','whoami','projects','nosub','writeups','skills','certs','contact','ls','clear','lang','goto','sudo','exit','cat'];
+const termEl=document.getElementById('term');
+const PROMPT='<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ ';
+let tin=null, hist=[], hpos=0;
+function tline(html,cls){const d=document.createElement('div');d.className='term-line';d.innerHTML=cls?`<span class="${cls}">${html}</span>`:html;termEl.insertBefore(d,tin?tin.parentElement:null);termEl.scrollTop=termEl.scrollHeight;return d}
+function tout(html){tline(html,'term-out')}
+function run(raw){
+  const cmd=raw.trim(); tline(PROMPT+cmd.replace(/</g,'&lt;'));
+  if(!cmd) return;
+  hist.push(cmd); hpos=hist.length;
+  const [c,...args]=cmd.toLowerCase().split(/\s+/); const L=T[currentLang];
+  if(c==='clear'){termEl.querySelectorAll('.term-line').forEach(n=>n.remove());return}
+  if(c==='lang'){const l=args[0]==='es'?'es':args[0]==='en'?'en':(currentLang==='en'?'es':'en');applyLang(l);tout(T[l].lang);return}
+  if(c==='goto'){const id=(args[0]||'projects').replace('#','');const el=document.getElementById(id);if(el){tout(L.goto+'#'+id+' …');setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),350)}else tout(L.nf+id+L.nf2);return}
+  if(c==='cat'){const f=(args[0]||'').replace(/\.txt$/,'').replace(/\/$/,'');const map={about:'whoami',contact:'contact',projects:'projects',writeups:'writeups',certs:'certs'};if(map[f])return tout(L[map[f]]);return tout(L.nf+'cat '+(args[0]||'')+L.nf2)}
+  if(c==='sudo'||c==='rm'||c==='su') return tout(L.sudo);
+  if(L[c]&&CMDS.includes(c)) return tout(L[c]);
+  tout(L.nf+c.replace(/</g,'&lt;')+L.nf2);
+}
+function mountInput(){
+  const row=document.createElement('div');row.className='term-input';
+  row.innerHTML='<span>'+PROMPT+'</span><input id="tin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">';
+  termEl.appendChild(row);tin=row.querySelector('input');
+  tin.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){run(tin.value);tin.value=''}
+    else if(e.key==='ArrowUp'){if(hpos>0){tin.value=hist[--hpos]}e.preventDefault()}
+    else if(e.key==='ArrowDown'){hpos=Math.min(hist.length,hpos+1);tin.value=hist[hpos]||''}
+    else if(e.key==='Tab'){e.preventDefault();const m=CMDS.filter(x=>x.startsWith(tin.value.trim()));if(m.length===1)tin.value=m[0]+' '}
+  });
+}
+termEl.addEventListener('click',e=>{
+  const c=e.target.closest('.c'); if(c&&tin){run(c.textContent);return}
+  if(!e.target.closest('a')&&tin&&window.getSelection().toString()==='') tin.focus({preventScroll:true});
+});
 function bootTerminal(){
-  const term=document.getElementById('term');
-  term.innerHTML='';
-  let i=0;
-  function next(){
-    if(i>=TERM.length) return;
-    const line=document.createElement('div');
-    line.className='term-line';
-    const item=TERM[i];
-    if(item.h){ line.innerHTML=item.h; term.appendChild(line); i++; setTimeout(next,420); }
-    else { line.innerHTML='<span class="term-out">'+item.o+'</span>'; term.appendChild(line); i++; setTimeout(next,520); }
-    term.scrollTop=term.scrollHeight;
-  }
-  next();
+  termEl.innerHTML='';
+  const seq=[()=>tline(PROMPT+'whoami'),()=>tout(T[currentLang].whoami),()=>tline(PROMPT+'ls certs/'),
+    ()=>tout('<span class="badge-inline">google-cybersecurity.cert</span>   comptia-security+.loading'),
+    ()=>{mountInput();tout(T[currentLang].hint)}];
+  let k=0;(function step(){seq[k++]();if(k<seq.length)setTimeout(step,450)})();
 }
 
 /* ============ reveal on scroll ============ */
@@ -1068,11 +1159,103 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',(
   document.getElementById('navlinks').classList.remove('open');
 }));
 
+/* ============ background network ============ */
+(function(){
+  const cv=document.getElementById('bgnet'),ctx=cv.getContext('2d');
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR=Math.min(devicePixelRatio||1,2);
+  const mouse={x:-9999,y:-9999};let W,H,nodes=[],pk=[],running=true;
+  const LINK=150;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    const n=Math.round(Math.min(85,Math.max(26,W*H/17000)));
+    nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.5+1.1,hub:Math.random()<.12}));pk=[]}
+  function spawn(){const a=nodes[Math.random()*nodes.length|0];const nb=nodes.filter(b=>b!==a&&Math.hypot(a.x-b.x,a.y-b.y)<LINK);
+    if(nb.length)pk.push({a,b:nb[Math.random()*nb.length|0],t:0,sp:.006+Math.random()*.01,c:Math.random()<.6?'57,255,20':'34,211,238',hops:2+(Math.random()*4|0)})}
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of nodes){if(!RM){p.x+=p.vx;p.y+=p.vy}
+      if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+      const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(dm<180){p.x+=(mouse.x-p.x)*.0025;p.y+=(mouse.y-p.y)*.0025}}
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<LINK){ctx.strokeStyle=`rgba(124,255,178,${(1-d/LINK)*.14})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    for(const p of nodes){const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+      if(dm<180){ctx.strokeStyle=`rgba(57,255,20,${(1-dm/180)*.4})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+      ctx.fillStyle=p.hub?'rgba(57,255,20,.85)':'rgba(124,255,178,.5)';ctx.beginPath();ctx.arc(p.x,p.y,p.hub?p.r+1:p.r,0,7);ctx.fill();
+      if(p.hub){ctx.strokeStyle='rgba(57,255,20,.22)';ctx.beginPath();ctx.arc(p.x,p.y,p.r+6,0,7);ctx.stroke()}}
+    if(!RM){if(pk.length<Math.max(7,nodes.length/5)&&Math.random()<.2)spawn();
+      for(let k=pk.length-1;k>=0;k--){const q=pk[k];q.t+=q.sp;
+        const x=q.a.x+(q.b.x-q.a.x)*q.t,y=q.a.y+(q.b.y-q.a.y)*q.t,tt=Math.max(0,q.t-.18),tx=q.a.x+(q.b.x-q.a.x)*tt,ty=q.a.y+(q.b.y-q.a.y)*tt;
+        const g=ctx.createLinearGradient(tx,ty,x,y);g.addColorStop(0,`rgba(${q.c},0)`);g.addColorStop(1,`rgba(${q.c},.9)`);
+        ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke();
+        ctx.fillStyle=`rgb(${q.c})`;ctx.shadowColor=`rgb(${q.c})`;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(x,y,2.2,0,7);ctx.fill();ctx.shadowBlur=0;
+        if(q.t>=1){const a=q.b,nb=nodes.filter(b=>b!==a&&b!==q.a&&Math.hypot(a.x-b.x,a.y-b.y)<LINK);
+          if(--q.hops>0&&nb.length){q.a=a;q.b=nb[Math.random()*nb.length|0];q.t=0}else pk.splice(k,1)}}}
+    if(running&&!RM)requestAnimationFrame(frame)}
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY}});
+  document.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999});
+  document.addEventListener('visibilitychange',()=>{const r=!document.hidden;if(r&&!running){running=true;requestAnimationFrame(frame)}running=r});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(RM)frame()},150)});
+  size();frame();
+})();
+
+/* ============ scroll progress + packet route ============ */
+(function(){
+  const bar=document.getElementById('progress'),route=document.getElementById('route');
+  const SECS=[['top','home'],['about','whoami'],['projects','projects'],['writeups','writeups'],['skills','skills'],['path','path'],['contact','contact']]
+    .map(([id,l])=>({el:document.getElementById(id),l})).filter(x=>x.el);
+  const fill=route.querySelector('.fill'),pkt=route.querySelector('.pkt');
+  SECS.forEach((s,i)=>{const h=document.createElement('a');h.className='hop';h.href='#'+s.el.id;h.style.top=(i/(SECS.length-1)*100)+'%';
+    h.innerHTML='<span>'+s.l+'</span>';h.setAttribute('aria-label',s.l);route.appendChild(h);s.hop=h});
+  function upd(){
+    const max=document.documentElement.scrollHeight-innerHeight, pr=max>0?scrollY/max:0;
+    bar.style.transform=`scaleX(${pr})`;
+    let cur=0;SECS.forEach((s,i)=>{if(s.el.getBoundingClientRect().top<innerHeight*.45)cur=i});
+    const nxt=Math.min(cur+1,SECS.length-1);const a=SECS[cur].el.getBoundingClientRect().top,b=SECS[nxt].el.getBoundingClientRect().top;
+    const local=nxt===cur?0:Math.min(1,Math.max(0,(innerHeight*.45-a)/(b-a)));
+    const pos=(cur+local)/(SECS.length-1)*100;
+    fill.style.height=pos+'%';pkt.style.top=pos+'%';
+    SECS.forEach((s,i)=>{s.hop.classList.toggle('on',i<=cur);s.hop.classList.toggle('cur',i===cur)});
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+/* ============ glitch titles ============ */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.remove('glitch');void t.offsetWidth;t.classList.add('glitch');gio.unobserve(t)}}),{threshold:.6});
+  document.querySelectorAll('h2.title, .banner .big').forEach(t=>gio.observe(t));
+})();
+
+/* ============ 3D tilt ============ */
+(function(){
+  if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.card, .wr-card, .ss-card, .stat, .cert-card').forEach(el=>{
+    el.classList.add('tilt');
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      const m=el.classList.contains('feat')?3:6;
+      el.style.transition='transform .08s';el.style.transform=`perspective(900px) rotateX(${(-y*m).toFixed(2)}deg) rotateY(${(x*m).toFixed(2)}deg) translateY(-4px)`});
+    el.addEventListener('pointerleave',()=>{el.style.transition='transform .4s';el.style.transform=''});
+  });
+})();
+
+/* ============ boot screen ============ */
+function runBoot(done){
+  const boot=document.getElementById('boot');let seen=false;
+  try{seen=localStorage.getItem('booted')==='1'}catch(e){}
+  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){boot.remove();return done()}
+  const L=['[ OK ] Mounting /portfolio','[ OK ] Starting network: 6 VLANs up','[ OK ] WireGuard tunnel established','[ OK ] Loading projects (12)','[ OK ] Loading writeups','[ OK ] Welcome, visitor'];
+  const box=document.getElementById('bootlines'),bar=document.getElementById('bootbar');let i=0,fin=false,tm;
+  function end(){if(fin)return;fin=true;clearTimeout(tm);try{localStorage.setItem('booted','1')}catch(e){}
+    boot.classList.add('done');setTimeout(()=>boot.remove(),600);removeEventListener('keydown',end);done()}
+  (function step(){if(fin)return;if(i<L.length){const d=document.createElement('div');d.innerHTML=L[i].replace('[ OK ]','[ <span class="ok">OK</span> ]');box.appendChild(d);i++;bar.style.width=(i/L.length*100)+'%';tm=setTimeout(step,230)}else tm=setTimeout(end,350)})();
+  boot.addEventListener('click',end);addEventListener('keydown',end);
+}
+
 /* ============ init ============ */
 document.getElementById('year').textContent=new Date().getFullYear();
 let saved='en'; try{ saved=localStorage.getItem('lang')||'en'; }catch(e){}
 applyLang(saved);
-bootTerminal();
+runBoot(bootTerminal);
 </script>
 </body>
 </html>
