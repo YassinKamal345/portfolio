@@ -305,6 +305,8 @@ a.wr-card:hover .wr-go{letter-spacing:.02em}
 .cert-card{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:20px;margin-bottom:14px;transition:.25s}
 .cert-card:hover{border-color:var(--line)}
 .cert-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cert-verify{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:.76rem;color:var(--neon);border-bottom:1px dashed rgba(57,255,20,.45)}
+.cert-verify:hover{border-bottom-color:var(--neon)}
 .cert-card h5{font-size:1.02rem;font-weight:600}
 .cert-card .issuer{color:var(--muted);font-size:.85rem;margin-top:2px}
 .cert-state{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -371,6 +373,12 @@ a.ext:hover{color:var(--neon);border-bottom-color:var(--neon)}
 footer{border-top:1px solid var(--line-2);padding:30px 0;text-align:center;color:var(--muted-2);font-family:var(--mono);font-size:.82rem}
 footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 
+
+.cv-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--neon);border:1px solid var(--line);
+  padding:6px 11px;border-radius:999px;transition:.2s;background:rgba(57,255,20,.05)}
+.cv-btn:hover{background:var(--neon);color:#021;border-color:var(--neon)}
+.nav-cv{display:none}
+@media(max-width:900px){.cv-btn{display:none}.nav-links.open .nav-cv{display:block;color:var(--neon)}}
 
 /* ===================== FX ===================== */
 /* scroll progress */
@@ -476,8 +484,10 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
       <a href="#skills" data-i18n="nav.skills">Skills</a>
       <a href="#path" data-i18n="nav.path">Path</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a class="cv-link nav-cv" href="cv/Yassin_Kamal_CV_EN.pdf" download>CV ↓</a>
     </nav>
     <div class="nav-actions">
+      <a class="cv-btn cv-link" href="cv/Yassin_Kamal_CV_EN.pdf" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>CV</span></a>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button data-lang="en" class="active">EN</button>
         <button data-lang="es">ES</button>
@@ -791,7 +801,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
         <div class="skill-cat"><h4 data-i18n="skills.certs">Certifications</h4></div>
         <div class="cert-card reveal">
           <div class="top">
-            <div><h5>Google Cybersecurity</h5><div class="issuer"><a class="ext" href="https://grow.google/certificates/cybersecurity/" target="_blank" rel="noopener">Google</a> · Professional Certificate</div></div>
+            <div><h5>Google Cybersecurity</h5><div class="issuer"><a class="ext" href="https://grow.google/certificates/cybersecurity/" target="_blank" rel="noopener">Google</a> · Professional Certificate<a class="cert-verify" href="https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url" target="_blank" rel="noopener"><span data-i18n="cert.verify">Verify on Credly</span> ↗</a></div></div>
             <span class="cert-state done" data-i18n="cert.done">✓ Earned</span>
           </div>
         </div>
@@ -837,27 +847,32 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
     <h2 class="title" data-i18n="path.title">Education &amp; <b>experience</b></h2>
     <div class="timeline">
       <div class="tl-item now reveal">
-        <div class="when">2026 — <span data-i18n="path.present">Present</span></div>
+        <div class="when"><span data-i18n="path.oct">Oct</span> 2026 — <span data-i18n="path.present">Present</span></div>
         <h4 data-i18n="path.ukio.t">IT Support Intern <span class="tag-now" data-i18n="path.current">current</span></h4>
         <div class="org"><a class="ext" href="https://ukio.com" target="_blank" rel="noopener">Ukio</a> · Barcelona</div>
         <p data-i18n="path.ukio.d">Supporting day-to-day IT operations: user support, hardware and software troubleshooting, and keeping systems running smoothly across the team.</p>
       </div>
       <div class="tl-item reveal">
-        <div class="when">2024 — 2026</div>
+        <div class="when">2025 — 2027</div>
         <h4 data-i18n="path.asix.t">Higher Diploma in Systems Administration (ASIX)</h4>
         <div class="org" data-i18n="path.asix.o"><a class="ext" href="https://gracia.lasalle.cat/cfgs/asix/" target="_blank" rel="noopener">La Salle Gràcia</a> · Vocational training · final year</div>
         <p data-i18n="path.asix.d">Networks, operating systems, servers, databases and security — the systems foundation I'm building my pentesting path on.</p>
       </div>
       <div class="tl-item reveal">
-        <div class="when">2022 — 2024</div>
+        <div class="when">2023 — 2025</div>
         <h4 data-i18n="path.uab.t">Business &amp; Technology</h4>
         <div class="org"><a class="ext" href="https://www.uab.cat" target="_blank" rel="noopener">Universitat Autònoma de Barcelona (UAB)</a></div>
         <p data-i18n="path.uab.d">Two years bridging business and technology — a product and problem-solving mindset I carry into IT.</p>
       </div>
       <div class="tl-item reveal">
-        <div class="when">— 2022</div>
-        <h4 data-i18n="path.bac.t">Baccalauréat — STMG</h4>
-        <div class="org" data-i18n="path.bac.o">Science &amp; Technology of Management</div>
+        <div class="when">2022 — 2025</div>
+        <h4 data-i18n="path.doc.t">Documentation department · part-time</h4>
+        <div class="org" data-i18n="path.doc.o">Saraya Tours S.L. (intern, 2022 – 2024) · Kunalia (assistant, 2025) · Barcelona</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">2023</div>
+        <h4 data-i18n="path.bac.t">French Baccalauréat STMG · with honours</h4>
+        <div class="org" data-i18n="path.bac.o">Lycée Français de Barcelone</div>
       </div>
     </div>
   </div>
@@ -870,6 +885,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
     <div class="big"><span data-i18n="contact.l1">Let's</span> <b data-i18n="contact.l2">build &amp; break</b> <span data-i18n="contact.l3">things together</span></div>
     <p class="lead" style="margin:0 auto" data-i18n="contact.sub">Open to internships, junior pentesting / IT roles and good conversations about security.</p>
     <div class="contact-actions">
+      <a class="btn btn-ghost cv-link" href="cv/Yassin_Kamal_CV_EN.pdf" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> <span data-i18n="cv.dl">Download CV (PDF)</span></a>
       <a class="btn btn-primary" href="mailto:yassinksimo@gmail.com">yassinksimo@gmail.com</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/yassin-kamal-simo/" target="_blank" rel="noopener">LinkedIn →</a>
       <a class="btn btn-ghost" href="https://github.com/YassinKamal345" target="_blank" rel="noopener">GitHub →</a>
@@ -939,7 +955,7 @@ const I18N = {
     "path.asix.t":"Higher Diploma in Systems Administration (ASIX)","path.asix.o":"<a class='ext' href='https://gracia.lasalle.cat/cfgs/asix/' target='_blank' rel='noopener'>La Salle Gràcia</a> · Vocational training · final year",
     "path.asix.d":"<b>Networks, operating systems, servers, databases and security</b> — the systems foundation I'm building my pentesting path on.",
     "path.uab.t":"Business & Technology","path.uab.d":"Two years bridging <b>business and technology</b> — a product and <b>problem-solving mindset</b> I carry into IT.",
-    "path.bac.t":"Baccalauréat — STMG","path.bac.o":"Science & Technology of Management",
+    "path.bac.t":"French Baccalauréat STMG · with honours","path.bac.o":"Lycée Français de Barcelone",
     "contact.eyebrow":"./connect","contact.l1":"Let's","contact.l2":"build & break","contact.l3":"things together",
     "contact.sub":"Open to <b>internships</b>, <b>junior pentesting / IT roles</b> and good conversations about security.",
     "footer.made":"Built with HTML, CSS & JavaScript",
@@ -973,7 +989,12 @@ const I18N = {
     "wr.soon.d":"A full assessment of my own Laravel store: scope, findings, impact, fixes and retest, written like a <b>real client report</b>.",
     "proj.other":"Other projects",
     "proj.resp":"⚠️ Built and tested only in my own lab, for learning. Never used on systems without permission.",
-    "proj.respall":"All security tools here were built for learning and tested only on my own systems or labs, with permission."
+    "proj.respall":"All security tools here were built for learning and tested only on my own systems or labs, with permission.",
+    "cv.dl":"Download CV (PDF)",
+    "path.oct":"Oct",
+    "path.doc.t":"Documentation department · part-time",
+    "path.doc.o":"Saraya Tours S.L. (intern, 2022 – 2024) · Kunalia (assistant, 2025) · Barcelona",
+    "cert.verify":"Verify on Credly"
   },
   es:{
     "nav.about":"Sobre mí","nav.projects":"Proyectos","nav.skills":"Skills","nav.path":"Trayectoria","nav.contact":"Contacto",
@@ -1027,7 +1048,7 @@ const I18N = {
     "path.asix.t":"CFGS Administración de Sistemas (ASIX)","path.asix.o":"<a class='ext' href='https://gracia.lasalle.cat/cfgs/asix/' target='_blank' rel='noopener'>La Salle Gràcia</a> · Formación profesional · último año",
     "path.asix.d":"<b>Redes, sistemas operativos, servidores, bases de datos y seguridad</b> — la base de sistemas sobre la que construyo mi camino hacia el pentesting.",
     "path.uab.t":"Empresa y Tecnología","path.uab.d":"Dos años uniendo <b>empresa y tecnología</b> — una mentalidad de producto y <b>resolución de problemas</b> que llevo a IT.",
-    "path.bac.t":"Baccalauréat — STMG","path.bac.o":"Ciencias y Tecnologías de la Gestión",
+    "path.bac.t":"Baccalauréat STMG · Mention Bien","path.bac.o":"Lycée Français de Barcelone",
     "contact.eyebrow":"./conectar","contact.l1":"Vamos a","contact.l2":"construir y romper","contact.l3":"cosas juntos",
     "contact.sub":"Abierto a <b>prácticas</b>, <b>puestos junior de pentesting / IT</b> y buenas conversaciones sobre seguridad.",
     "footer.made":"Hecho con HTML, CSS y JavaScript",
@@ -1061,7 +1082,12 @@ const I18N = {
     "wr.soon.d":"Una auditoría completa de mi propia tienda en Laravel: alcance, hallazgos, impacto, correcciones y verificación, redactada como un <b>informe real para un cliente</b>.",
     "proj.other":"Otros proyectos",
     "proj.resp":"⚠️ Hecho y probado solo en mi propio laboratorio, para aprender. Nunca usado en sistemas sin permiso.",
-    "proj.respall":"Todas las herramientas de seguridad de esta web se hicieron para aprender y solo se han probado en mis propios sistemas o laboratorios, con permiso."
+    "proj.respall":"Todas las herramientas de seguridad de esta web se hicieron para aprender y solo se han probado en mis propios sistemas o laboratorios, con permiso.",
+    "cv.dl":"Descargar CV (PDF)",
+    "path.oct":"Oct.",
+    "path.doc.t":"Departamento de documentación · jornada parcial",
+    "path.doc.o":"Saraya Tours S.L. (becario, 2022 – 2024) · Kunalia (asistente, 2025) · Barcelona",
+    "cert.verify":"Verificar en Credly"
   }
 };
 
@@ -1076,6 +1102,7 @@ function applyLang(lang){
   document.querySelectorAll('.lang-toggle button').forEach(b=>{
     b.classList.toggle('active', b.dataset.lang===lang); b.setAttribute('aria-pressed', b.dataset.lang===lang);
   });
+  document.querySelectorAll('.cv-link').forEach(a=>a.href='cv/Yassin_Kamal_CV_'+(lang==='es'?'ES':'EN')+'.pdf');
   buildTyped(); // refresh roles
   try{ localStorage.setItem('lang',lang); }catch(e){}
 }
@@ -1112,13 +1139,13 @@ function typeLoop(){
 /* ============ interactive terminal ============ */
 const T={
  en:{hint:"Type <span class='c'>help</span> to explore, or click a command.",
-  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>hack</span>       try to break into my lab 😈\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
+  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>cv</span>         download my CV\n  <span class='c'>hack</span>       try to break into my lab 😈\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
   whoami:"<b>Yassin Kamal</b> — final-year ASIX student in Barcelona, IT Support Intern @ Ukio, on the path to <b>penetration testing</b>.",
   projects:"<b>12 projects</b>, highlights:\n  NoSub      → infra as code, 25 Ansible roles\n  WinAudit   → Windows security auditor\n  NetScanner → TCP host/port scanner\n  PassKit    → passwords + HIBP breach check\n  Raikko     → Laravel store with hardening\nType <span class='c'>goto projects</span> to see them all.",
   nosub:"<b>NoSub</b>: a whole company as code.\n6 VLANs · WireGuard · own CA · Prometheus · restic\nHQ rebuilds from scratch in <b>11 minutes</b>.\n→ <a href='writeups/nosub.html'>read the writeup</a>",
   writeups:"  [1] <a href='writeups/nosub.html'>NoSub: a whole company as code</a>\n  [2] Raikko: web app pentest report <span class='term-hint'>(coming soon)</span>",
   skills:"offensive : nmap metasploit burp wireshark john\nsystems   : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
-  certs:"<span class='badge-inline'>✓ Google Cybersecurity</span>\n◴ CompTIA Security+ <span class='term-hint'>(next up)</span>",
+  certs:"<span class='badge-inline'>✓ Google Cybersecurity</span> → <a href='https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url' target='_blank' rel='noopener'>verify on Credly</a>\n◴ CompTIA Security+ <span class='term-hint'>(next up)</span>",
   contact:"mail     → <a href='mailto:yassinksimo@gmail.com'>yassinksimo@gmail.com</a>\nlinkedin → <a href='https://www.linkedin.com/in/yassin-kamal-simo/' target='_blank' rel='noopener'>yassin-kamal-simo</a>\ngithub   → <a href='https://github.com/YassinKamal345' target='_blank' rel='noopener'>YassinKamal345</a>",
   ls:"about.txt  projects/  writeups/  certs/  contact.txt",
   sudo:"<span class='err'>[sudo] permission denied.</span> Nice try — hire me first 😉",
@@ -1140,13 +1167,13 @@ const T={
      lose2:". Type <span class='c'>hack</span> to try again.",
      quit:"Session aborted. Nothing to see here 👀"}},
  es:{hint:"Escribe <span class='c'>help</span> para explorar, o haz clic en un comando.",
-  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>hack</span>       intenta entrar en mi lab 😈\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
+  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>cv</span>         descargar mi CV\n  <span class='c'>hack</span>       intenta entrar en mi lab 😈\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
   whoami:"<b>Yassin Kamal</b> — estudiante de último año de ASIX en Barcelona, IT Support Intern en Ukio, en camino al <b>pentesting</b>.",
   projects:"<b>12 proyectos</b>, los destacados:\n  NoSub      → infra como código, 25 roles de Ansible\n  WinAudit   → auditor de seguridad de Windows\n  NetScanner → escáner de hosts y puertos TCP\n  PassKit    → contraseñas + comprobación HIBP\n  Raikko     → tienda Laravel bastionada\nEscribe <span class='c'>goto projects</span> para verlos todos.",
   nosub:"<b>NoSub</b>: una empresa entera como código.\n6 VLANs · WireGuard · CA propia · Prometheus · restic\nLa sede se reconstruye desde cero en <b>11 minutos</b>.\n→ <a href='writeups/nosub.html'>leer el writeup</a>",
   writeups:"  [1] <a href='writeups/nosub.html'>NoSub: una empresa entera como código</a>\n  [2] Raikko: informe de pentest web <span class='term-hint'>(próximamente)</span>",
   skills:"ofensiva  : nmap metasploit burp wireshark john\nsistemas  : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
-  certs:"<span class='badge-inline'>✓ Google Cybersecurity</span>\n◴ CompTIA Security+ <span class='term-hint'>(siguiente)</span>",
+  certs:"<span class='badge-inline'>✓ Google Cybersecurity</span> → <a href='https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url' target='_blank' rel='noopener'>verificar en Credly</a>\n◴ CompTIA Security+ <span class='term-hint'>(siguiente)</span>",
   contact:"mail     → <a href='mailto:yassinksimo@gmail.com'>yassinksimo@gmail.com</a>\nlinkedin → <a href='https://www.linkedin.com/in/yassin-kamal-simo/' target='_blank' rel='noopener'>yassin-kamal-simo</a>\ngithub   → <a href='https://github.com/YassinKamal345' target='_blank' rel='noopener'>YassinKamal345</a>",
   ls:"about.txt  projects/  writeups/  certs/  contact.txt",
   sudo:"<span class='err'>[sudo] permiso denegado.</span> Buen intento — primero contrátame 😉",
@@ -1168,7 +1195,7 @@ const T={
      lose2:". Escribe <span class='c'>hack</span> para reintentar.",
      quit:"Sesión abortada. Aquí no ha pasado nada 👀"}}
 };
-const CMDS=['help','whoami','projects','nosub','writeups','skills','certs','contact','ls','clear','lang','goto','sudo','exit','cat','hack','matrix'];
+const CMDS=['cv','help','whoami','projects','nosub','writeups','skills','certs','contact','ls','clear','lang','goto','sudo','exit','cat','hack','matrix'];
 const termEl=document.getElementById('term');
 const PROMPT='<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ ';
 let tin=null, hist=[], hpos=0;
@@ -1189,6 +1216,7 @@ function run(raw){
   if(c==='ls'&&(args[0]==='-a'||args[0]==='-la'||args[0]==='-al')) return tout(L.lsa);
   if(c==='cat'&&args[0]==='.secret') return tout(L.secret);
   if(c==='hack') return startHack();
+  if(c==='cv'){const f='cv/Yassin_Kamal_CV_'+(currentLang==='es'?'ES':'EN')+'.pdf';tout(currentLang==='es'?`Abriendo mi CV… → <a href='${f}' target='_blank'>${f.split('/')[1]}</a>`:`Opening my CV… → <a href='${f}' target='_blank'>${f.split('/')[1]}</a>`);window.open(f,'_blank');return}
   if(c==='matrix'){tout(L.matrix);return matrixRain()}
   if(L[c]&&CMDS.includes(c)) return tout(L[c]);
   tout(L.nf+c.replace(/</g,'&lt;')+L.nf2);
