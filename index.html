@@ -768,12 +768,13 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
         <div class="tech"><span>Ansible</span><span>OPNsense</span><span>WireGuard</span><span>Proxmox</span><span>Prometheus</span><span>restic</span></div>
         <span class="wr-go" data-i18n="wr.read">Read writeup →</span>
       </a>
-      <div class="wr-card soon reveal">
-        <div class="wr-meta"><span class="wr-tag" data-i18n="wr.soon.tag">Coming soon</span></div>
-        <h3 data-i18n="wr.soon.t">Raikko: web app pentest report</h3>
-        <p data-i18n="wr.soon.d">A full assessment of my own Laravel store: scope, findings, impact, fixes and retest, written like a real client report.</p>
-        <div class="tech"><span>Burp Suite</span><span>OWASP Top 10</span><span>Laravel</span></div>
-      </div>
+      <a class="wr-card reveal" href="writeups/raikko.html">
+        <div class="wr-meta"><span class="wr-date" data-i18n="wr.raikko.date">Dec 2026</span><span class="wr-dot"></span><span data-i18n="wr.raikko.time">~8 min read</span></div>
+        <h3 data-i18n="wr.raikko.t">Raikko: a security review of my own store</h3>
+        <p data-i18n="wr.raikko.d">A white-box pentest of my Laravel store: 6 findings with severity, impact and fixes, plus the controls I verified were already solid.</p>
+        <div class="tech"><span>Laravel</span><span>OWASP</span><span>Access control</span><span>XSS</span></div>
+        <span class="wr-go" data-i18n="wr.read">Read writeup →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1021,7 +1022,11 @@ const I18N = {
     "path.doc.t":"Documentation department · part-time",
     "path.doc.o":"Saraya Tours S.L. (intern, 2022 – 2024) · Kunalia (assistant, 2025) · Barcelona",
     "cert.verify":"Verify on Credly",
-    "hero.demo":"Watch demo (80 s)"
+    "hero.demo":"Watch demo (80 s)",
+    "wr.raikko.date":"Dec 2026",
+    "wr.raikko.time":"~8 min read",
+    "wr.raikko.t":"Raikko: a security review of my own store",
+    "wr.raikko.d":"A white-box pentest of my Laravel store: 6 findings with severity, impact and fixes, plus the controls I verified were already solid."
   },
   es:{
     "nav.about":"Sobre mí","nav.projects":"Proyectos","nav.skills":"Skills","nav.path":"Trayectoria","nav.contact":"Contacto",
@@ -1115,7 +1120,11 @@ const I18N = {
     "path.doc.t":"Departamento de documentación · jornada parcial",
     "path.doc.o":"Saraya Tours S.L. (becario, 2022 – 2024) · Kunalia (asistente, 2025) · Barcelona",
     "cert.verify":"Verificar en Credly",
-    "hero.demo":"Ver demo (80 s)"
+    "hero.demo":"Ver demo (80 s)",
+    "wr.raikko.date":"Dic 2026",
+    "wr.raikko.time":"~8 min de lectura",
+    "wr.raikko.t":"Raikko: auditoría de mi propia tienda",
+    "wr.raikko.d":"Un pentest caja blanca de mi tienda Laravel: 6 hallazgos con gravedad, impacto y solución, más los controles que verifiqué que ya estaban bien."
   }
 };
 
@@ -1171,7 +1180,7 @@ const T={
   whoami:"<b>Yassin Kamal</b> — final-year ASIX student in Barcelona, IT Support Intern @ Ukio, on the path to <b>penetration testing</b>.",
   projects:"<b>12 projects</b>, highlights:\n  NoSub      → infra as code, 25 Ansible roles\n  WinAudit   → Windows security auditor\n  NetScanner → TCP host/port scanner\n  PassKit    → passwords + HIBP breach check\n  Raikko     → Laravel store with hardening\nType <span class='c'>goto projects</span> to see them all.",
   nosub:"<b>NoSub</b>: a whole company as code.\n6 VLANs · WireGuard · own CA · Prometheus · restic\nHQ rebuilds from scratch in <b>11 minutes</b>.\n→ <a href='writeups/nosub.html'>read the writeup</a>",
-  writeups:"  [1] <a href='writeups/nosub.html'>NoSub: a whole company as code</a>\n  [2] Raikko: web app pentest report <span class='term-hint'>(coming soon)</span>",
+  writeups:"  [1] <a href='writeups/nosub.html'>NoSub: a whole company as code</a>\n  [2] <a href='writeups/raikko.html'>Raikko: a security review of my own store</a>",
   skills:"offensive : nmap metasploit burp wireshark john\nsystems   : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
   certs:"<span class='badge-inline'>✓ Google Cybersecurity</span> → <a href='https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url' target='_blank' rel='noopener'>verify on Credly</a>\n◴ CompTIA Security+ <span class='term-hint'>(next up)</span>",
   contact:"mail     → <a href='mailto:yassinksimo@gmail.com'>yassinksimo@gmail.com</a>\nlinkedin → <a href='https://www.linkedin.com/in/yassin-kamal-simo/' target='_blank' rel='noopener'>yassin-kamal-simo</a>\ngithub   → <a href='https://github.com/YassinKamal345' target='_blank' rel='noopener'>YassinKamal345</a>",
@@ -1199,7 +1208,7 @@ const T={
   whoami:"<b>Yassin Kamal</b> — estudiante de último año de ASIX en Barcelona, IT Support Intern en Ukio, en camino al <b>pentesting</b>.",
   projects:"<b>12 proyectos</b>, los destacados:\n  NoSub      → infra como código, 25 roles de Ansible\n  WinAudit   → auditor de seguridad de Windows\n  NetScanner → escáner de hosts y puertos TCP\n  PassKit    → contraseñas + comprobación HIBP\n  Raikko     → tienda Laravel bastionada\nEscribe <span class='c'>goto projects</span> para verlos todos.",
   nosub:"<b>NoSub</b>: una empresa entera como código.\n6 VLANs · WireGuard · CA propia · Prometheus · restic\nLa sede se reconstruye desde cero en <b>11 minutos</b>.\n→ <a href='writeups/nosub.html'>leer el writeup</a>",
-  writeups:"  [1] <a href='writeups/nosub.html'>NoSub: una empresa entera como código</a>\n  [2] Raikko: informe de pentest web <span class='term-hint'>(próximamente)</span>",
+  writeups:"  [1] <a href='writeups/nosub.html'>NoSub: una empresa entera como código</a>\n  [2] <a href='writeups/raikko.html'>Raikko: auditoría de mi propia tienda</a>",
   skills:"ofensiva  : nmap metasploit burp wireshark john\nsistemas  : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
   certs:"<span class='badge-inline'>✓ Google Cybersecurity</span> → <a href='https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url' target='_blank' rel='noopener'>verificar en Credly</a>\n◴ CompTIA Security+ <span class='term-hint'>(siguiente)</span>",
   contact:"mail     → <a href='mailto:yassinksimo@gmail.com'>yassinksimo@gmail.com</a>\nlinkedin → <a href='https://www.linkedin.com/in/yassin-kamal-simo/' target='_blank' rel='noopener'>yassin-kamal-simo</a>\ngithub   → <a href='https://github.com/YassinKamal345' target='_blank' rel='noopener'>YassinKamal345</a>",
