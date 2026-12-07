@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Raikko — auditing my own store · Yassin Kamal</title>
-<meta name="description" content="White-box security review of my own Laravel store: scope, 6 findings with severity, impact and fixes, plus the controls I verified were already solid." />
+<meta name="description" content="Static (source-code) security review of my own Laravel store, AI-assisted: scope, 6 findings with severity, impact and proposed fixes. Dynamic validation pending." />
 <link rel="canonical" href="https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html" />
 <meta name="theme-color" content="#070a0f" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html" />
 <meta property="og:title" content="Raikko — a security review of my own store" />
-<meta property="og:description" content="White-box pentest of a Laravel e-commerce app: 6 findings, fixes and verified controls." />
+<meta property="og:description" content="AI-assisted static code review of a Laravel e-commerce app: 6 findings and proposed fixes. Dynamic validation pending." />
 <meta property="og:image" content="https://portfolio-sand-eight-20.vercel.app/img/og-v2.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2339ff14'%3E%3E_%3C/text%3E%3C/svg%3E" />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Raikko: a security review of my own store","inLanguage":["en","es"],"description":"White-box security review of a Laravel e-commerce app: scope, six findings with severity and fixes, and the controls verified as solid.","author":{"@type":"Person","name":"Yassin Kamal Sim\u00f3","url":"https://portfolio-sand-eight-20.vercel.app/"},"datePublished":"2026-12-07","image":"https://portfolio-sand-eight-20.vercel.app/img/og-v2.png","url":"https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Raikko: a security review of my own store","inLanguage":["en","es"],"description":"AI-assisted static code review of a Laravel e-commerce app: scope, six findings with severity and proposed fixes. Dynamic validation pending.","author":{"@type":"Person","name":"Yassin Kamal Sim\u00f3","url":"https://portfolio-sand-eight-20.vercel.app/"},"datePublished":"2026-12-07","image":"https://portfolio-sand-eight-20.vercel.app/img/og-v2.png","url":"https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html"}</script>
 <style>
 :root{
   --bg:#070a0f;--bg-2:#0b1018;--panel:#0e141d;--panel-2:#121a26;
@@ -179,14 +179,14 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
 </header>
 
 <div class="wrap hero">
-  <div class="eyebrow">writeup · web app pentest</div>
-  <h1><span data-l="en">Raikko: auditing <span class="g">my own store</span></span><span data-l="es">Raikko: auditando <span class="g">mi propia tienda</span></span></h1>
-  <p class="sub" data-l="en">A white-box security review of my Laravel e-commerce app. I played attacker against my own code: <b>6 findings, none critical</b>, each with a fix — and I confirmed the hard parts (price integrity, stock, access control) were already solid.</p>
-  <p class="sub" data-l="es">Una revisión de seguridad caja blanca de mi tienda en Laravel. Me puse a atacar mi propio código: <b>6 hallazgos, ninguno crítico</b>, cada uno con su solución — y confirmé que lo difícil (precios, stock, control de acceso) ya estaba bien resuelto.</p>
+  <div class="eyebrow">writeup · static code review</div>
+  <h1><span data-l="en">Raikko: reviewing <span class="g">my own store</span></span><span data-l="es">Raikko: revisando <span class="g">mi propia tienda</span></span></h1>
+  <p class="sub" data-l="en">A static security review of the source code of my Laravel e-commerce app, done with an AI assistant: <b>6 findings, none critical</b>, each with a proposed fix. Reading the code, the hard parts (price integrity, stock, access control) look solid. <b>Not yet tested against a running instance</b> — that's the next step.</p>
+  <p class="sub" data-l="es">Una revisión de seguridad estática del código de mi tienda en Laravel, hecha con un asistente de IA: <b>6 hallazgos, ninguno crítico</b>, cada uno con una solución propuesta. Leyendo el código, lo difícil (precios, stock, control de acceso) parece bien resuelto. <b>Todavía no probado contra la app en marcha</b> — es el siguiente paso.</p>
   <div class="meta">
     <span class="pill" data-l="en">Dec 2026</span><span class="pill" data-l="es">Dic 2026</span>
     <span class="pill" data-l="en">~8 min read</span><span class="pill" data-l="es">~8 min de lectura</span>
-    <span class="pill alt" data-l="en">Laravel 12 · authorised · my own app</span><span class="pill alt" data-l="es">Laravel 12 · autorizado · app propia</span>
+    <span class="pill alt" data-l="en">Laravel 12 · static review · AI-assisted</span><span class="pill alt" data-l="es">Laravel 12 · revisión estática · con IA</span>
   </div>
   <div class="actions">
     <a class="btn btn-primary" href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener"><span data-l="en">Source code</span><span data-l="es">Código fuente</span> →</a>
@@ -195,8 +195,8 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
   <div class="stats">
     <div class="stat"><div class="n">6</div><div class="l" data-l="en">findings (0 critical)</div><div class="l" data-l="es">hallazgos (0 críticos)</div></div>
     <div class="stat"><div class="n">4</div><div class="l" data-l="en">medium · 2 low</div><div class="l" data-l="es">medios · 2 bajos</div></div>
-    <div class="stat"><div class="n">7</div><div class="l" data-l="en">fixes shipped</div><div class="l" data-l="es">correcciones aplicadas</div></div>
-    <div class="stat"><div class="n">9</div><div class="l" data-l="en">controls verified</div><div class="l" data-l="es">controles verificados</div></div>
+    <div class="stat"><div class="n">7</div><div class="l" data-l="en">fixes on a branch (untested)</div><div class="l" data-l="es">correcciones en rama (sin probar)</div></div>
+    <div class="stat"><div class="n">7</div><div class="l" data-l="en">controls reviewed in code</div><div class="l" data-l="es">controles revisados en código</div></div>
   </div>
 </div>
 
@@ -204,77 +204,79 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
 <section>
   <h2><span class="num">01</span><span data-l="en">Scope &amp; method</span><span data-l="es">Alcance y método</span></h2>
   <div data-l="en">
-    <p>Raikko is a clothing store I built with <b>Laravel 12 + Breeze</b>: catalog, cart, checkout, orders and an admin panel. I reviewed <b>my own copy</b>, with full source access (white-box), covering authentication, access control, business logic, injection, file uploads and configuration.</p>
-    <p>Because it's my application, this was fully authorised and ran against my own code only — no third-party systems, no real customer data. A white-box review is the most reliable way to find the issues that matter in a Laravel app: authorization middleware, where prices are calculated, mass-assignment, Blade escaping and upload handling are all decided in code.</p>
+    <p>Raikko is a clothing store I built with <b>Laravel 12 + Breeze</b>: catalog, cart, checkout, orders and an admin panel. I reviewed <b>the source code only</b> (static, white-box), covering authentication, access control, business logic, injection, file uploads and configuration.</p>
+    <p><b>How it was done, honestly:</b> I used an AI assistant (Claude) to read the codebase and flag issues, then went through each finding to understand it and decide severity. I couldn't run the app in my environment at the time, so <b>nothing here has been exploited against a live instance yet</b>, and the fixes haven't been tested. Treat the findings as hypotheses from code reading.</p>
+    <p>It's my own application, so it's authorised — no third-party systems, no real customer data. Reading the code is a good first pass to find the issues that matter in a Laravel app: authorization middleware, where prices are calculated, mass-assignment, Blade escaping and upload handling are all decided in code.</p>
   </div>
   <div data-l="es">
-    <p>Raikko es una tienda de ropa que construí con <b>Laravel 12 + Breeze</b>: catálogo, carrito, checkout, pedidos y panel de administración. Revisé <b>mi propia copia</b>, con acceso total al código (caja blanca), cubriendo autenticación, control de acceso, lógica de negocio, inyección, subida de archivos y configuración.</p>
-    <p>Al ser mi aplicación, fue totalmente autorizado y solo contra mi código — ni sistemas de terceros ni datos reales. Una revisión caja blanca es la forma más fiable de encontrar lo que importa en Laravel: el middleware de autorización, dónde se calculan los precios, el mass-assignment, el escapado de Blade y la subida de archivos se deciden en el código.</p>
+    <p>Raikko es una tienda de ropa que construí con <b>Laravel 12 + Breeze</b>: catálogo, carrito, checkout, pedidos y panel de administración. Revisé <b>solo el código fuente</b> (estático, caja blanca), cubriendo autenticación, control de acceso, lógica de negocio, inyección, subida de archivos y configuración.</p>
+    <p><b>Cómo se hizo, con honestidad:</b> usé un asistente de IA (Claude) para leer el código y marcar problemas, y después repasé cada hallazgo para entenderlo y decidir su gravedad. En ese momento no pude ejecutar la app en mi entorno, así que <b>nada de esto se ha explotado todavía contra una instancia en marcha</b> y las correcciones no están probadas. Los hallazgos son hipótesis a partir de la lectura del código.</p>
+    <p>Es mi propia aplicación, así que está autorizado — ni sistemas de terceros ni datos reales. Leer el código es una buena primera pasada en Laravel: el middleware de autorización, dónde se calculan los precios, el mass-assignment, el escapado de Blade y la subida de archivos se deciden en el código.</p>
   </div>
 </section>
 
 <section id="findings">
   <h2><span class="num">02</span><span data-l="en">Findings</span><span data-l="es">Hallazgos</span></h2>
-  <p data-l="en">Six issues, ordered by severity. None is critical, and most require an admin account — but each one is a real weakness worth closing.</p>
-  <p data-l="es">Seis problemas, ordenados por gravedad. Ninguno es crítico y la mayoría requieren cuenta de admin — pero cada uno es una debilidad real que conviene cerrar.</p>
+  <p data-l="en">Six issues found in the code, ordered by severity. None is critical and most require an admin account. Severities are my estimate from reading the code, not from exploitation.</p>
+  <p data-l="es">Seis problemas encontrados en el código, ordenados por gravedad. Ninguno es crítico y la mayoría requieren cuenta de admin. La gravedad es mi estimación leyendo el código, no de explotarlos.</p>
   <div data-l="en"><div class="incidents">
     <div class="inc"><h3 class="ih"><span class="k">#1</span>Unrestricted file upload<span class="sev med">MEDIUM</span></h3><dl>
       <dt class="s">Issue</dt><dd>The admin product form accepts any file with no type, size or count validation, and moves it to a web-served folder.</dd>
       <dt class="c">Impact</dt><dd>An SVG with embedded JavaScript, served from <code>/img/</code>, runs script when opened (stored XSS); no size limit allows disk-fill.</dd>
-      <dt class="f">Fix</dt><dd>Validate <code>images.*</code> as <code>image|mimes:jpeg,png,webp|max:4096</code>, cap at 10 per product.</dd></dl></div>
+      <dt class="f">Proposed fix</dt><dd>Validate <code>images.*</code> as <code>image|mimes:jpeg,png,webp|max:4096</code>, cap at 10 per product.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#2</span>No input validation on products<span class="sev med">MEDIUM</span></h3><dl>
       <dt class="s">Issue</dt><dd><code>name</code>, <code>price</code> and <code>description</code> were saved straight from the request.</dd>
       <dt class="c">Impact</dt><dd>A negative or non-numeric price corrupts every customer's basket total (prices are read from the DB at checkout).</dd>
-      <dt class="f">Fix</dt><dd>Server-side rules: <code>price</code> numeric ≥ 0, name/description length-capped.</dd></dl></div>
+      <dt class="f">Proposed fix</dt><dd>Server-side rules: <code>price</code> numeric ≥ 0, name/description length-capped.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#3</span>Stored XSS via product name<span class="sev med">MEDIUM</span></h3><dl>
       <dt class="s">Issue</dt><dd>The product name was printed inside an inline <code>onclick="addToCart(..., '{name}', ...)"</code> handler.</dd>
       <dt class="c">Impact</dt><dd>Blade's HTML escaping doesn't neutralise a JS-string break-out; a crafted name runs in every customer's browser.</dd>
-      <dt class="f">Fix</dt><dd>Pass the values through <code>data-*</code> attributes and read them with <code>dataset</code> — no code in a JS context.</dd></dl></div>
+      <dt class="f">Proposed fix</dt><dd>Pass the values through <code>data-*</code> attributes and read them with <code>dataset</code> — no code in a JS context.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#4</span>APP_DEBUG=true in .env.example<span class="sev med">MEDIUM</span></h3><dl>
       <dt class="s">Issue</dt><dd>The example env ships with debug on.</dd>
       <dt class="c">Impact</dt><dd>Deployed as-is, any error shows a full stack trace and environment variables (keys, DB credentials).</dd>
-      <dt class="f">Fix</dt><dd>Default to <code>APP_DEBUG=false</code>; debug is opt-in for local only.</dd></dl></div>
+      <dt class="f">Proposed fix</dt><dd>Default to <code>APP_DEBUG=false</code>; debug is opt-in for local only.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#5</span>role is mass-assignable<span class="sev low">LOW</span></h3><dl>
       <dt class="s">Issue</dt><dd><code>role</code> sat in the User model's <code>$fillable</code> list.</dd>
       <dt class="c">Impact</dt><dd>Not exploitable today (register/profile use explicit fields), but one future <code>create($request->all())</code> would let anyone become admin.</dd>
-      <dt class="f">Fix</dt><dd>Remove <code>role</code> from <code>$fillable</code>; it's set in code only (first user = admin).</dd></dl></div>
+      <dt class="f">Proposed fix</dt><dd>Remove <code>role</code> from <code>$fillable</code>; it's set in code only (first user = admin).</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#6</span>Missing security headers<span class="sev low">LOW</span></h3><dl>
       <dt class="s">Issue</dt><dd>No CSP, X-Frame-Options, X-Content-Type-Options or Referrer-Policy.</dd>
       <dt class="c">Impact</dt><dd>No defence-in-depth against clickjacking, MIME-sniffing or XSS.</dd>
-      <dt class="f">Fix</dt><dd>A middleware that adds these headers site-wide; the CSP also blunts finding #3.</dd></dl></div>
+      <dt class="f">Proposed fix</dt><dd>A middleware that adds these headers site-wide; the CSP also blunts finding #3.</dd></dl></div>
   </div></div>
   <div data-l="es"><div class="incidents">
     <div class="inc"><h3 class="ih"><span class="k">#1</span>Subida de archivos sin restringir<span class="sev med">MEDIA</span></h3><dl>
       <dt class="s">Problema</dt><dd>El formulario de producto acepta cualquier archivo sin validar tipo, tamaño ni cantidad, y lo mueve a una carpeta servida por web.</dd>
       <dt class="c">Impacto</dt><dd>Un SVG con JavaScript, servido desde <code>/img/</code>, ejecuta código al abrirlo (XSS almacenado); sin límite de tamaño se puede llenar el disco.</dd>
-      <dt class="f">Solución</dt><dd>Validar <code>images.*</code> como <code>image|mimes:jpeg,png,webp|max:4096</code>, máximo 10 por producto.</dd></dl></div>
+      <dt class="f">Solución propuesta</dt><dd>Validar <code>images.*</code> como <code>image|mimes:jpeg,png,webp|max:4096</code>, máximo 10 por producto.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#2</span>Sin validación en productos<span class="sev med">MEDIA</span></h3><dl>
       <dt class="s">Problema</dt><dd><code>name</code>, <code>price</code> y <code>description</code> se guardaban tal cual desde la petición.</dd>
       <dt class="c">Impacto</dt><dd>Un precio negativo o no numérico corrompe el total de todos los clientes (el precio se lee de la BD en el checkout).</dd>
-      <dt class="f">Solución</dt><dd>Reglas en servidor: <code>price</code> numérico ≥ 0, longitud limitada en nombre y descripción.</dd></dl></div>
+      <dt class="f">Solución propuesta</dt><dd>Reglas en servidor: <code>price</code> numérico ≥ 0, longitud limitada en nombre y descripción.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#3</span>XSS almacenado por el nombre<span class="sev med">MEDIA</span></h3><dl>
       <dt class="s">Problema</dt><dd>El nombre del producto se imprimía dentro de un <code>onclick="addToCart(..., '{nombre}', ...)"</code>.</dd>
       <dt class="c">Impacto</dt><dd>El escapado HTML de Blade no protege dentro de una cadena JS; un nombre manipulado se ejecuta en el navegador de cada cliente.</dd>
-      <dt class="f">Solución</dt><dd>Pasar los valores por atributos <code>data-*</code> y leerlos con <code>dataset</code> — sin código en contexto JS.</dd></dl></div>
+      <dt class="f">Solución propuesta</dt><dd>Pasar los valores por atributos <code>data-*</code> y leerlos con <code>dataset</code> — sin código en contexto JS.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#4</span>APP_DEBUG=true en .env.example<span class="sev med">MEDIA</span></h3><dl>
       <dt class="s">Problema</dt><dd>El env de ejemplo viene con el modo debug activado.</dd>
       <dt class="c">Impacto</dt><dd>Desplegado así, cualquier error muestra la traza completa y las variables de entorno (claves, credenciales de BD).</dd>
-      <dt class="f">Solución</dt><dd>Por defecto <code>APP_DEBUG=false</code>; el debug solo se activa en local.</dd></dl></div>
+      <dt class="f">Solución propuesta</dt><dd>Por defecto <code>APP_DEBUG=false</code>; el debug solo se activa en local.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#5</span>role es mass-assignable<span class="sev low">BAJA</span></h3><dl>
       <dt class="s">Problema</dt><dd><code>role</code> estaba en la lista <code>$fillable</code> del modelo User.</dd>
       <dt class="c">Impacto</dt><dd>Hoy no es explotable (registro/perfil usan campos explícitos), pero un futuro <code>create($request->all())</code> dejaría a cualquiera hacerse admin.</dd>
-      <dt class="f">Solución</dt><dd>Quitar <code>role</code> de <code>$fillable</code>; se asigna solo en código (primer usuario = admin).</dd></dl></div>
+      <dt class="f">Solución propuesta</dt><dd>Quitar <code>role</code> de <code>$fillable</code>; se asigna solo en código (primer usuario = admin).</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#6</span>Faltan cabeceras de seguridad<span class="sev low">BAJA</span></h3><dl>
       <dt class="s">Problema</dt><dd>Sin CSP, X-Frame-Options, X-Content-Type-Options ni Referrer-Policy.</dd>
       <dt class="c">Impacto</dt><dd>Sin defensa en profundidad contra clickjacking, MIME-sniffing o XSS.</dd>
-      <dt class="f">Solución</dt><dd>Un middleware que añade estas cabeceras en todo el sitio; la CSP además mitiga el hallazgo #3.</dd></dl></div>
+      <dt class="f">Solución propuesta</dt><dd>Un middleware que añade estas cabeceras en todo el sitio; la CSP además mitiga el hallazgo #3.</dd></dl></div>
   </div></div>
 </section>
 
 <section>
   <h2><span class="num">03</span><span data-l="en">What was already solid</span><span data-l="es">Lo que ya estaba bien</span></h2>
-  <p data-l="en">A pentest report is as much about what holds up as what breaks. These controls I tried to defeat and couldn't:</p>
-  <p data-l="es">Un informe de pentest trata tanto de lo que aguanta como de lo que se rompe. Estos controles intenté romperlos y no pude:</p>
+  <p data-l="en">A review is as much about what holds up as what breaks. Reading the code, these controls look correctly implemented (still to be confirmed with real requests):</p>
+  <p data-l="es">Una revisión trata tanto de lo que aguanta como de lo que se rompe. Leyendo el código, estos controles parecen bien implementados (pendiente de confirmar con peticiones reales):</p>
   <div data-l="en"><ul class="ok-list">
     <li><b>Price tampering:</b> the cart comes from the browser, but prices are ignored and recomputed from the database at checkout.</li>
     <li><b>Overselling / race condition:</b> stock runs in a DB transaction with <code>lockForUpdate</code>, so two parallel orders can't both take the last item.</li>
@@ -301,16 +303,18 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
     <li><b>Escaping is context-dependent.</b> HTML-escaping a value is useless if you then drop it into a JavaScript string — finding #3 looked safe but wasn't.</li>
     <li><b>Validate at the trust boundary.</b> Most findings were one missing <code>validate()</code> call away; the framework gives you the tools, you have to use them.</li>
     <li><b>Admin isn't a free pass.</b> "Only an admin can do it" lowers severity, but a compromised admin or a stored-XSS payload still reaches customers.</li>
-    <li><b>Report the controls that held,</b> not just the holes — it shows what you actually tested.</li>
+    <li><b>Reading code isn't the same as testing.</b> A static review finds likely problems fast, but only a request against the running app proves them — and proves the fix works.</li>
+    <li><b>AI is a fast first pass, not the final word.</b> It flagged the issues in minutes; understanding them, rating them and verifying them is still my job.</li>
   </ul>
-  <p>All six findings are fixed in a <a href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener">hardening commit</a> and re-checked against the code.</p></div>
+  <p><b>Status:</b> fixes for all six are written on the <a href="https://github.com/YassinKamal345/Raikko-Laravel/tree/security-hardening" target="_blank" rel="noopener"><code>security-hardening</code> branch</a>, not merged and not yet tested. <b>Next:</b> run the app in Docker, reproduce each finding with Burp Suite, confirm the fixes block it, and update this writeup with the requests and screenshots.</p></div>
   <div data-l="es"><ul class="list">
     <li><b>El escapado depende del contexto.</b> Escapar un valor en HTML no sirve si luego lo metes en una cadena de JavaScript — el hallazgo #3 parecía seguro y no lo era.</li>
     <li><b>Valida en la frontera de confianza.</b> Casi todos los hallazgos eran una llamada a <code>validate()</code> que faltaba; el framework te da las herramientas, hay que usarlas.</li>
     <li><b>Ser admin no es vía libre.</b> "Solo lo puede hacer un admin" baja la gravedad, pero un admin comprometido o un XSS almacenado siguen llegando a los clientes.</li>
-    <li><b>Informa de los controles que aguantaron,</b> no solo de los agujeros — demuestra lo que de verdad probaste.</li>
+    <li><b>Leer código no es lo mismo que probar.</b> Una revisión estática encuentra problemas probables rápido, pero solo una petición contra la app en marcha los demuestra — y demuestra que la corrección funciona.</li>
+    <li><b>La IA es una primera pasada rápida, no la última palabra.</b> Marcó los problemas en minutos; entenderlos, valorarlos y verificarlos sigue siendo mi trabajo.</li>
   </ul>
-  <p>Los seis hallazgos están corregidos en un <a href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener">commit de hardening</a> y revisados de nuevo contra el código.</p></div>
+  <p><b>Estado:</b> las correcciones de los seis están escritas en la <a href="https://github.com/YassinKamal345/Raikko-Laravel/tree/security-hardening" target="_blank" rel="noopener">rama <code>security-hardening</code></a>, sin fusionar y sin probar. <b>Siguiente paso:</b> levantar la app en Docker, reproducir cada hallazgo con Burp Suite, comprobar que las correcciones lo bloquean y actualizar este writeup con las peticiones y capturas.</p></div>
   <div class="actions">
     <a class="btn btn-primary" href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener"><span data-l="en">See the code</span><span data-l="es">Ver el código</span> →</a>
     <a class="btn btn-ghost" href="../index.html#writeups"><span data-l="en">← Back to writeups</span><span data-l="es">← Volver a writeups</span></a>

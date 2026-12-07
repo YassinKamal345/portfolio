@@ -216,6 +216,7 @@ a.chip:hover{border-color:var(--neon);color:var(--neon)}
 .card:hover::before{transform:scaleX(1)}
 .card .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
   background:rgba(57,255,20,.08);border:1px solid var(--line);font-size:1.3rem;margin-bottom:16px}
+.flag-wrap{margin-top:36px}
 .card.feat{grid-column:span 2;background:linear-gradient(135deg,#0e1620,#0b1018)}
 .card .ptag{position:absolute;top:22px;right:22px;font-family:var(--mono);font-size:.7rem;
   color:var(--amber);border:1px solid rgba(255,180,84,.3);padding:4px 9px;border-radius:999px}
@@ -294,15 +295,8 @@ a.wr-card:hover .wr-go{letter-spacing:.02em}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tool{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.85rem;
   border:1px solid var(--line-2);background:var(--panel);padding:9px 14px;border-radius:10px;transition:.22s}
-.tool{position:relative;cursor:default;padding-bottom:11px!important}
-.tool::after{content:"";position:absolute;left:10px;bottom:4px;height:3px;width:0;border-radius:3px;
-  background:linear-gradient(90deg,var(--neon),var(--cyan));transition:width .7s cubic-bezier(.2,.7,.2,1)}
-.tool::before{content:attr(data-lvl);position:absolute;bottom:calc(100% + 5px);left:50%;transform:translate(-50%,4px);opacity:0;
-  font-size:.7rem;color:var(--neon);background:var(--bg-2);border:1px solid var(--line);padding:3px 8px;border-radius:6px;
-  white-space:nowrap;pointer-events:none;transition:.25s;z-index:2}
+.tool{cursor:default}
 .tool:hover,.tool:focus-visible{border-color:var(--neon);color:var(--neon);transform:translateY(-2px);outline:none}
-.tool:hover::after,.tool:focus-visible::after{width:calc((100% - 20px) * var(--lvl))}
-.tool:hover::before,.tool:focus-visible::before{opacity:1;transform:translate(-50%,0)}
 .tool .d{width:7px;height:7px;border-radius:50%;background:var(--neon)}
 .cert-card{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:20px;margin-bottom:14px;transition:.25s}
 .cert-card:hover{border-color:var(--line)}
@@ -503,6 +497,7 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
       </div>
     </div>
     <nav class="nav-links" id="navlinks">
+      <a href="#nosub">NoSub</a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#writeups" data-i18n="nav.writeups">Writeups</a>
@@ -526,12 +521,12 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="status-chip"><span class="live"></span><span data-i18n="hero.status">Available for internships &amp; junior roles</span></div>
+      <div class="status-chip"><span class="live"></span><span data-i18n="hero.status">Open to internships · SOC, sysadmin &amp; junior pentest</span></div>
       <h1><span data-i18n="hero.hi">Hi, I'm</span> <span class="grad">Yassin Kamal</span></h1>
       <div class="typed-role"><span id="typed"></span><span class="cursor">▋</span></div>
-      <p class="bio" data-i18n="hero.bio">Systems administration student turning curiosity into offensive security skills. I build tools, break things in the lab, and learn by doing.</p>
+      <p class="bio" data-i18n="hero.bio">ASIX student and IT Support intern at Ukio. I build and automate infrastructure, then learn how to attack and defend it.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#projects">./view_projects <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="#nosub">./explore_nosub <span aria-hidden="true">→</span></a>
         <button class="btn btn-ghost demo-open" type="button"><span class="play" aria-hidden="true">▶</span> <span data-i18n="hero.demo">Watch demo (80 s)</span></button>
         <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Get in touch</a>
       </div>
@@ -554,6 +549,51 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
       <div class="stat"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7.5L12 18.5l4.5 2.5L15 13.5"/></svg></div><div class="txt"><div class="n">1</div><div class="l" data-i18n="stat.cert">Certification</div></div></div>
       <div class="stat"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="txt"><div class="n">4</div><div class="l" data-i18n="stat.langs">Languages</div></div></div>
       <div class="stat"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v4M5.5 16.5v-2.5h13v2.5"/></svg></div><div class="txt"><div class="n">6</div><div class="l" data-i18n="stat.learn">VLANs in my lab</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSUB (flagship) -->
+<section id="nosub" class="flagship">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="flag.eyebrow">cat ~/flagship.md</div>
+    <h2 class="title" data-i18n="flag.title">My main project: <b>NoSub</b></h2>
+    <p class="lead" data-i18n="flag.lead">If you only look at one thing, make it this: a whole company's infrastructure, built and automated end to end.</p>
+    <div class="flag-wrap">
+      <!-- FEATURED: Homelab -->
+      <article class="card feat reveal">
+        <span class="ptag" data-i18n="proj.featured">★ Featured · ASIX final project</span>
+        <div class="feat-grid">
+          <div>
+            <div class="ic">📦</div>
+            <h3>NoSub <span class="sub-t" data-i18n="proj.lab.t">self-hosted infrastructure, no subscriptions</span></h3>
+            <p data-i18n="proj.lab.d">A fictional company selling a mini-PC "box" so customers run their own services at home with zero subscriptions: AdGuard, in-house apps and a WireGuard VPN back to HQ. We built the headquarters as a lab on Proxmox, in an isolated virtual network.</p>
+            <ul class="feat-list">
+              <li data-i18n="proj.lab.l1"><b>OPNsense</b> firewall with <b>6 VLANs</b>, DNS, DHCP and a reverse proxy</li>
+              <li data-i18n="proj.lab.l2"><b>PostgreSQL</b>, <b>Gitea</b> and monitoring with <b>Prometheus</b> + <b>Grafana</b></li>
+              <li data-i18n="proj.lab.l3">Everything deployed with <b>Ansible</b> (25 roles) — the whole HQ <b>rebuilds from scratch in 11 minutes</b></li>
+              <li data-i18n="proj.lab.l4">Hardening &amp; closure: <b>TOTP on OPNsense</b>, risk analysis, a power-outage drill and a <b>GNS3</b> rehearsal</li>
+            </ul>
+            <div class="tech"><span>Proxmox</span><span>OPNsense</span><span>VLANs</span><span>WireGuard</span><span>Ansible</span><span>PostgreSQL</span><span>Prometheus</span><span>Grafana</span><span>Gitea</span><span>GNS3</span></div>
+            <div class="card-links">
+              <a href="writeups/nosub.html" data-i18n="proj.wr">Read the writeup →</a>
+              <a href="https://github.com/YassinKamal345/nosub-infra" target="_blank" rel="noopener" data-i18n="proj.soon">GitHub (Ansible repo) →</a>
+            </div>
+          </div>
+          <!-- mini architecture diagram -->
+          <div class="arch" aria-hidden="true">
+            <div class="arch-node home">🏠 <span data-i18n="arch.box">Customer box</span><small>AdGuard · apps</small></div>
+            <div class="arch-link"><span>WireGuard VPN</span></div>
+            <div class="arch-node fw">🛡️ OPNsense<small>6 VLANs · TOTP</small></div>
+            <div class="arch-vlans">
+              <div class="vl">DNS/DHCP</div><div class="vl">Proxy</div><div class="vl">PostgreSQL</div>
+              <div class="vl">Gitea</div><div class="vl">Prometheus</div><div class="vl">Grafana</div>
+            </div>
+            <div class="arch-foot">⚙️ Proxmox · <b>ansible-playbook sede.yml</b></div>
+          </div>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -603,40 +643,6 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
     <p class="resp-all" data-i18n="proj.respall">All security tools here were built for learning and tested only on my own systems or labs, with permission.</p>
     <div class="proj-grid">
 
-      <!-- FEATURED: Homelab -->
-      <article class="card feat reveal">
-        <span class="ptag" data-i18n="proj.featured">★ Featured · ASIX final project</span>
-        <div class="feat-grid">
-          <div>
-            <div class="ic">📦</div>
-            <h3>NoSub <span class="sub-t" data-i18n="proj.lab.t">self-hosted infrastructure, no subscriptions</span></h3>
-            <p data-i18n="proj.lab.d">A fictional company selling a mini-PC "box" so customers run their own services at home with zero subscriptions: AdGuard, in-house apps and a WireGuard VPN back to HQ. We built the headquarters as a lab on Proxmox, in an isolated virtual network.</p>
-            <ul class="feat-list">
-              <li data-i18n="proj.lab.l1"><b>OPNsense</b> firewall with <b>6 VLANs</b>, DNS, DHCP and a reverse proxy</li>
-              <li data-i18n="proj.lab.l2"><b>PostgreSQL</b>, <b>Gitea</b> and monitoring with <b>Prometheus</b> + <b>Grafana</b></li>
-              <li data-i18n="proj.lab.l3">Everything deployed with <b>Ansible</b> (25 roles) — the whole HQ <b>rebuilds from scratch in 11 minutes</b></li>
-              <li data-i18n="proj.lab.l4">Hardening &amp; closure: <b>TOTP on OPNsense</b>, risk analysis, a power-outage drill and a <b>GNS3</b> rehearsal</li>
-            </ul>
-            <div class="tech"><span>Proxmox</span><span>OPNsense</span><span>VLANs</span><span>WireGuard</span><span>Ansible</span><span>PostgreSQL</span><span>Prometheus</span><span>Grafana</span><span>Gitea</span><span>GNS3</span></div>
-            <div class="card-links">
-              <a href="writeups/nosub.html" data-i18n="proj.wr">Read the writeup →</a>
-              <a href="https://github.com/YassinKamal345/nosub-infra" target="_blank" rel="noopener" data-i18n="proj.soon">GitHub (Ansible repo) →</a>
-            </div>
-          </div>
-          <!-- mini architecture diagram -->
-          <div class="arch" aria-hidden="true">
-            <div class="arch-node home">🏠 <span data-i18n="arch.box">Customer box</span><small>AdGuard · apps</small></div>
-            <div class="arch-link"><span>WireGuard VPN</span></div>
-            <div class="arch-node fw">🛡️ OPNsense<small>6 VLANs · TOTP</small></div>
-            <div class="arch-vlans">
-              <div class="vl">DNS/DHCP</div><div class="vl">Proxy</div><div class="vl">PostgreSQL</div>
-              <div class="vl">Gitea</div><div class="vl">Prometheus</div><div class="vl">Grafana</div>
-            </div>
-            <div class="arch-foot">⚙️ Proxmox · <b>ansible-playbook sede.yml</b></div>
-          </div>
-        </div>
-      </article>
-
       <!-- WinAudit -->
       <article class="card reveal">
         <div class="ic">🛡️</div>
@@ -668,7 +674,7 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
       <article class="card reveal">
         <div class="ic">🛒</div>
         <h3 data-i18n="proj.raikko.t">Raikko · E-commerce</h3>
-        <p data-i18n="proj.raikko.d">An online clothing store built with <b>Laravel 12 + Breeze</b>: catalog with images and sizes, cart, checkout, orders and an admin panel — later audited and hardened (role-protected admin, server-side prices, stock control).</p>
+        <p data-i18n="proj.raikko.d">An online clothing store built with <b>Laravel 12 + Breeze</b>: catalog with images and sizes, cart, checkout, orders and an admin panel — later reviewed for security, with fixes on a branch pending testing.</p>
         <div class="tech"><span>Laravel</span><span>PHP</span><span>Docker</span></div>
         <div class="card-links"><a href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener">GitHub →</a></div>
       </article>
@@ -771,7 +777,7 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
       <a class="wr-card reveal" href="writeups/raikko.html">
         <div class="wr-meta"><span class="wr-date" data-i18n="wr.raikko.date">Dec 2026</span><span class="wr-dot"></span><span data-i18n="wr.raikko.time">~8 min read</span></div>
         <h3 data-i18n="wr.raikko.t">Raikko: a security review of my own store</h3>
-        <p data-i18n="wr.raikko.d">A white-box pentest of my Laravel store: 6 findings with severity, impact and fixes, plus the controls I verified were already solid.</p>
+        <p data-i18n="wr.raikko.d">An AI-assisted static review of my Laravel store's code: 6 findings with severity, impact and proposed fixes. Next step: testing each finding live with Burp.</p>
         <div class="tech"><span>Laravel</span><span>OWASP</span><span>Access control</span><span>XSS</span></div>
         <span class="wr-go" data-i18n="wr.read">Read writeup →</span>
       </a>
@@ -787,40 +793,40 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
     <div class="skills-wrap">
       <div>
         <div class="skill-cat">
-          <h3 data-i18n="skills.offensive">Offensive security</h3>
+          <h3 data-i18n="skills.sys">Systems &amp; networking</h3>
           <div class="tools">
-            <span class="tool" tabindex="0" style="--lvl:0.65" data-lvl="65%"><span class="d"></span>Nmap</span>
-            <span class="tool" tabindex="0" style="--lvl:0.45" data-lvl="45%"><span class="d"></span>Metasploit</span>
-            <span class="tool" tabindex="0" style="--lvl:0.4" data-lvl="40%"><span class="d"></span>Burp Suite</span>
-            <span class="tool" tabindex="0" style="--lvl:0.55" data-lvl="55%"><span class="d"></span>Wireshark</span>
-            <span class="tool" tabindex="0" style="--lvl:0.45" data-lvl="45%"><span class="d"></span>John the Ripper</span>
+            <span class="tool"><span class="d"></span>Linux</span>
+            <span class="tool"><span class="d"></span>Windows</span>
+            <span class="tool"><span class="d"></span>Proxmox</span>
+            <span class="tool"><span class="d"></span>OPNsense</span>
+            <span class="tool"><span class="d"></span>VLANs</span>
+            <span class="tool"><span class="d"></span>WireGuard</span>
+            <span class="tool"><span class="d"></span>Ansible</span>
+            <span class="tool"><span class="d"></span>Grafana</span>
+            <span class="tool"><span class="d"></span>PostgreSQL</span>
+            <span class="tool"><span class="d"></span>MySQL</span>
+            <span class="tool"><span class="d"></span>GNS3</span>
           </div>
         </div>
         <div class="skill-cat">
-          <h3 data-i18n="skills.sys">Systems &amp; networking</h3>
+          <h3 data-i18n="skills.offensive">Offensive security</h3>
           <div class="tools">
-            <span class="tool" tabindex="0" style="--lvl:0.75" data-lvl="75%"><span class="d"></span>Linux</span>
-            <span class="tool" tabindex="0" style="--lvl:0.8" data-lvl="80%"><span class="d"></span>Windows</span>
-            <span class="tool" tabindex="0" style="--lvl:0.7" data-lvl="70%"><span class="d"></span>Proxmox</span>
-            <span class="tool" tabindex="0" style="--lvl:0.65" data-lvl="65%"><span class="d"></span>OPNsense</span>
-            <span class="tool" tabindex="0" style="--lvl:0.65" data-lvl="65%"><span class="d"></span>VLANs</span>
-            <span class="tool" tabindex="0" style="--lvl:0.6" data-lvl="60%"><span class="d"></span>WireGuard</span>
-            <span class="tool" tabindex="0" style="--lvl:0.55" data-lvl="55%"><span class="d"></span>Ansible</span>
-            <span class="tool" tabindex="0" style="--lvl:0.5" data-lvl="50%"><span class="d"></span>Grafana</span>
-            <span class="tool" tabindex="0" style="--lvl:0.5" data-lvl="50%"><span class="d"></span>PostgreSQL</span>
-            <span class="tool" tabindex="0" style="--lvl:0.55" data-lvl="55%"><span class="d"></span>MySQL</span>
-            <span class="tool" tabindex="0" style="--lvl:0.5" data-lvl="50%"><span class="d"></span>GNS3</span>
+            <span class="tool"><span class="d"></span>Nmap</span>
+            <span class="tool"><span class="d"></span>Metasploit</span>
+            <span class="tool"><span class="d"></span>Burp Suite</span>
+            <span class="tool"><span class="d"></span>Wireshark</span>
+            <span class="tool"><span class="d"></span>John the Ripper</span>
           </div>
         </div>
         <div class="skill-cat">
           <h3 data-i18n="skills.dev">Scripting &amp; dev</h3>
           <div class="tools">
-            <span class="tool" tabindex="0" style="--lvl:0.55" data-lvl="55%"><span class="d"></span>Python</span>
-            <span class="tool" tabindex="0" style="--lvl:0.6" data-lvl="60%"><span class="d"></span>Bash</span>
-            <span class="tool" tabindex="0" style="--lvl:0.4" data-lvl="40%"><span class="d"></span>PHP</span>
-            <span class="tool" tabindex="0" style="--lvl:0.75" data-lvl="75%"><span class="d"></span>HTML5</span>
-            <span class="tool" tabindex="0" style="--lvl:0.7" data-lvl="70%"><span class="d"></span>CSS3</span>
-            <span class="tool" tabindex="0" style="--lvl:0.45" data-lvl="45%"><span class="d"></span>JavaScript</span>
+            <span class="tool"><span class="d"></span>Python</span>
+            <span class="tool"><span class="d"></span>Bash</span>
+            <span class="tool"><span class="d"></span>PHP</span>
+            <span class="tool"><span class="d"></span>HTML5</span>
+            <span class="tool"><span class="d"></span>CSS3</span>
+            <span class="tool"><span class="d"></span>JavaScript</span>
           </div>
         </div>
       </div>
@@ -932,8 +938,9 @@ button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;
 const I18N = {
   en:{
     "nav.about":"About","nav.projects":"Projects","nav.skills":"Skills","nav.path":"Path","nav.contact":"Contact",
-    "hero.status":"Available for internships & junior roles","hero.hi":"Hi, I'm",
-    "hero.bio":"<b>Systems administration student</b> turning curiosity into <b>offensive security skills</b>. I build tools, break things in the lab, and <b>learn by doing</b>.",
+    "flag.eyebrow":"cat ~/flagship.md","flag.title":"My main project: <b>NoSub</b>","flag.lead":"If you only look at one thing, make it this: a whole company's infrastructure, built and automated end to end.",
+    "hero.status":"Open to internships · SOC, sysadmin & junior pentest","hero.hi":"Hi, I'm",
+    "hero.bio":"<b>ASIX student</b> and <b>IT Support intern at Ukio</b>. I build and automate infrastructure — my flagship, <b>NoSub</b>, rebuilds a whole company in 11 minutes — and I'm training to <b>attack and defend</b> it.",
     "hero.cta2":"Get in touch",
     "stat.projects":"Projects","chip.loc":"📍 Sant Cugat del Vallès, Spain","chip.study":"🎓 ASIX · final year","chip.focus":"🛡️ Offensive security","stat.cert":"Certification","stat.langs":"Languages","stat.learn":"VLANs in my lab",
     "about.eyebrow":"whoami","about.title":"A bit <b>about me</b>",
@@ -967,7 +974,7 @@ const I18N = {
     "proj.ccna.t":"CCNA 1 Practice Exam",
     "proj.ccna.d":"An interactive quiz to prepare the <b>CCNA 1 (ITN v7)</b> exam: 200+ original questions across all 17 modules, scored random batches, per-module stats, explained answers and a built-in <b>subnetting calculator</b>.",
     "proj.raikko.t":"Raikko · E-commerce",
-    "proj.raikko.d":"An online clothing store built with <b>Laravel 12 + Breeze</b>: catalog with images and sizes, cart, checkout, orders and an admin panel — later audited and hardened (role-protected admin, server-side prices, stock control).",
+    "proj.raikko.d":"An online clothing store built with <b>Laravel 12 + Breeze</b>: catalog with images and sizes, cart, checkout, orders and an admin panel — later reviewed for security, with fixes on a branch pending testing.",
     "proj.wc.t":"WinCleaner",
     "proj.wc.d":"A Windows cleaning tool with a <b>Python/tkinter</b> GUI: temp files, recycle bin, prefetch, system logs and disk-usage analysis, with per-module toggles and automatic admin elevation.",
     "proj.travel.t":"Travel Dashboard",
@@ -1026,12 +1033,13 @@ const I18N = {
     "wr.raikko.date":"Dec 2026",
     "wr.raikko.time":"~8 min read",
     "wr.raikko.t":"Raikko: a security review of my own store",
-    "wr.raikko.d":"A white-box pentest of my Laravel store: 6 findings with severity, impact and fixes, plus the controls I verified were already solid."
+    "wr.raikko.d":"An AI-assisted static review of my Laravel store's code: 6 findings with severity, impact and proposed fixes. Next step: testing each finding live with Burp."
   },
   es:{
     "nav.about":"Sobre mí","nav.projects":"Proyectos","nav.skills":"Skills","nav.path":"Trayectoria","nav.contact":"Contacto",
-    "hero.status":"Disponible para prácticas y puestos junior","hero.hi":"Hola, soy",
-    "hero.bio":"<b>Estudiante de administración de sistemas</b> convirtiendo la curiosidad en <b>habilidades de seguridad ofensiva</b>. Creo herramientas, rompo cosas en el laboratorio y <b>aprendo haciendo</b>.",
+    "flag.eyebrow":"cat ~/flagship.md","flag.title":"Mi proyecto principal: <b>NoSub</b>","flag.lead":"Si solo miras una cosa, que sea esta: la infraestructura de una empresa entera, construida y automatizada de principio a fin.",
+    "hero.status":"Abierto a prácticas · SOC, sistemas y pentest junior","hero.hi":"Hola, soy",
+    "hero.bio":"<b>Estudiante de ASIX</b> y <b>becario de IT Support en Ukio</b>. Construyo y automatizo infraestructura — mi proyecto estrella, <b>NoSub</b>, levanta una empresa entera en 11 minutos — y me estoy formando para <b>atacarla y defenderla</b>.",
     "hero.cta2":"Hablemos",
     "stat.projects":"Proyectos","chip.loc":"📍 Sant Cugat del Vallès, España","chip.study":"🎓 ASIX · último año","chip.focus":"🛡️ Seguridad ofensiva","stat.cert":"Certificación","stat.langs":"Idiomas","stat.learn":"VLANs en mi lab",
     "about.eyebrow":"whoami","about.title":"Un poco <b>sobre mí</b>",
@@ -1065,7 +1073,7 @@ const I18N = {
     "proj.ccna.t":"Simulador CCNA 1",
     "proj.ccna.d":"Un quiz interactivo para preparar el examen <b>CCNA 1 (ITN v7)</b>: más de 200 preguntas originales de los 17 módulos, tandas aleatorias con nota, estadísticas por módulo, respuestas explicadas y una <b>calculadora de subnetting</b>.",
     "proj.raikko.t":"Raikko · E-commerce",
-    "proj.raikko.d":"Una tienda online de ropa hecha con <b>Laravel 12 + Breeze</b>: catálogo con imágenes y tallas, carrito, checkout, pedidos y panel de administración — después auditada y reforzada (admin protegido por rol, precios en el servidor y control de stock).",
+    "proj.raikko.d":"Una tienda online de ropa hecha con <b>Laravel 12 + Breeze</b>: catálogo con imágenes y tallas, carrito, checkout, pedidos y panel de administración — después revisada en seguridad, con correcciones en una rama pendientes de probar.",
     "proj.wc.t":"WinCleaner",
     "proj.wc.d":"Una herramienta de limpieza para Windows con interfaz en <b>Python/tkinter</b>: temporales, papelera, prefetch, logs del sistema y análisis de disco, con módulos activables y elevación automática a administrador.",
     "proj.travel.t":"Travel Dashboard",
@@ -1124,7 +1132,7 @@ const I18N = {
     "wr.raikko.date":"Dic 2026",
     "wr.raikko.time":"~8 min de lectura",
     "wr.raikko.t":"Raikko: auditoría de mi propia tienda",
-    "wr.raikko.d":"Un pentest caja blanca de mi tienda Laravel: 6 hallazgos con gravedad, impacto y solución, más los controles que verifiqué que ya estaban bien."
+    "wr.raikko.d":"Una revisión estática del código de mi tienda Laravel, hecha con IA: 6 hallazgos con gravedad, impacto y solución propuesta. Siguiente paso: probar cada hallazgo en vivo con Burp."
   }
 };
 
@@ -1176,9 +1184,9 @@ function typeLoop(){
 /* ============ interactive terminal ============ */
 const T={
  en:{hint:"Type <span class='c'>help</span> to explore, or click a command.",
-  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>cv</span>         download my CV\n  <span class='c'>demo</span>       watch an 80 s video tour\n  <span class='c'>hack</span>       try to break into my lab 😈\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
+  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>cv</span>         download my CV\n  <span class='c'>demo</span>       watch an 80 s video tour\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen\n\n<span class='term-hint'>// extras, just for fun:</span> <span class='c'>hack</span> (mini-game) · <span class='c'>matrix</span>",
   whoami:"<b>Yassin Kamal</b> — final-year ASIX student in Barcelona, IT Support Intern @ Ukio, on the path to <b>penetration testing</b>.",
-  projects:"<b>12 projects</b>, highlights:\n  NoSub      → infra as code, 25 Ansible roles\n  WinAudit   → Windows security auditor\n  NetScanner → TCP host/port scanner\n  PassKit    → passwords + HIBP breach check\n  Raikko     → Laravel store with hardening\nType <span class='c'>goto projects</span> to see them all.",
+  projects:"<b>12 projects</b>, highlights:\n  NoSub      → infra as code, 25 Ansible roles\n  WinAudit   → Windows security auditor\n  NetScanner → TCP host/port scanner\n  PassKit    → passwords + HIBP breach check\n  Raikko     → Laravel store + code review\nType <span class='c'>goto projects</span> to see them all.",
   nosub:"<b>NoSub</b>: a whole company as code.\n6 VLANs · WireGuard · own CA · Prometheus · restic\nHQ rebuilds from scratch in <b>11 minutes</b>.\n→ <a href='writeups/nosub.html'>read the writeup</a>",
   writeups:"  [1] <a href='writeups/nosub.html'>NoSub: a whole company as code</a>\n  [2] <a href='writeups/raikko.html'>Raikko: a security review of my own store</a>",
   skills:"offensive : nmap metasploit burp wireshark john\nsystems   : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
@@ -1204,9 +1212,9 @@ const T={
      lose2:". Type <span class='c'>hack</span> to try again.",
      quit:"Session aborted. Nothing to see here 👀"}},
  es:{hint:"Escribe <span class='c'>help</span> para explorar, o haz clic en un comando.",
-  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>cv</span>         descargar mi CV\n  <span class='c'>demo</span>       ver un vídeo de 80 s\n  <span class='c'>hack</span>       intenta entrar en mi lab 😈\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
+  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>cv</span>         descargar mi CV\n  <span class='c'>demo</span>       ver un vídeo de 80 s\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla\n\n<span class='term-hint'>// extras, por diversión:</span> <span class='c'>hack</span> (minijuego) · <span class='c'>matrix</span>",
   whoami:"<b>Yassin Kamal</b> — estudiante de último año de ASIX en Barcelona, IT Support Intern en Ukio, en camino al <b>pentesting</b>.",
-  projects:"<b>12 proyectos</b>, los destacados:\n  NoSub      → infra como código, 25 roles de Ansible\n  WinAudit   → auditor de seguridad de Windows\n  NetScanner → escáner de hosts y puertos TCP\n  PassKit    → contraseñas + comprobación HIBP\n  Raikko     → tienda Laravel bastionada\nEscribe <span class='c'>goto projects</span> para verlos todos.",
+  projects:"<b>12 proyectos</b>, los destacados:\n  NoSub      → infra como código, 25 roles de Ansible\n  WinAudit   → auditor de seguridad de Windows\n  NetScanner → escáner de hosts y puertos TCP\n  PassKit    → contraseñas + comprobación HIBP\n  Raikko     → tienda Laravel + revisión de código\nEscribe <span class='c'>goto projects</span> para verlos todos.",
   nosub:"<b>NoSub</b>: una empresa entera como código.\n6 VLANs · WireGuard · CA propia · Prometheus · restic\nLa sede se reconstruye desde cero en <b>11 minutos</b>.\n→ <a href='writeups/nosub.html'>leer el writeup</a>",
   writeups:"  [1] <a href='writeups/nosub.html'>NoSub: una empresa entera como código</a>\n  [2] <a href='writeups/raikko.html'>Raikko: auditoría de mi propia tienda</a>",
   skills:"ofensiva  : nmap metasploit burp wireshark john\nsistemas  : linux proxmox opnsense ansible wireguard\nscripting : python bash php js",
@@ -1393,7 +1401,7 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',(
 /* ============ scroll progress + packet route ============ */
 (function(){
   const bar=document.getElementById('progress'),route=document.getElementById('route');
-  const SECS=[['top','home'],['about','whoami'],['projects','projects'],['writeups','writeups'],['skills','skills'],['path','path'],['contact','contact']]
+  const SECS=[['top','home'],['nosub','nosub'],['about','whoami'],['projects','projects'],['writeups','writeups'],['skills','skills'],['path','path'],['contact','contact']]
     .map(([id,l])=>({el:document.getElementById(id),l})).filter(x=>x.el);
   const fill=route.querySelector('.fill'),pkt=route.querySelector('.pkt');
   SECS.forEach((s,i)=>{const h=document.createElement('a');h.className='hop';h.href='#'+s.el.id;h.style.top=(i/(SECS.length-1)*100)+'%';
