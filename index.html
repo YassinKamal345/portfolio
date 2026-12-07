@@ -429,6 +429,20 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 #matrix{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;transition:opacity .6s}
 #matrix.on{opacity:1}
 
+/* demo video */
+button.btn{font:inherit;font-family:var(--mono);font-size:.9rem;font-weight:600;cursor:pointer}
+.btn .play{color:var(--neon);font-size:.75rem}
+.demo-modal{position:fixed;inset:0;z-index:180;background:rgba(3,5,8,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadein .25s}
+.demo-modal[hidden]{display:none}
+@keyframes fadein{from{opacity:0}}
+.demo-box{width:min(1100px,100%);background:#0a0f17;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px rgba(57,255,20,.08)}
+.demo-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+.demo-bar .c{width:12px;height:12px;border-radius:50%}
+.demo-title{margin-left:8px;font-family:var(--mono);font-size:.78rem;color:var(--muted-2);flex:1}
+.demo-close{background:transparent;border:1px solid var(--line-2);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:.9rem}
+.demo-close:hover{color:var(--neon);border-color:var(--neon)}
+#demovid{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+
 /* reveal animation */
 .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -465,6 +479,14 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 <canvas id="bgnet" aria-hidden="true"></canvas>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <div id="progress" aria-hidden="true"></div>
+<div id="demo" class="demo-modal" role="dialog" aria-modal="true" aria-label="Portfolio demo video" hidden>
+  <div class="demo-box">
+    <div class="demo-bar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span class="demo-title">yassin@portfolio: ~/demo.mp4</span><button class="demo-close" type="button" aria-label="Close">✕</button></div>
+    <video id="demovid" controls playsinline preload="none" poster="video/demo-poster.jpg" width="1600" height="900">
+      <source src="video/demo.mp4" type="video/mp4" />
+    </video>
+  </div>
+</div>
 <div id="boot" aria-hidden="true"><div class="box"><div class="logo">&gt;_ yassin.kamal</div><div id="bootlines"></div><div class="bar"><i id="bootbar"></i></div><div class="skip">press any key or click to skip</div></div></div>
 <nav id="route" aria-label="Sections"><div class="rail"></div><div class="fill"></div><div class="pkt"></div></nav>
 
@@ -510,6 +532,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
       <p class="bio" data-i18n="hero.bio">Systems administration student turning curiosity into offensive security skills. I build tools, break things in the lab, and learn by doing.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#projects">./view_projects <span aria-hidden="true">→</span></a>
+        <button class="btn btn-ghost demo-open" type="button"><span class="play" aria-hidden="true">▶</span> <span data-i18n="hero.demo">Watch demo (80 s)</span></button>
         <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Get in touch</a>
       </div>
     </div>
@@ -997,7 +1020,8 @@ const I18N = {
     "path.oct":"Oct",
     "path.doc.t":"Documentation department · part-time",
     "path.doc.o":"Saraya Tours S.L. (intern, 2022 – 2024) · Kunalia (assistant, 2025) · Barcelona",
-    "cert.verify":"Verify on Credly"
+    "cert.verify":"Verify on Credly",
+    "hero.demo":"Watch demo (80 s)"
   },
   es:{
     "nav.about":"Sobre mí","nav.projects":"Proyectos","nav.skills":"Skills","nav.path":"Trayectoria","nav.contact":"Contacto",
@@ -1090,7 +1114,8 @@ const I18N = {
     "path.oct":"Oct.",
     "path.doc.t":"Departamento de documentación · jornada parcial",
     "path.doc.o":"Saraya Tours S.L. (becario, 2022 – 2024) · Kunalia (asistente, 2025) · Barcelona",
-    "cert.verify":"Verificar en Credly"
+    "cert.verify":"Verificar en Credly",
+    "hero.demo":"Ver demo (80 s)"
   }
 };
 
@@ -1142,7 +1167,7 @@ function typeLoop(){
 /* ============ interactive terminal ============ */
 const T={
  en:{hint:"Type <span class='c'>help</span> to explore, or click a command.",
-  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>cv</span>         download my CV\n  <span class='c'>hack</span>       try to break into my lab 😈\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
+  help:"Commands:\n  <span class='c'>whoami</span>     who I am\n  <span class='c'>projects</span>   what I've built\n  <span class='c'>nosub</span>      my flagship project\n  <span class='c'>writeups</span>   case studies\n  <span class='c'>skills</span>     tools I use\n  <span class='c'>certs</span>      certifications\n  <span class='c'>contact</span>    get in touch\n  <span class='c'>cv</span>         download my CV\n  <span class='c'>demo</span>       watch an 80 s video tour\n  <span class='c'>hack</span>       try to break into my lab 😈\n  <span class='c'>lang es</span>    cambiar a español\n  <span class='c'>clear</span>      clear the screen",
   whoami:"<b>Yassin Kamal</b> — final-year ASIX student in Barcelona, IT Support Intern @ Ukio, on the path to <b>penetration testing</b>.",
   projects:"<b>12 projects</b>, highlights:\n  NoSub      → infra as code, 25 Ansible roles\n  WinAudit   → Windows security auditor\n  NetScanner → TCP host/port scanner\n  PassKit    → passwords + HIBP breach check\n  Raikko     → Laravel store with hardening\nType <span class='c'>goto projects</span> to see them all.",
   nosub:"<b>NoSub</b>: a whole company as code.\n6 VLANs · WireGuard · own CA · Prometheus · restic\nHQ rebuilds from scratch in <b>11 minutes</b>.\n→ <a href='writeups/nosub.html'>read the writeup</a>",
@@ -1170,7 +1195,7 @@ const T={
      lose2:". Type <span class='c'>hack</span> to try again.",
      quit:"Session aborted. Nothing to see here 👀"}},
  es:{hint:"Escribe <span class='c'>help</span> para explorar, o haz clic en un comando.",
-  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>cv</span>         descargar mi CV\n  <span class='c'>hack</span>       intenta entrar en mi lab 😈\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
+  help:"Comandos:\n  <span class='c'>whoami</span>     quién soy\n  <span class='c'>projects</span>   lo que he construido\n  <span class='c'>nosub</span>      mi proyecto estrella\n  <span class='c'>writeups</span>   casos prácticos\n  <span class='c'>skills</span>     herramientas\n  <span class='c'>certs</span>      certificaciones\n  <span class='c'>contact</span>    contacto\n  <span class='c'>cv</span>         descargar mi CV\n  <span class='c'>demo</span>       ver un vídeo de 80 s\n  <span class='c'>hack</span>       intenta entrar en mi lab 😈\n  <span class='c'>lang en</span>    switch to English\n  <span class='c'>clear</span>      limpiar la pantalla",
   whoami:"<b>Yassin Kamal</b> — estudiante de último año de ASIX en Barcelona, IT Support Intern en Ukio, en camino al <b>pentesting</b>.",
   projects:"<b>12 proyectos</b>, los destacados:\n  NoSub      → infra como código, 25 roles de Ansible\n  WinAudit   → auditor de seguridad de Windows\n  NetScanner → escáner de hosts y puertos TCP\n  PassKit    → contraseñas + comprobación HIBP\n  Raikko     → tienda Laravel bastionada\nEscribe <span class='c'>goto projects</span> para verlos todos.",
   nosub:"<b>NoSub</b>: una empresa entera como código.\n6 VLANs · WireGuard · CA propia · Prometheus · restic\nLa sede se reconstruye desde cero en <b>11 minutos</b>.\n→ <a href='writeups/nosub.html'>leer el writeup</a>",
@@ -1198,7 +1223,7 @@ const T={
      lose2:". Escribe <span class='c'>hack</span> para reintentar.",
      quit:"Sesión abortada. Aquí no ha pasado nada 👀"}}
 };
-const CMDS=['cv','help','whoami','projects','nosub','writeups','skills','certs','contact','ls','clear','lang','goto','sudo','exit','cat','hack','matrix'];
+const CMDS=['demo','cv','help','whoami','projects','nosub','writeups','skills','certs','contact','ls','clear','lang','goto','sudo','exit','cat','hack','matrix'];
 const termEl=document.getElementById('term');
 const PROMPT='<span class="p">yassin@portfolio</span>:<span class="arg">~</span>$ ';
 let tin=null, hist=[], hpos=0;
@@ -1219,6 +1244,7 @@ function run(raw){
   if(c==='ls'&&(args[0]==='-a'||args[0]==='-la'||args[0]==='-al')) return tout(L.lsa);
   if(c==='cat'&&args[0]==='.secret') return tout(L.secret);
   if(c==='hack') return startHack();
+  if(c==='demo'){tout(currentLang==='es'?'Reproduciendo demo.mp4 …':'Playing demo.mp4 …');setTimeout(()=>openDemo(),300);return}
   if(c==='cv'){const f='cv/Yassin_Kamal_CV_'+(currentLang==='es'?'ES':'EN')+'.pdf';tout(currentLang==='es'?`Abriendo mi CV… → <a href='${f}' target='_blank'>${f.split('/')[1]}</a>`:`Opening my CV… → <a href='${f}' target='_blank'>${f.split('/')[1]}</a>`);window.open(f,'_blank');return}
   if(c==='matrix'){tout(L.matrix);return matrixRain()}
   if(L[c]&&CMDS.includes(c)) return tout(L[c]);
@@ -1407,6 +1433,18 @@ function runBoot(done){
   (function step(){if(fin)return;if(i<L.length){const d=document.createElement('div');d.innerHTML=L[i].replace('[ OK ]','[ <span class="ok">OK</span> ]');box.appendChild(d);i++;bar.style.width=(i/L.length*100)+'%';tm=setTimeout(step,230)}else tm=setTimeout(end,350)})();
   boot.addEventListener('click',end);addEventListener('keydown',end);
 }
+
+/* ============ demo video modal ============ */
+(function(){
+  const m=document.getElementById('demo'),v=document.getElementById('demovid');let last=null;
+  window.openDemo=function(){last=document.activeElement;m.hidden=false;document.body.style.overflow='hidden';
+    m.querySelector('.demo-close').focus();v.play().catch(()=>{});try{window.va&&va('event',{name:'demo_open'})}catch(e){}};
+  function close(){v.pause();m.hidden=true;document.body.style.overflow='';last&&last.focus&&last.focus()}
+  document.querySelectorAll('.demo-open').forEach(b=>b.addEventListener('click',openDemo));
+  m.querySelector('.demo-close').addEventListener('click',close);
+  m.addEventListener('click',e=>{if(e.target===m)close()});
+  addEventListener('keydown',e=>{if(!m.hidden&&e.key==='Escape')close()});
+})();
 
 /* ============ init ============ */
 document.getElementById('year').textContent=new Date().getFullYear();
