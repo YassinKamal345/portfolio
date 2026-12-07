@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://portfolio-sand-eight-20.vercel.app/sitemap.xml

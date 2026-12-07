@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 · Not found · Yassin Kamal</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#070a0f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2339ff14'%3E%3E_%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" /></noscript>
+<style>
+:root{--bg:#070a0f;--line:rgba(120,255,214,.14);--line-2:rgba(255,255,255,.07);--txt:#e7edf3;--muted:#8a99ab;--neon:#39ff14;--cyan:#22d3ee;--red:#ff6b6b;--amber:#ffb454;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(800px 500px at 80% -10%,rgba(57,255,20,.10),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(34,211,238,.07),transparent 60%),var(--bg);
+  color:var(--txt);font-family:var(--mono);display:flex;align-items:center;justify-content:center;padding:22px;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px}
+.wrap{width:min(640px,100%)}
+.big{font-family:var(--sans);font-weight:700;font-size:clamp(4.5rem,18vw,8rem);line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(120deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:glitch 3s infinite steps(1)}
+@keyframes glitch{0%,92%,100%{text-shadow:none;transform:none}93%{transform:translate(-3px,1px)}95%{transform:translate(3px,-1px)}97%{transform:translate(-1px,0)}}
+.term{margin-top:22px;background:linear-gradient(180deg,#0c121b,#0a0f17);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.bar{display:flex;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line-2)}
+.bar i{width:11px;height:11px;border-radius:50%}
+.body{padding:18px;font-size:.9rem;line-height:1.7;color:var(--muted);word-break:break-word}
+.p{color:var(--neon)}.err{color:var(--red)}.w{color:var(--amber)}.c{color:var(--cyan)}
+.cursor{display:inline-block;width:.6em;background:var(--neon);animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{font-weight:700;font-size:.88rem;padding:12px 18px;border-radius:11px;border:1px solid var(--line);color:var(--txt);text-decoration:none;transition:.2s}
+.btn.p1{background:var(--neon);color:#021;border-color:transparent;box-shadow:0 8px 30px rgba(57,255,20,.25)}
+.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="big" aria-hidden="true">404</div>
+  <div class="term" role="status">
+    <div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+    <div class="body">
+      <div><span class="p">visitor@portfolio</span>:~$ cd <span id="path">/unknown</span></div>
+      <div class="err" id="msg">bash: cd: /unknown: No such file or directory</div>
+      <div><span class="p">visitor@portfolio</span>:~$ nmap -p 80 this-page</div>
+      <div id="nm">PORT &nbsp; STATE &nbsp; SERVICE<br>80/tcp <span class="w">closed</span> http &nbsp;<span class="c">// nothing to exploit here 👀</span></div>
+      <div><span class="p">visitor@portfolio</span>:~$ <span class="cursor">&nbsp;</span></div>
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn p1" href="/" id="home">cd ~ &nbsp;→ Back home</a>
+    <a class="btn" href="/#projects" id="proj">ls ~/projects</a>
+  </div>
+</main>
+<script>
+(function(){
+  var p=location.pathname.replace(/</g,'&lt;')||'/unknown';
+  var es=(function(){try{return localStorage.getItem('lang')==='es'}catch(e){return (navigator.language||'').indexOf('es')===0}})();
+  document.getElementById('path').innerHTML=p;
+  document.getElementById('msg').innerHTML='bash: cd: '+p+(es?': No existe el archivo o el directorio':': No such file or directory');
+  if(es){document.documentElement.lang='es';document.getElementById('home').innerHTML='cd ~ &nbsp;→ Volver al inicio';
+    document.getElementById('nm').innerHTML='PUERTO STATE &nbsp; SERVICIO<br>80/tcp <span class="w">closed</span> http &nbsp;<span class="c">// aquí no hay nada que explotar 👀</span>'.replace('STATE','ESTADO');}
+})();
+</script>
+</body>
+</html>

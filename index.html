@@ -19,7 +19,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2339ff14'%3E%3E_%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 <style>
 /* ===================== TOKENS ===================== */
 :root{
@@ -31,7 +33,7 @@
   --line-2:rgba(255,255,255,.07);
   --txt:#e7edf3;
   --muted:#a3b1c2;
-  --muted-2:#5f6e80;
+  --muted-2:#7d8c9e;
   --neon:#39ff14;        /* hacker green */
   --neon-soft:#7CFFB2;
   --cyan:#22d3ee;
@@ -286,9 +288,9 @@ a.wr-card:hover .wr-go{letter-spacing:.02em}
 /* ===================== SKILLS ===================== */
 .skills-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:40px;align-items:start}
 .skill-cat{margin-bottom:26px}
-.skill-cat h4{font-family:var(--mono);font-size:.82rem;color:var(--txt);text-transform:uppercase;
+.skill-cat h3{font-family:var(--mono);font-size:.82rem;color:var(--txt);text-transform:uppercase;
   letter-spacing:.1em;margin-bottom:22px;display:flex;align-items:center;gap:8px}
-.skill-cat h4::before{content:"▹";color:var(--neon)}
+.skill-cat h3::before{content:"▹";color:var(--neon)}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tool{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.85rem;
   border:1px solid var(--line-2);background:var(--panel);padding:9px 14px;border-radius:10px;transition:.22s}
@@ -305,9 +307,9 @@ a.wr-card:hover .wr-go{letter-spacing:.02em}
 .cert-card{background:var(--panel);border:1px solid var(--line-2);border-radius:14px;padding:20px;margin-bottom:14px;transition:.25s}
 .cert-card:hover{border-color:var(--line)}
 .cert-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.cert-verify{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:.76rem;color:var(--neon);border-bottom:1px dashed rgba(57,255,20,.45)}
+.cert-verify{display:table;margin-top:6px;font-family:var(--mono);font-size:.76rem;color:var(--neon);border-bottom:1px dashed rgba(57,255,20,.45)}
 .cert-verify:hover{border-bottom-color:var(--neon)}
-.cert-card h5{font-size:1.02rem;font-weight:600}
+.cert-card h4{font-size:1.02rem;font-weight:600}
 .cert-card .issuer{color:var(--muted);font-size:.85rem;margin-top:2px}
 .cert-state{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .cert-state.done{color:var(--neon);border:1px solid var(--line);background:rgba(57,255,20,.05)}
@@ -321,7 +323,7 @@ a.wr-card:hover .wr-go{letter-spacing:.02em}
 .ss-card:hover::before{transform:scaleX(1)}
 .ss-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(57,255,20,.07);border:1px solid var(--line);color:var(--neon);margin-bottom:14px}
 .ss-ic svg{width:22px;height:22px}
-.ss-card h5{font-size:1.05rem;font-weight:600;margin-bottom:8px}
+.ss-card h4{font-size:1.05rem;font-weight:600;margin-bottom:8px}
 .ss-card p{color:var(--muted);font-size:.9rem;line-height:1.55}
 .ss-card p b{color:var(--txt);font-weight:600}
 @media(max-width:900px){.soft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ss-card{padding:16px}}
@@ -336,7 +338,7 @@ a.wr-card:hover .wr-go{letter-spacing:.02em}
   background:var(--bg);border:2px solid var(--neon);box-shadow:0 0 12px rgba(57,255,20,.5)}
 .tl-item.now::before{background:var(--neon)}
 .tl-item .when{font-family:var(--mono);font-size:.78rem;color:var(--cyan);margin-bottom:4px}
-.tl-item h4{font-size:1.1rem;font-weight:600}
+.tl-item h3{font-size:1.1rem;font-weight:600}
 .tl-item .org{color:var(--muted);font-size:.9rem}
 a.ext{color:inherit;border-bottom:1px dashed rgba(57,255,20,.45);transition:.2s}
 a.ext:hover{color:var(--neon);border-bottom-color:var(--neon)}
@@ -454,6 +456,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yassin Kamal Simó", "alternateName": "Yassin Kamal", "url": "https://portfolio-sand-eight-20.vercel.app/", "image": "https://portfolio-sand-eight-20.vercel.app/img/profile-halftone-v2.png", "jobTitle": "IT Support Intern · Aspiring Penetration Tester", "description": "Systems administration (ASIX) student in Barcelona on the path to penetration testing.", "worksFor": {"@type": "Organization", "name": "Ukio", "url": "https://ukio.com"}, "alumniOf": [{"@type": "EducationalOrganization", "name": "La Salle Gràcia"}, {"@type": "CollegeOrUniversity", "name": "Universitat Autònoma de Barcelona"}], "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "knowsAbout": ["Penetration testing", "Linux", "Networking", "Ansible", "Proxmox", "OPNsense", "WireGuard", "Python", "Nmap", "Burp Suite", "Metasploit"], "knowsLanguage": ["es", "ca", "en", "fr"], "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Google Cybersecurity Professional Certificate", "url": "https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url"}, "sameAs": ["https://www.linkedin.com/in/yassin-kamal-simo/", "https://github.com/YassinKamal345", "https://cv-html-css-five.vercel.app"]}</script>
 <!-- Vercel Web Analytics (cookieless) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -760,7 +763,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
     <div class="skills-wrap">
       <div>
         <div class="skill-cat">
-          <h4 data-i18n="skills.offensive">Offensive security</h4>
+          <h3 data-i18n="skills.offensive">Offensive security</h3>
           <div class="tools">
             <span class="tool" tabindex="0" style="--lvl:0.65" data-lvl="65%"><span class="d"></span>Nmap</span>
             <span class="tool" tabindex="0" style="--lvl:0.45" data-lvl="45%"><span class="d"></span>Metasploit</span>
@@ -770,7 +773,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
           </div>
         </div>
         <div class="skill-cat">
-          <h4 data-i18n="skills.sys">Systems &amp; networking</h4>
+          <h3 data-i18n="skills.sys">Systems &amp; networking</h3>
           <div class="tools">
             <span class="tool" tabindex="0" style="--lvl:0.75" data-lvl="75%"><span class="d"></span>Linux</span>
             <span class="tool" tabindex="0" style="--lvl:0.8" data-lvl="80%"><span class="d"></span>Windows</span>
@@ -786,7 +789,7 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
           </div>
         </div>
         <div class="skill-cat">
-          <h4 data-i18n="skills.dev">Scripting &amp; dev</h4>
+          <h3 data-i18n="skills.dev">Scripting &amp; dev</h3>
           <div class="tools">
             <span class="tool" tabindex="0" style="--lvl:0.55" data-lvl="55%"><span class="d"></span>Python</span>
             <span class="tool" tabindex="0" style="--lvl:0.6" data-lvl="60%"><span class="d"></span>Bash</span>
@@ -798,20 +801,20 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
         </div>
       </div>
       <div>
-        <div class="skill-cat"><h4 data-i18n="skills.certs">Certifications</h4></div>
+        <div class="skill-cat"><h3 data-i18n="skills.certs">Certifications</h3></div>
         <div class="cert-card reveal">
           <div class="top">
-            <div><h5>Google Cybersecurity</h5><div class="issuer"><a class="ext" href="https://grow.google/certificates/cybersecurity/" target="_blank" rel="noopener">Google</a> · Professional Certificate<a class="cert-verify" href="https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url" target="_blank" rel="noopener"><span data-i18n="cert.verify">Verify on Credly</span> ↗</a></div></div>
+            <div><h4>Google Cybersecurity</h4><div class="issuer"><a class="ext" href="https://grow.google/certificates/cybersecurity/" target="_blank" rel="noopener">Google</a> · Professional Certificate<a class="cert-verify" href="https://www.credly.com/badges/a8880bc6-70a6-4389-b61d-5d77b82eb0c3/public_url" target="_blank" rel="noopener"><span data-i18n="cert.verify">Verify on Credly</span> ↗</a></div></div>
             <span class="cert-state done" data-i18n="cert.done">✓ Earned</span>
           </div>
         </div>
         <div class="cert-card reveal">
           <div class="top">
-            <div><h5>CompTIA Security+</h5><div class="issuer"><a class="ext" href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener">CompTIA</a></div></div>
+            <div><h4>CompTIA Security+</h4><div class="issuer"><a class="ext" href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener">CompTIA</a></div></div>
             <span class="cert-state wip" data-i18n="cert.wip">◴ Next up</span>
           </div>
         </div>
-        <div class="skill-cat" style="margin-top:28px"><h4 data-i18n="skills.langs">Languages</h4></div>
+        <div class="skill-cat" style="margin-top:28px"><h3 data-i18n="skills.langs">Languages</h3></div>
         <div class="langs" style="margin-top:0">
           <div class="lang-item"><div class="fl">🇪🇸</div><div class="nm" data-i18n="lang.es">Spanish</div><div class="lv" data-i18n="lang.native">Native</div></div>
           <div class="lang-item"><div class="fl"><span class="senyera" role="img" aria-label="Catalonia"></span></div><div class="nm" data-i18n="lang.ca">Catalan</div><div class="lv" data-i18n="lang.native">Native</div></div>
@@ -820,12 +823,12 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
         </div>
       </div>
     </div>
-    <div class="skill-cat soft"><h4 data-i18n="skills.soft">Soft skills</h4></div>
+    <div class="skill-cat soft"><h3 data-i18n="skills.soft">Soft skills</h3></div>
     <div class="soft-grid">
-        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg></div><h5 data-i18n="ss.team.t">Teamwork</h5><p data-i18n="ss.team.d">Built <b>NoSub</b> as a team: shared code in Gitea, deployments with Ansible and one common guide, so nobody was a bottleneck.</p></div>
-        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/></svg></div><h5 data-i18n="ss.prob.t">Problem solving</h5><p data-i18n="ss.prob.d">Day-to-day incidents at <b>Ukio</b>: diagnose calmly, fix the root cause and document it for next time.</p></div>
-        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h5 data-i18n="ss.comm.t">Communication</h5><p data-i18n="ss.comm.d">Explaining technical issues to <b>non-technical users</b>, in Spanish, Catalan, English or French.</p></div>
-        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8 12 4l9.5 4-9.5 4z"/><path d="M6.5 10v4.5c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8V10"/><path d="M21.5 8v5"/></svg></div><h5 data-i18n="ss.learn.t">Self-learning</h5><p data-i18n="ss.learn.d">Python for security, web development and the <b>Google Cybersecurity</b> certificate, all learned on my own.</p></div>
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg></div><h4 data-i18n="ss.team.t">Teamwork</h4><p data-i18n="ss.team.d">Built <b>NoSub</b> as a team: shared code in Gitea, deployments with Ansible and one common guide, so nobody was a bottleneck.</p></div>
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/></svg></div><h4 data-i18n="ss.prob.t">Problem solving</h4><p data-i18n="ss.prob.d">Day-to-day incidents at <b>Ukio</b>: diagnose calmly, fix the root cause and document it for next time.</p></div>
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h4 data-i18n="ss.comm.t">Communication</h4><p data-i18n="ss.comm.d">Explaining technical issues to <b>non-technical users</b>, in Spanish, Catalan, English or French.</p></div>
+        <div class="ss-card reveal"><div class="ss-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8 12 4l9.5 4-9.5 4z"/><path d="M6.5 10v4.5c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8V10"/><path d="M21.5 8v5"/></svg></div><h4 data-i18n="ss.learn.t">Self-learning</h4><p data-i18n="ss.learn.d">Python for security, web development and the <b>Google Cybersecurity</b> certificate, all learned on my own.</p></div>
     </div>
   </div>
 </section>
@@ -848,30 +851,30 @@ footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
     <div class="timeline">
       <div class="tl-item now reveal">
         <div class="when"><span data-i18n="path.oct">Oct</span> 2026 — <span data-i18n="path.present">Present</span></div>
-        <h4 data-i18n="path.ukio.t">IT Support Intern <span class="tag-now" data-i18n="path.current">current</span></h4>
+        <h3 data-i18n="path.ukio.t">IT Support Intern <span class="tag-now" data-i18n="path.current">current</span></h3>
         <div class="org"><a class="ext" href="https://ukio.com" target="_blank" rel="noopener">Ukio</a> · Barcelona</div>
         <p data-i18n="path.ukio.d">Supporting day-to-day IT operations: user support, hardware and software troubleshooting, and keeping systems running smoothly across the team.</p>
       </div>
       <div class="tl-item reveal">
         <div class="when">2025 — 2027</div>
-        <h4 data-i18n="path.asix.t">Higher Diploma in Systems Administration (ASIX)</h4>
+        <h3 data-i18n="path.asix.t">Higher Diploma in Systems Administration (ASIX)</h3>
         <div class="org" data-i18n="path.asix.o"><a class="ext" href="https://gracia.lasalle.cat/cfgs/asix/" target="_blank" rel="noopener">La Salle Gràcia</a> · Vocational training · final year</div>
         <p data-i18n="path.asix.d">Networks, operating systems, servers, databases and security — the systems foundation I'm building my pentesting path on.</p>
       </div>
       <div class="tl-item reveal">
         <div class="when">2023 — 2025</div>
-        <h4 data-i18n="path.uab.t">Business &amp; Technology</h4>
+        <h3 data-i18n="path.uab.t">Business &amp; Technology</h3>
         <div class="org"><a class="ext" href="https://www.uab.cat" target="_blank" rel="noopener">Universitat Autònoma de Barcelona (UAB)</a></div>
         <p data-i18n="path.uab.d">Two years bridging business and technology — a product and problem-solving mindset I carry into IT.</p>
       </div>
       <div class="tl-item reveal">
         <div class="when">2022 — 2025</div>
-        <h4 data-i18n="path.doc.t">Documentation department · part-time</h4>
+        <h3 data-i18n="path.doc.t">Documentation department · part-time</h3>
         <div class="org" data-i18n="path.doc.o">Saraya Tours S.L. (intern, 2022 – 2024) · Kunalia (assistant, 2025) · Barcelona</div>
       </div>
       <div class="tl-item reveal">
         <div class="when">2023</div>
-        <h4 data-i18n="path.bac.t">French Baccalauréat STMG · with honours</h4>
+        <h3 data-i18n="path.bac.t">French Baccalauréat STMG · with honours</h3>
         <div class="org" data-i18n="path.bac.o">Lycée Français de Barcelone</div>
       </div>
     </div>

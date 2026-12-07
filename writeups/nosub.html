@@ -16,12 +16,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2339ff14'%3E%3E_%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 <style>
 :root{
   --bg:#070a0f;--bg-2:#0b1018;--panel:#0e141d;--panel-2:#121a26;
   --line:rgba(120,255,214,.14);--line-2:rgba(255,255,255,.07);
-  --txt:#e7edf3;--muted:#a3b1c2;--muted-2:#5f6e80;
+  --txt:#e7edf3;--muted:#a3b1c2;--muted-2:#7d8c9e;
   --neon:#39ff14;--neon-soft:#7CFFB2;--cyan:#22d3ee;--violet:#a78bfa;--amber:#ffb454;--red:#ff6b6b;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:'Space Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
@@ -128,8 +130,8 @@ code{font-family:var(--mono);font-size:.86em;color:var(--neon-soft);background:r
 .inc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--neon),var(--cyan));transform:scaleX(0);transform-origin:left;transition:.3s}
 .inc:hover{border-color:var(--line)}
 .inc:hover::before{transform:scaleX(1)}
-.inc h4{font-size:1.05rem;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
-.inc h4 .k{font-family:var(--mono);font-size:.74rem;color:var(--amber)}
+.inc h3.ih{font-size:1.05rem;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
+.inc h3.ih .k{font-family:var(--mono);font-size:.74rem;color:var(--amber)}
 .inc dl{display:grid;grid-template-columns:96px 1fr;gap:6px 14px}
 .inc dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
 .inc dt.s{color:var(--red)}.inc dt.c{color:var(--amber)}.inc dt.f{color:var(--neon)}
@@ -140,7 +142,7 @@ code{font-family:var(--mono);font-size:.86em;color:var(--neon-soft);background:r
 .stack span{font-family:var(--mono);font-size:.76rem;color:var(--cyan);background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.18);padding:5px 10px;border-radius:7px}
 
 footer{border-top:1px solid var(--line-2);margin-top:40px;padding:30px 0;text-align:center;font-family:var(--mono);font-size:.82rem;color:var(--muted-2)}
-footer a{color:var(--neon)}
+footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:760px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -153,6 +155,7 @@ footer a{color:var(--neon)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "NoSub: a whole company as code", "inLanguage": ["en", "es"], "description": "Designing and automating with Ansible the full infrastructure of a fictional company: 25 roles, 6 VLANs, WireGuard, monitoring, off-site backups and disaster drills.", "author": {"@type": "Person", "name": "Yassin Kamal Simó", "url": "https://portfolio-sand-eight-20.vercel.app/"}, "datePublished": "2026-12-06", "dateModified": "2026-12-07", "image": "https://portfolio-sand-eight-20.vercel.app/img/og-v2.png", "url": "https://portfolio-sand-eight-20.vercel.app/writeups/nosub.html", "mainEntityOfPage": "https://portfolio-sand-eight-20.vercel.app/writeups/nosub.html", "keywords": "Ansible, Proxmox, OPNsense, WireGuard, infrastructure as code, homelab, security"}</script>
 <!-- Vercel Web Analytics (cookieless) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -331,54 +334,54 @@ footer a{color:var(--neon)}
   <p data-l="es">Lo mejor de un laboratorio es que se rompe. Estos son seis problemas reales, contados como síntoma → causa → solución:</p>
 
   <div data-l="en"><div class="incidents">
-    <div class="inc"><h4><span class="k">#1</span>Gitea unreachable over the VPN</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#1</span>Gitea unreachable over the VPN</h3><dl>
       <dt class="s">Symptom</dt><dd>My Mac couldn't load Gitea through Tailscale.</dd>
       <dt class="c">Cause</dt><dd>Tailscale's SNAT combined with Proxmox bridge filtering (<code>br_netfilter</code>) un-NATed the replies too early, and OPNsense dropped them.</dd>
       <dt class="f">Fix</dt><dd>Disabled SNAT on subnet routes and routed the Tailscale range explicitly in OPNsense.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#2</span>The firewall locked itself out</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#2</span>The firewall locked itself out</h3><dl>
       <dt class="s">Symptom</dt><dd>After a test with a wrong password, the control node lost SSH access to OPNsense.</dd>
       <dt class="c">Cause</dt><dd>The script retried 6 times, so OPNsense put the control node on its SSH blocklist.</dd>
       <dt class="f">Fix</dt><dd>Diagnosed through the VM's <b>serial console</b>; removed retries on authentication errors.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#3</span>An isolation gap in the firewall rules</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#3</span>An isolation gap in the firewall rules</h3><dl>
       <dt class="s">Symptom</dt><dd>Servers could reach the firewall's web UI, which they shouldn't.</dd>
       <dt class="c">Cause</dt><dd>In OPNsense, rules applied to several interfaces are evaluated <b>before</b> single-interface rules, regardless of their order.</dd>
       <dt class="f">Fix</dt><dd>Rewrote the policy with per-interface rules and re-tested isolation.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#4</span>A “successful” 0-byte backup</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#4</span>A “successful” 0-byte backup</h3><dl>
       <dt class="s">Symptom</dt><dd>The backup job reported success, but the status page flagged it.</dd>
       <dt class="c">Cause</dt><dd><code>bzip2</code> was missing on Rocky Linux, so the restic binary was extracted empty and the job “finished” without backing anything up.</dd>
       <dt class="f">Fix</dt><dd>Added the dependency and a check on the result, not just the exit code.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#5</span>Bugs that only appear after a power cut</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#5</span>Bugs that only appear after a power cut</h3><dl>
       <dt class="s">Symptom</dt><dd>During the power-outage drill, monitoring and DHCP didn't come back on their own.</dd>
       <dt class="c">Cause</dt><dd>On a cold boot, node_exporter and Kea started before their network interface was ready, and gave up.</dd>
       <dt class="f">Fix</dt><dd>Retries on start-up plus a new alert. Now HQ recovers alone in ~3 minutes and notifies my phone.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#6</span>The real hardware wasn't what we designed for</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#6</span>The real hardware wasn't what we designed for</h3><dl>
       <dt class="s">Symptom</dt><dd>A photo of the school's rack showed Cisco 2610XM/2620/2621 routers with serial links and an HP ProCurve switch.</dd>
       <dt class="c">Cause</dt><dd>The original physical design assumed different equipment.</dd>
       <dt class="f">Fix</dt><dd>Redesigned it with /30 serial links and OSPF, added an HP template, and rehearsed it in GNS3 with FRR routers connected to a real VLAN.</dd></dl></div>
   </div></div>
 
   <div data-l="es"><div class="incidents">
-    <div class="inc"><h4><span class="k">#1</span>Gitea no cargaba por la VPN</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#1</span>Gitea no cargaba por la VPN</h3><dl>
       <dt class="s">Síntoma</dt><dd>Mi Mac no cargaba Gitea a través de Tailscale.</dd>
       <dt class="c">Causa</dt><dd>El SNAT de Tailscale, junto con el filtrado de puentes de Proxmox (<code>br_netfilter</code>), deshacía el NAT de las respuestas antes de tiempo y OPNsense las descartaba.</dd>
       <dt class="f">Solución</dt><dd>Desactivar el SNAT de las rutas de subred y enrutar el rango de Tailscale de forma explícita en OPNsense.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#2</span>El firewall se bloqueaba a sí mismo</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#2</span>El firewall se bloqueaba a sí mismo</h3><dl>
       <dt class="s">Síntoma</dt><dd>Tras una prueba con contraseña errónea, el nodo de control perdía el acceso SSH a OPNsense.</dd>
       <dt class="c">Causa</dt><dd>El script reintentaba 6 veces, así que OPNsense metía al nodo de control en su lista de bloqueo SSH.</dd>
       <dt class="f">Solución</dt><dd>Diagnosticado por la <b>consola serie</b> de la VM; se quitaron los reintentos ante errores de autenticación.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#3</span>Un fallo de aislamiento en las reglas</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#3</span>Un fallo de aislamiento en las reglas</h3><dl>
       <dt class="s">Síntoma</dt><dd>Los servidores llegaban a la web del firewall, y no debían.</dd>
       <dt class="c">Causa</dt><dd>En OPNsense, las reglas que afectan a varias interfaces se evalúan <b>antes</b> que las de una sola, sin importar el orden.</dd>
       <dt class="f">Solución</dt><dd>Rehacer la política con reglas por interfaz y volver a probar el aislamiento.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#4</span>Una copia «correcta» de 0 bytes</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#4</span>Una copia «correcta» de 0 bytes</h3><dl>
       <dt class="s">Síntoma</dt><dd>La copia decía que había terminado bien, pero la página de estado la marcó.</dd>
       <dt class="c">Causa</dt><dd>En Rocky Linux faltaba <code>bzip2</code>, así que el binario de restic quedaba vacío y la copia «terminaba» sin copiar nada.</dd>
       <dt class="f">Solución</dt><dd>Añadir la dependencia y comprobar el resultado, no solo el código de salida.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#5</span>Fallos que solo aparecen tras un corte de luz</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#5</span>Fallos que solo aparecen tras un corte de luz</h3><dl>
       <dt class="s">Síntoma</dt><dd>En el simulacro de corte de luz, la monitorización y el DHCP no volvían solos.</dd>
       <dt class="c">Causa</dt><dd>En un arranque en frío, node_exporter y Kea arrancaban antes de que su interfaz de red estuviera lista y se rendían.</dd>
       <dt class="f">Solución</dt><dd>Reintentos al arrancar y una alerta nueva. Ahora la sede se recupera sola en ~3 minutos y avisa al móvil.</dd></dl></div>
-    <div class="inc"><h4><span class="k">#6</span>El hardware real no era el previsto</h4><dl>
+    <div class="inc"><h3 class="ih"><span class="k">#6</span>El hardware real no era el previsto</h3><dl>
       <dt class="s">Síntoma</dt><dd>Una foto del rack del centro mostró routers Cisco 2610XM/2620/2621 con enlaces serie y un switch HP ProCurve.</dd>
       <dt class="c">Causa</dt><dd>El diseño físico original contaba con otro material.</dd>
       <dt class="f">Solución</dt><dd>Rediseñarlo con enlaces serie /30 y OSPF, añadir una plantilla para HP y ensayarlo en GNS3 con routers FRR conectados a una VLAN real.</dd></dl></div>
