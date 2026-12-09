@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Raikko — auditing my own store · Yassin Kamal</title>
-<meta name="description" content="Static (source-code) security review of my own Laravel store, AI-assisted: scope, 6 findings with severity, impact and proposed fixes. Dynamic validation pending." />
+<meta name="description" content="Security review of my own Laravel store: 6 findings found by AI-assisted code review, then reproduced live with Burp Suite against a Docker instance and the fixes confirmed on the patched build." />
 <link rel="canonical" href="https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html" />
 <meta name="theme-color" content="#070a0f" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html" />
 <meta property="og:title" content="Raikko — a security review of my own store" />
-<meta property="og:description" content="AI-assisted static code review of a Laravel e-commerce app: 6 findings and proposed fixes. Dynamic validation pending." />
+<meta property="og:description" content="AI-assisted code review of a Laravel e-commerce app, then verified live: 6 findings reproduced with Burp + Docker and the fixes confirmed." />
 <meta property="og:image" content="https://portfolio-sand-eight-20.vercel.app/img/og-v2.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2339ff14'%3E%3E_%3C/text%3E%3C/svg%3E" />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Raikko: a security review of my own store","inLanguage":["en","es"],"description":"AI-assisted static code review of a Laravel e-commerce app: scope, six findings with severity and proposed fixes. Dynamic validation pending.","author":{"@type":"Person","name":"Yassin Kamal Sim\u00f3","url":"https://portfolio-sand-eight-20.vercel.app/"},"datePublished":"2026-12-07","image":"https://portfolio-sand-eight-20.vercel.app/img/og-v2.png","url":"https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Raikko: a security review of my own store","inLanguage":["en","es"],"description":"AI-assisted code review of a Laravel e-commerce app, then verified live: six findings reproduced with Burp Suite against a Docker instance and the fixes confirmed on the patched build.","author":{"@type":"Person","name":"Yassin Kamal Sim\u00f3","url":"https://portfolio-sand-eight-20.vercel.app/"},"datePublished":"2026-12-07","image":"https://portfolio-sand-eight-20.vercel.app/img/og-v2.png","url":"https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html"}</script>
 <style>
 :root{
   --bg:#070a0f;--bg-2:#0b1018;--panel:#0e141d;--panel-2:#121a26;
@@ -133,7 +133,8 @@ code{font-family:var(--mono);font-size:.86em;color:var(--neon-soft);background:r
 .inc h3.ih .k{font-family:var(--mono);font-size:.74rem;color:var(--amber)}
 .inc dl{display:grid;grid-template-columns:96px 1fr;gap:6px 14px}
 .inc dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
-.inc dt.s{color:var(--red)}.inc dt.c{color:var(--amber)}.inc dt.f{color:var(--neon)}
+.inc dt.s{color:var(--red)}.inc dt.c{color:var(--amber)}.inc dt.f{color:var(--neon)}.inc dt.v{color:var(--cyan)}.inc dt.a{color:var(--neon)}
+.inc dd code{font-family:var(--mono);font-size:.84em}
 .inc dd{color:var(--muted);font-size:.95rem}
 
 /* stack */
@@ -179,14 +180,14 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
 </header>
 
 <div class="wrap hero">
-  <div class="eyebrow">writeup · static code review</div>
+  <div class="eyebrow">writeup · code review + live verification</div>
   <h1><span data-l="en">Raikko: reviewing <span class="g">my own store</span></span><span data-l="es">Raikko: revisando <span class="g">mi propia tienda</span></span></h1>
-  <p class="sub" data-l="en">A static security review of the source code of my Laravel e-commerce app, done with an AI assistant: <b>6 findings, none critical</b>, each with a proposed fix. Reading the code, the hard parts (price integrity, stock, access control) look solid. <b>Not yet tested against a running instance</b> — that's the next step.</p>
-  <p class="sub" data-l="es">Una revisión de seguridad estática del código de mi tienda en Laravel, hecha con un asistente de IA: <b>6 hallazgos, ninguno crítico</b>, cada uno con una solución propuesta. Leyendo el código, lo difícil (precios, stock, control de acceso) parece bien resuelto. <b>Todavía no probado contra la app en marcha</b> — es el siguiente paso.</p>
+  <p class="sub" data-l="en">A security review of my own Laravel e-commerce app: <b>6 findings, none critical</b>, found by AI-assisted code review and then <b>reproduced live with Burp Suite</b> against a Docker instance of the vulnerable version. I fixed all six, merged the fixes to <code>main</code>, and <b>confirmed each one is now blocked</b> — a full before/after. The hard parts (price integrity, stock, access control) held up.</p>
+  <p class="sub" data-l="es">Una revisión de seguridad de mi propia tienda en Laravel: <b>6 hallazgos, ninguno crítico</b>, encontrados con una revisión de código asistida por IA y después <b>reproducidos en vivo con Burp Suite</b> contra una instancia en Docker de la versión vulnerable. Corregí los seis, fusioné las correcciones a <code>main</code> y <b>confirmé que cada uno queda bloqueado</b> — un antes/después completo. Lo difícil (precios, stock, control de acceso) aguantó.</p>
   <div class="meta">
     <span class="pill" data-l="en">Dec 2026</span><span class="pill" data-l="es">Dic 2026</span>
     <span class="pill" data-l="en">~8 min read</span><span class="pill" data-l="es">~8 min de lectura</span>
-    <span class="pill alt" data-l="en">Laravel 12 · static review · AI-assisted</span><span class="pill alt" data-l="es">Laravel 12 · revisión estática · con IA</span>
+    <span class="pill alt" data-l="en">Laravel 12 · Burp Suite · Docker</span><span class="pill alt" data-l="es">Laravel 12 · Burp Suite · Docker</span>
   </div>
   <div class="actions">
     <a class="btn btn-primary" href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener"><span data-l="en">Source code</span><span data-l="es">Código fuente</span> →</a>
@@ -195,8 +196,8 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
   <div class="stats">
     <div class="stat"><div class="n">6</div><div class="l" data-l="en">findings (0 critical)</div><div class="l" data-l="es">hallazgos (0 críticos)</div></div>
     <div class="stat"><div class="n">4</div><div class="l" data-l="en">medium · 2 low</div><div class="l" data-l="es">medios · 2 bajos</div></div>
-    <div class="stat"><div class="n">7</div><div class="l" data-l="en">fixes on a branch (untested)</div><div class="l" data-l="es">correcciones en rama (sin probar)</div></div>
-    <div class="stat"><div class="n">7</div><div class="l" data-l="en">controls reviewed in code</div><div class="l" data-l="es">controles revisados en código</div></div>
+    <div class="stat"><div class="n">6/6</div><div class="l" data-l="en">reproduced live (Burp)</div><div class="l" data-l="es">reproducidos en vivo (Burp)</div></div>
+    <div class="stat"><div class="n">6/6</div><div class="l" data-l="en">fixes merged &amp; confirmed</div><div class="l" data-l="es">correcciones fusionadas y confirmadas</div></div>
   </div>
 </div>
 
@@ -204,79 +205,103 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
 <section>
   <h2><span class="num">01</span><span data-l="en">Scope &amp; method</span><span data-l="es">Alcance y método</span></h2>
   <div data-l="en">
-    <p>Raikko is a clothing store I built with <b>Laravel 12 + Breeze</b>: catalog, cart, checkout, orders and an admin panel. I reviewed <b>the source code only</b> (static, white-box), covering authentication, access control, business logic, injection, file uploads and configuration.</p>
-    <p><b>How it was done, honestly:</b> I used an AI assistant (Claude) to read the codebase and flag issues, then went through each finding to understand it and decide severity. I couldn't run the app in my environment at the time, so <b>nothing here has been exploited against a live instance yet</b>, and the fixes haven't been tested. Treat the findings as hypotheses from code reading.</p>
-    <p>It's my own application, so it's authorised — no third-party systems, no real customer data. Reading the code is a good first pass to find the issues that matter in a Laravel app: authorization middleware, where prices are calculated, mass-assignment, Blade escaping and upload handling are all decided in code.</p>
+    <p>Raikko is a clothing store I built with <b>Laravel 12 + Breeze</b>: catalog, cart, checkout, orders and an admin panel. The review covered authentication, access control, business logic, injection, file uploads and configuration — first reading the code (white-box), then testing the running app.</p>
+    <p><b>How it was done, honestly:</b> I used an AI assistant (Claude) to read the codebase and flag issues, then went through each finding to understand it and decide severity. That's a fast first pass, but code reading only produces hypotheses — so I took the second step: I ran the vulnerable version in <b>Docker</b>, put <b>Burp Suite</b> in front of it, and <b>reproduced every one of the six</b> with a real request. Then I ran the patched version and confirmed each fix blocks the same request. Every finding below says how it was demonstrated and shows the before/after.</p>
+    <p>It's my own application, so it's authorised — I tested only a local Docker copy, never the deployed site, and with no real customer data. Where my own testing changed a code-reading assumption, I've said so (findings #3 and #5): running the request is what settles it.</p>
   </div>
   <div data-l="es">
-    <p>Raikko es una tienda de ropa que construí con <b>Laravel 12 + Breeze</b>: catálogo, carrito, checkout, pedidos y panel de administración. Revisé <b>solo el código fuente</b> (estático, caja blanca), cubriendo autenticación, control de acceso, lógica de negocio, inyección, subida de archivos y configuración.</p>
-    <p><b>Cómo se hizo, con honestidad:</b> usé un asistente de IA (Claude) para leer el código y marcar problemas, y después repasé cada hallazgo para entenderlo y decidir su gravedad. En ese momento no pude ejecutar la app en mi entorno, así que <b>nada de esto se ha explotado todavía contra una instancia en marcha</b> y las correcciones no están probadas. Los hallazgos son hipótesis a partir de la lectura del código.</p>
-    <p>Es mi propia aplicación, así que está autorizado — ni sistemas de terceros ni datos reales. Leer el código es una buena primera pasada en Laravel: el middleware de autorización, dónde se calculan los precios, el mass-assignment, el escapado de Blade y la subida de archivos se deciden en el código.</p>
+    <p>Raikko es una tienda de ropa que construí con <b>Laravel 12 + Breeze</b>: catálogo, carrito, checkout, pedidos y panel de administración. La revisión cubrió autenticación, control de acceso, lógica de negocio, inyección, subida de archivos y configuración — primero leyendo el código (caja blanca) y después probando la app en marcha.</p>
+    <p><b>Cómo se hizo, con honestidad:</b> usé un asistente de IA (Claude) para leer el código y marcar problemas, y después repasé cada hallazgo para entenderlo y decidir su gravedad. Eso es una primera pasada rápida, pero leer código solo da hipótesis — así que di el segundo paso: levanté la versión vulnerable en <b>Docker</b>, puse <b>Burp Suite</b> delante y <b>reproduje los seis</b> con una petición real. Luego ejecuté la versión parcheada y confirmé que cada corrección bloquea la misma petición. Cada hallazgo de abajo indica cómo se demostró y muestra el antes/después.</p>
+    <p>Es mi propia aplicación, así que está autorizado — probé solo una copia local en Docker, nunca el sitio desplegado, y sin datos reales. Donde mis pruebas cambiaron una suposición de la lectura del código, lo digo (hallazgos #3 y #5): ejecutar la petición es lo que lo zanja.</p>
   </div>
 </section>
 
 <section id="findings">
   <h2><span class="num">02</span><span data-l="en">Findings</span><span data-l="es">Hallazgos</span></h2>
-  <p data-l="en">Six issues found in the code, ordered by severity. None is critical and most require an admin account. Severities are my estimate from reading the code, not from exploitation.</p>
-  <p data-l="es">Seis problemas encontrados en el código, ordenados por gravedad. Ninguno es crítico y la mayoría requieren cuenta de admin. La gravedad es mi estimación leyendo el código, no de explotarlos.</p>
+  <p data-l="en">Six issues, ordered by severity. None is critical and most require an admin account. Each one was <b>reproduced against the running app</b> (the "Verified" line), then <b>re-checked on the patched build</b> (the "After" line).</p>
+  <p data-l="es">Seis problemas, ordenados por gravedad. Ninguno es crítico y la mayoría requieren cuenta de admin. Cada uno se <b>reprodujo contra la app en marcha</b> (línea "Verificado") y después se <b>volvió a comprobar en la versión parcheada</b> (línea "Después").</p>
   <div data-l="en"><div class="incidents">
     <div class="inc"><h3 class="ih"><span class="k">#1</span>Unrestricted file upload<span class="sev med">MEDIUM</span></h3><dl>
       <dt class="s">Issue</dt><dd>The admin product form accepts any file with no type, size or count validation, and moves it to a web-served folder.</dd>
-      <dt class="c">Impact</dt><dd>An SVG with embedded JavaScript, served from <code>/img/</code>, runs script when opened (stored XSS); no size limit allows disk-fill.</dd>
-      <dt class="f">Proposed fix</dt><dd>Validate <code>images.*</code> as <code>image|mimes:jpeg,png,webp|max:4096</code>, cap at 10 per product.</dd></dl></div>
+      <dt class="c">Impact</dt><dd>An SVG with embedded JavaScript, served from <code>/img/</code>, runs script when opened directly (stored XSS); no size limit allows disk-fill.</dd>
+      <dt class="v">Verified</dt><dd>Uploaded a <code>.svg</code> containing <code>&lt;script&gt;alert(document.domain)&lt;/script&gt;</code> through the product form, then opened the stored file at <code>/img/…svg</code> — the alert fired, showing script running in the app's origin.</dd>
+      <dt class="f">Fix (merged)</dt><dd>Validate <code>images.*</code> as <code>image|mimes:jpeg,jpg,png,webp|max:4096</code>.</dd>
+      <dt class="a">After</dt><dd>The same multipart upload now returns <code>422</code>: <code>"The images.0 field must be a file of type: jpeg, jpg, png, webp."</code> — no file is stored.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#2</span>No input validation on products<span class="sev med">MEDIUM</span></h3><dl>
       <dt class="s">Issue</dt><dd><code>name</code>, <code>price</code> and <code>description</code> were saved straight from the request.</dd>
       <dt class="c">Impact</dt><dd>A negative or non-numeric price corrupts every customer's basket total (prices are read from the DB at checkout).</dd>
-      <dt class="f">Proposed fix</dt><dd>Server-side rules: <code>price</code> numeric ≥ 0, name/description length-capped.</dd></dl></div>
+      <dt class="v">Verified</dt><dd>Created a product priced <code>-50</code>, added it to the cart and reached a basket total of <b>−60.50 €</b> (with a negative IVA line) — the store happily computed a negative order.</dd>
+      <dt class="f">Fix (merged)</dt><dd>Server-side rules: <code>price</code> → <code>required|numeric|min:0|max:999999</code>.</dd>
+      <dt class="a">After</dt><dd>A negative price is rejected on the patched build — the product is no longer created.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#3</span>Stored XSS via product name<span class="sev med">MEDIUM</span></h3><dl>
-      <dt class="s">Issue</dt><dd>The product name was printed inside an inline <code>onclick="addToCart(..., '{name}', ...)"</code> handler.</dd>
-      <dt class="c">Impact</dt><dd>Blade's HTML escaping doesn't neutralise a JS-string break-out; a crafted name runs in every customer's browser.</dd>
-      <dt class="f">Proposed fix</dt><dd>Pass the values through <code>data-*</code> attributes and read them with <code>dataset</code> — no code in a JS context.</dd></dl></div>
+      <dt class="s">Issue</dt><dd>The product name was printed inside an inline <code>onclick="addToCart(…, '{name}', …)"</code> handler — the one place the name landed in a JavaScript context.</dd>
+      <dt class="c">Impact</dt><dd>Blade's <code>{{ }}</code> escaping protects HTML text but not a JS-string break-out inside an attribute; a crafted name runs when a customer clicks "add to cart".</dd>
+      <dt class="v">Verified</dt><dd>Named a product so it broke out of the string and called <code>alert(document.domain)</code>. Testing corrected a code-reading assumption: it fires <b>on click</b>, not on page load, because the payload sits in the <code>onclick</code> handler.</dd>
+      <dt class="f">Fix (merged)</dt><dd>Pass values through <code>data-*</code> attributes and read them with <code>dataset</code> — the name never enters a JS context.</dd>
+      <dt class="a">After</dt><dd>On the patched build the name is only a <code>data-name</code> attribute value; the payload is inert.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#4</span>APP_DEBUG=true in .env.example<span class="sev med">MEDIUM</span></h3><dl>
       <dt class="s">Issue</dt><dd>The example env ships with debug on.</dd>
       <dt class="c">Impact</dt><dd>Deployed as-is, any error shows a full stack trace and environment variables (keys, DB credentials).</dd>
-      <dt class="f">Proposed fix</dt><dd>Default to <code>APP_DEBUG=false</code>; debug is opt-in for local only.</dd></dl></div>
-    <div class="inc"><h3 class="ih"><span class="k">#5</span>role is mass-assignable<span class="sev low">LOW</span></h3><dl>
-      <dt class="s">Issue</dt><dd><code>role</code> sat in the User model's <code>$fillable</code> list.</dd>
-      <dt class="c">Impact</dt><dd>Not exploitable today (register/profile use explicit fields), but one future <code>create($request->all())</code> would let anyone become admin.</dd>
-      <dt class="f">Proposed fix</dt><dd>Remove <code>role</code> from <code>$fillable</code>; it's set in code only (first user = admin).</dd></dl></div>
+      <dt class="v">Verified</dt><dd>Triggered an error with debug on and got Laravel's full Ignition page — stack trace plus environment values — confirming what leaks if it reaches production.</dd>
+      <dt class="f">Fix (merged)</dt><dd>Default to <code>APP_DEBUG=false</code>; debug is opt-in for local only.</dd>
+      <dt class="a">After</dt><dd>With <code>APP_DEBUG=false</code> the same error returns a generic 500 page — no trace, no env.</dd></dl></div>
+    <div class="inc"><h3 class="ih"><span class="k">#5</span>Privileged role assignment<span class="sev low">LOW</span></h3><dl>
+      <dt class="s">Issue</dt><dd>The first account to register is made <code>admin</code> in code, and <code>role</code> sat in the User model's <code>$fillable</code> list.</dd>
+      <dt class="c">Impact</dt><dd><b>Not a mass-assignment hole today:</b> I checked the controller — <code>role</code> is set explicitly in code, never read from the request, so you can't POST your way to admin. The real risk is twofold: first-user-becomes-admin, and a latent one — a future <code>create($request->all())</code> would turn <code>role</code> in <code>$fillable</code> into a real privilege-escalation bug.</dd>
+      <dt class="v">Verified</dt><dd>Registered the first user on a fresh DB and landed with an admin account; read the registration controller to confirm <code>role</code> comes from code, not input.</dd>
+      <dt class="f">Fix (merged)</dt><dd>Removed <code>role</code> from <code>$fillable</code> (closes the latent risk). <b>Honest note:</b> the first-user-=-admin logic is unchanged — that's a design choice, not patched.</dd>
+      <dt class="a">After</dt><dd><code>role</code> can no longer be mass-assigned even if a future query uses <code>$request->all()</code>.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#6</span>Missing security headers<span class="sev low">LOW</span></h3><dl>
       <dt class="s">Issue</dt><dd>No CSP, X-Frame-Options, X-Content-Type-Options or Referrer-Policy.</dd>
       <dt class="c">Impact</dt><dd>No defence-in-depth against clickjacking, MIME-sniffing or XSS.</dd>
-      <dt class="f">Proposed fix</dt><dd>A middleware that adds these headers site-wide; the CSP also blunts finding #3.</dd></dl></div>
+      <dt class="v">Verified</dt><dd><code>curl -I</code> against the vulnerable build showed none of the four headers present.</dd>
+      <dt class="f">Fix (merged)</dt><dd>A middleware adds the headers site-wide, including a CSP. <b>Honest note:</b> the CSP keeps <code>script-src 'unsafe-inline'</code> (the app relies on inline handlers), so it raises the bar against injected script but does not fully block inline XSS — #3's real fix is the <code>data-*</code> change.</dd>
+      <dt class="a">After</dt><dd><code>curl -I</code> on the patched build returns all four headers; the same validation response from #1 also carries them.</dd></dl></div>
   </div></div>
   <div data-l="es"><div class="incidents">
     <div class="inc"><h3 class="ih"><span class="k">#1</span>Subida de archivos sin restringir<span class="sev med">MEDIA</span></h3><dl>
       <dt class="s">Problema</dt><dd>El formulario de producto acepta cualquier archivo sin validar tipo, tamaño ni cantidad, y lo mueve a una carpeta servida por web.</dd>
-      <dt class="c">Impacto</dt><dd>Un SVG con JavaScript, servido desde <code>/img/</code>, ejecuta código al abrirlo (XSS almacenado); sin límite de tamaño se puede llenar el disco.</dd>
-      <dt class="f">Solución propuesta</dt><dd>Validar <code>images.*</code> como <code>image|mimes:jpeg,png,webp|max:4096</code>, máximo 10 por producto.</dd></dl></div>
+      <dt class="c">Impacto</dt><dd>Un SVG con JavaScript, servido desde <code>/img/</code>, ejecuta código al abrirlo directamente (XSS almacenado); sin límite de tamaño se puede llenar el disco.</dd>
+      <dt class="v">Verificado</dt><dd>Subí un <code>.svg</code> con <code>&lt;script&gt;alert(document.domain)&lt;/script&gt;</code> por el formulario y abrí el archivo guardado en <code>/img/…svg</code> — saltó el alert, con el script ejecutándose en el origen de la app.</dd>
+      <dt class="f">Corrección (fusionada)</dt><dd>Validar <code>images.*</code> como <code>image|mimes:jpeg,jpg,png,webp|max:4096</code>.</dd>
+      <dt class="a">Después</dt><dd>La misma subida multipart ahora devuelve <code>422</code>: <code>"The images.0 field must be a file of type: jpeg, jpg, png, webp."</code> — no se guarda nada.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#2</span>Sin validación en productos<span class="sev med">MEDIA</span></h3><dl>
       <dt class="s">Problema</dt><dd><code>name</code>, <code>price</code> y <code>description</code> se guardaban tal cual desde la petición.</dd>
       <dt class="c">Impacto</dt><dd>Un precio negativo o no numérico corrompe el total de todos los clientes (el precio se lee de la BD en el checkout).</dd>
-      <dt class="f">Solución propuesta</dt><dd>Reglas en servidor: <code>price</code> numérico ≥ 0, longitud limitada en nombre y descripción.</dd></dl></div>
+      <dt class="v">Verificado</dt><dd>Creé un producto a <code>-50</code>, lo añadí al carrito y llegué a un total de <b>−60,50 €</b> (con IVA negativo) — la tienda calculó tan contenta un pedido en negativo.</dd>
+      <dt class="f">Corrección (fusionada)</dt><dd>Reglas en servidor: <code>price</code> → <code>required|numeric|min:0|max:999999</code>.</dd>
+      <dt class="a">Después</dt><dd>En la versión parcheada un precio negativo se rechaza — el producto ya no se crea.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#3</span>XSS almacenado por el nombre<span class="sev med">MEDIA</span></h3><dl>
-      <dt class="s">Problema</dt><dd>El nombre del producto se imprimía dentro de un <code>onclick="addToCart(..., '{nombre}', ...)"</code>.</dd>
-      <dt class="c">Impacto</dt><dd>El escapado HTML de Blade no protege dentro de una cadena JS; un nombre manipulado se ejecuta en el navegador de cada cliente.</dd>
-      <dt class="f">Solución propuesta</dt><dd>Pasar los valores por atributos <code>data-*</code> y leerlos con <code>dataset</code> — sin código en contexto JS.</dd></dl></div>
+      <dt class="s">Problema</dt><dd>El nombre del producto se imprimía dentro de un <code>onclick="addToCart(…, '{nombre}', …)"</code> — el único sitio donde el nombre caía en contexto JavaScript.</dd>
+      <dt class="c">Impacto</dt><dd>El escapado <code>{{ }}</code> de Blade protege el texto HTML, pero no una fuga de la cadena JS dentro de un atributo; un nombre manipulado se ejecuta cuando el cliente pulsa "añadir al carrito".</dd>
+      <dt class="v">Verificado</dt><dd>Nombré un producto para salir de la cadena y llamar a <code>alert(document.domain)</code>. Probarlo corrigió una suposición de la lectura: salta <b>al pulsar</b>, no al cargar la página, porque el payload vive en el <code>onclick</code>.</dd>
+      <dt class="f">Corrección (fusionada)</dt><dd>Pasar los valores por atributos <code>data-*</code> y leerlos con <code>dataset</code> — el nombre nunca entra en contexto JS.</dd>
+      <dt class="a">Después</dt><dd>En la versión parcheada el nombre es solo el valor de un <code>data-name</code>; el payload queda inerte.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#4</span>APP_DEBUG=true en .env.example<span class="sev med">MEDIA</span></h3><dl>
       <dt class="s">Problema</dt><dd>El env de ejemplo viene con el modo debug activado.</dd>
       <dt class="c">Impacto</dt><dd>Desplegado así, cualquier error muestra la traza completa y las variables de entorno (claves, credenciales de BD).</dd>
-      <dt class="f">Solución propuesta</dt><dd>Por defecto <code>APP_DEBUG=false</code>; el debug solo se activa en local.</dd></dl></div>
-    <div class="inc"><h3 class="ih"><span class="k">#5</span>role es mass-assignable<span class="sev low">BAJA</span></h3><dl>
-      <dt class="s">Problema</dt><dd><code>role</code> estaba en la lista <code>$fillable</code> del modelo User.</dd>
-      <dt class="c">Impacto</dt><dd>Hoy no es explotable (registro/perfil usan campos explícitos), pero un futuro <code>create($request->all())</code> dejaría a cualquiera hacerse admin.</dd>
-      <dt class="f">Solución propuesta</dt><dd>Quitar <code>role</code> de <code>$fillable</code>; se asigna solo en código (primer usuario = admin).</dd></dl></div>
+      <dt class="v">Verificado</dt><dd>Provoqué un error con debug activo y salió la página Ignition completa de Laravel — traza y variables de entorno — confirmando qué se filtra si llega a producción.</dd>
+      <dt class="f">Corrección (fusionada)</dt><dd>Por defecto <code>APP_DEBUG=false</code>; el debug solo se activa en local.</dd>
+      <dt class="a">Después</dt><dd>Con <code>APP_DEBUG=false</code> el mismo error devuelve un 500 genérico — sin traza ni entorno.</dd></dl></div>
+    <div class="inc"><h3 class="ih"><span class="k">#5</span>Asignación del rol privilegiado<span class="sev low">BAJA</span></h3><dl>
+      <dt class="s">Problema</dt><dd>La primera cuenta que se registra se hace <code>admin</code> por código, y <code>role</code> estaba en la lista <code>$fillable</code> del modelo User.</dd>
+      <dt class="c">Impacto</dt><dd><b>Hoy no es un fallo de mass-assignment:</b> revisé el controlador — <code>role</code> se asigna explícitamente en código, nunca se lee de la petición, así que no puedes hacerte admin por POST. El riesgo real es doble: el primer usuario se hace admin, y uno latente — un futuro <code>create($request->all())</code> convertiría <code>role</code> en <code>$fillable</code> en una escalada de privilegios real.</dd>
+      <dt class="v">Verificado</dt><dd>Registré el primer usuario en una BD limpia y quedé con cuenta admin; leí el controlador de registro para confirmar que <code>role</code> viene del código, no de la entrada.</dd>
+      <dt class="f">Corrección (fusionada)</dt><dd>Quité <code>role</code> de <code>$fillable</code> (cierra el riesgo latente). <b>Nota honesta:</b> la lógica de "primer usuario = admin" no cambia — es una decisión de diseño, no un parche.</dd>
+      <dt class="a">Después</dt><dd><code>role</code> ya no se puede asignar en masa aunque una futura consulta use <code>$request->all()</code>.</dd></dl></div>
     <div class="inc"><h3 class="ih"><span class="k">#6</span>Faltan cabeceras de seguridad<span class="sev low">BAJA</span></h3><dl>
       <dt class="s">Problema</dt><dd>Sin CSP, X-Frame-Options, X-Content-Type-Options ni Referrer-Policy.</dd>
       <dt class="c">Impacto</dt><dd>Sin defensa en profundidad contra clickjacking, MIME-sniffing o XSS.</dd>
-      <dt class="f">Solución propuesta</dt><dd>Un middleware que añade estas cabeceras en todo el sitio; la CSP además mitiga el hallazgo #3.</dd></dl></div>
+      <dt class="v">Verificado</dt><dd><code>curl -I</code> contra la versión vulnerable no mostró ninguna de las cuatro cabeceras.</dd>
+      <dt class="f">Corrección (fusionada)</dt><dd>Un middleware añade las cabeceras en todo el sitio, incluida una CSP. <b>Nota honesta:</b> la CSP mantiene <code>script-src 'unsafe-inline'</code> (la app usa handlers inline), así que sube el listón contra script inyectado pero no bloquea del todo el XSS inline — la corrección real de #3 es el cambio a <code>data-*</code>.</dd>
+      <dt class="a">Después</dt><dd><code>curl -I</code> en la versión parcheada devuelve las cuatro cabeceras; la misma respuesta de validación de #1 también las lleva.</dd></dl></div>
   </div></div>
 </section>
 
 <section>
   <h2><span class="num">03</span><span data-l="en">What was already solid</span><span data-l="es">Lo que ya estaba bien</span></h2>
-  <p data-l="en">A review is as much about what holds up as what breaks. Reading the code, these controls look correctly implemented (still to be confirmed with real requests):</p>
-  <p data-l="es">Una revisión trata tanto de lo que aguanta como de lo que se rompe. Leyendo el código, estos controles parecen bien implementados (pendiente de confirmar con peticiones reales):</p>
+  <p data-l="en">A review is as much about what holds up as what breaks. These controls are correctly implemented — the price-tampering one I also poked at live, and the cart total always recomputed from the database:</p>
+  <p data-l="es">Una revisión trata tanto de lo que aguanta como de lo que se rompe. Estos controles están bien implementados — el de manipulación de precios también lo toqué en vivo, y el total del carrito siempre se recalculó desde la base de datos:</p>
   <div data-l="en"><ul class="ok-list">
     <li><b>Price tampering:</b> the cart comes from the browser, but prices are ignored and recomputed from the database at checkout.</li>
     <li><b>Overselling / race condition:</b> stock runs in a DB transaction with <code>lockForUpdate</code>, so two parallel orders can't both take the last item.</li>
@@ -303,18 +328,18 @@ footer a{color:var(--neon);text-decoration:underline;text-underline-offset:3px}
     <li><b>Escaping is context-dependent.</b> HTML-escaping a value is useless if you then drop it into a JavaScript string — finding #3 looked safe but wasn't.</li>
     <li><b>Validate at the trust boundary.</b> Most findings were one missing <code>validate()</code> call away; the framework gives you the tools, you have to use them.</li>
     <li><b>Admin isn't a free pass.</b> "Only an admin can do it" lowers severity, but a compromised admin or a stored-XSS payload still reaches customers.</li>
-    <li><b>Reading code isn't the same as testing.</b> A static review finds likely problems fast, but only a request against the running app proves them — and proves the fix works.</li>
-    <li><b>AI is a fast first pass, not the final word.</b> It flagged the issues in minutes; understanding them, rating them and verifying them is still my job.</li>
+    <li><b>Reading code isn't the same as testing — so I tested.</b> Code reading gave me likely problems fast; a real request against the running app is what proved each one (and twice corrected what I'd assumed: #3 fires on click, #5 isn't mass-assignable).</li>
+    <li><b>AI is a fast first pass, not the final word.</b> It flagged the issues in minutes; understanding them, rating them and verifying them was still my job.</li>
   </ul>
-  <p><b>Status:</b> fixes for all six are written on the <a href="https://github.com/YassinKamal345/Raikko-Laravel/tree/security-hardening" target="_blank" rel="noopener"><code>security-hardening</code> branch</a>, not merged and not yet tested. <b>Next:</b> run the app in Docker, reproduce each finding with Burp Suite, confirm the fixes block it, and update this writeup with the requests and screenshots.</p></div>
+  <p><b>Status:</b> all six fixes are <b>merged to <code>main</code></b>. I reproduced every finding live with Burp Suite against a Docker build of the vulnerable version, then re-ran the same requests on the patched build and confirmed each one is blocked. One honest caveat carried through: the CSP keeps <code>'unsafe-inline'</code>, so #3's real fix is the <code>data-*</code> change, not the header.</p></div>
   <div data-l="es"><ul class="list">
     <li><b>El escapado depende del contexto.</b> Escapar un valor en HTML no sirve si luego lo metes en una cadena de JavaScript — el hallazgo #3 parecía seguro y no lo era.</li>
     <li><b>Valida en la frontera de confianza.</b> Casi todos los hallazgos eran una llamada a <code>validate()</code> que faltaba; el framework te da las herramientas, hay que usarlas.</li>
     <li><b>Ser admin no es vía libre.</b> "Solo lo puede hacer un admin" baja la gravedad, pero un admin comprometido o un XSS almacenado siguen llegando a los clientes.</li>
-    <li><b>Leer código no es lo mismo que probar.</b> Una revisión estática encuentra problemas probables rápido, pero solo una petición contra la app en marcha los demuestra — y demuestra que la corrección funciona.</li>
-    <li><b>La IA es una primera pasada rápida, no la última palabra.</b> Marcó los problemas en minutos; entenderlos, valorarlos y verificarlos sigue siendo mi trabajo.</li>
+    <li><b>Leer código no es lo mismo que probar — así que probé.</b> Leer el código me dio problemas probables rápido; una petición real contra la app en marcha es lo que demostró cada uno (y corrigió dos veces lo que había supuesto: #3 salta al pulsar, #5 no es mass-assignable).</li>
+    <li><b>La IA es una primera pasada rápida, no la última palabra.</b> Marcó los problemas en minutos; entenderlos, valorarlos y verificarlos siguió siendo mi trabajo.</li>
   </ul>
-  <p><b>Estado:</b> las correcciones de los seis están escritas en la <a href="https://github.com/YassinKamal345/Raikko-Laravel/tree/security-hardening" target="_blank" rel="noopener">rama <code>security-hardening</code></a>, sin fusionar y sin probar. <b>Siguiente paso:</b> levantar la app en Docker, reproducir cada hallazgo con Burp Suite, comprobar que las correcciones lo bloquean y actualizar este writeup con las peticiones y capturas.</p></div>
+  <p><b>Estado:</b> las seis correcciones están <b>fusionadas en <code>main</code></b>. Reproduje cada hallazgo en vivo con Burp Suite contra una build en Docker de la versión vulnerable, y después repetí las mismas peticiones en la versión parcheada confirmando que cada uno queda bloqueado. Una salvedad honesta se mantiene: la CSP conserva <code>'unsafe-inline'</code>, así que la corrección real de #3 es el cambio a <code>data-*</code>, no la cabecera.</p></div>
   <div class="actions">
     <a class="btn btn-primary" href="https://github.com/YassinKamal345/Raikko-Laravel" target="_blank" rel="noopener"><span data-l="en">See the code</span><span data-l="es">Ver el código</span> →</a>
     <a class="btn btn-ghost" href="../index.html#writeups"><span data-l="en">← Back to writeups</span><span data-l="es">← Volver a writeups</span></a>
