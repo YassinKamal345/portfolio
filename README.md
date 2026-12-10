@@ -2,7 +2,7 @@
 
 Personal portfolio of **Yassin Kamal**, systems administration (ASIX) student and aspiring penetration tester.
 
-🔗 **Live:** https://portfolio-sand-eight-20.vercel.app
+🔗 **Live:** https://yassin-kamal.vercel.app
 
 ![Portfolio preview](img/og-v2.png)
 

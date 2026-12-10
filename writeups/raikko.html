@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Raikko — reviewing my own store · Yassin Kamal</title>
 <meta name="description" content="Security review of my own Laravel store: 6 findings found by AI-assisted code review, then reproduced live with Burp Suite against a Docker instance and the fixes confirmed on the patched build." />
-<link rel="canonical" href="https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html" />
+<link rel="canonical" href="https://yassin-kamal.vercel.app/writeups/raikko.html" />
 <meta name="theme-color" content="#070a0f" />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html" />
+<meta property="og:url" content="https://yassin-kamal.vercel.app/writeups/raikko.html" />
 <meta property="og:title" content="Raikko — a security review of my own store" />
 <meta property="og:description" content="AI-assisted code review of a Laravel e-commerce app, then verified live: 6 findings reproduced with Burp + Docker and the fixes confirmed." />
-<meta property="og:image" content="https://portfolio-sand-eight-20.vercel.app/img/og-v2.png" />
+<meta property="og:image" content="https://yassin-kamal.vercel.app/img/og-v2.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='30' fill='%2339ff14'%3E%3E_%3C/text%3E%3C/svg%3E" />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Raikko: a security review of my own store","inLanguage":["en","es"],"description":"AI-assisted code review of a Laravel e-commerce app, then verified live: six findings reproduced with Burp Suite against a Docker instance and the fixes confirmed on the patched build.","author":{"@type":"Person","name":"Yassin Kamal Sim\u00f3","url":"https://portfolio-sand-eight-20.vercel.app/"},"datePublished":"2026-12-07","image":"https://portfolio-sand-eight-20.vercel.app/img/og-v2.png","url":"https://portfolio-sand-eight-20.vercel.app/writeups/raikko.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Raikko: a security review of my own store","inLanguage":["en","es"],"description":"AI-assisted code review of a Laravel e-commerce app, then verified live: six findings reproduced with Burp Suite against a Docker instance and the fixes confirmed on the patched build.","author":{"@type":"Person","name":"Yassin Kamal Sim\u00f3","url":"https://yassin-kamal.vercel.app/"},"datePublished":"2026-12-07","image":"https://yassin-kamal.vercel.app/img/og-v2.png","url":"https://yassin-kamal.vercel.app/writeups/raikko.html"}</script>
 <style>
 :root{
   --bg:#070a0f;--bg-2:#0b1018;--panel:#0e141d;--panel-2:#121a26;
